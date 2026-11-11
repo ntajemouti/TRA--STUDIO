@@ -42,6 +42,9 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
   const [activeSection, setActiveSection] = useState<string>('accueil');
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
 
+  // Logo source: Pure White in Dark mode, Pure Black in Light mode!
+  const logoSrc = isDark ? './tra-logo-white.png' : './tra-logo-black.png';
+
   // Track active section on scroll
   useEffect(() => {
     const handleScroll = () => {
@@ -106,17 +109,17 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
   const igUrl = settings?.instagramUrl || 'https://www.instagram.com/tra__studio';
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-900/90 shadow-lg dark:shadow-2xl transition-colors duration-200">
+    <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-900/90 shadow-md dark:shadow-2xl transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[80px] sm:h-[88px] md:h-[96px] flex items-center justify-between gap-4">
         
-        {/* LEFT: OFFICIAL LOGO */}
+        {/* LEFT: OFFICIAL LOGO (White in Dark mode, Black in Light mode) */}
         <button
           onClick={() => scrollToSection('hero', 'accueil')}
           className="flex items-center py-2 pr-4 sm:pr-6 focus:outline-none group cursor-pointer transition-all hover:opacity-95 shrink-0"
           title={settings?.studioName || 'TRA Studio'}
         >
           <img
-            src="./tra-logo.png"
+            src={logoSrc}
             alt={settings?.studioName || 'TRA Studio'}
             className="h-[50px] sm:h-[58px] md:h-[64px] lg:h-[68px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
           />
@@ -161,10 +164,10 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
           })}
         </nav>
 
-        {/* RIGHT CONTROLS: THEME TOGGLE + LANGUAGE SELECTOR + "JE RÉSERVE" CTA */}
+        {/* RIGHT CONTROLS: THEME TOGGLE + LANGUAGE SELECTOR (FR | EN) + "JE RÉSERVE" CTA */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           
-          {/* 1. Language Switcher (FR | عربي) */}
+          {/* 1. Language Switcher (FR | EN) */}
           <div className="flex items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full p-0.5 text-xs font-semibold shadow-inner">
             <button
               type="button"
@@ -174,21 +177,21 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
                   ? 'bg-studio-red text-white shadow-sm font-bold'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
-              title="Français"
+              title="Passer en Français"
             >
               FR
             </button>
             <button
               type="button"
-              onClick={() => setLanguage('ar')}
-              className={`px-2.5 py-1 rounded-full transition-all duration-200 cursor-pointer font-arabic ${
-                language === 'ar'
+              onClick={() => setLanguage('en')}
+              className={`px-2.5 py-1 rounded-full transition-all duration-200 cursor-pointer ${
+                language === 'en'
                   ? 'bg-studio-red text-white shadow-sm font-bold'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
-              title="العربية"
+              title="Switch to English"
             >
-              عربي
+              EN
             </button>
           </div>
 
@@ -251,10 +254,10 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
           {/* Mobile Quick Controls: Language & Theme */}
           <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800/80">
             <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-              {language === 'ar' ? 'الإعدادات السريعة' : 'Préférences'}
+              {language === 'en' ? 'Quick Preferences' : 'Préférences'}
             </span>
             <div className="flex items-center gap-3">
-              {/* Language */}
+              {/* Language Switcher */}
               <div className="flex items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full p-0.5 text-xs font-semibold">
                 <button
                   type="button"
@@ -269,18 +272,18 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setLanguage('ar')}
-                  className={`px-2.5 py-1 rounded-full transition-all duration-200 font-arabic ${
-                    language === 'ar'
+                  onClick={() => setLanguage('en')}
+                  className={`px-2.5 py-1 rounded-full transition-all duration-200 ${
+                    language === 'en'
                       ? 'bg-studio-red text-white shadow-sm font-bold'
                       : 'text-zinc-600 dark:text-zinc-400'
                   }`}
                 >
-                  عربي
+                  EN
                 </button>
               </div>
 
-              {/* Theme */}
+              {/* Theme Toggle */}
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -329,7 +332,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              title="Contacter sur WhatsApp"
+              title="WhatsApp"
               className="w-11 h-11 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:text-studio-red hover:border-studio-red/60 transition-all duration-200 active:scale-95 shadow-sm"
             >
               <WhatsAppIcon className="w-5 h-5 fill-current" />
@@ -340,7 +343,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              title="Page Instagram @tra__studio"
+              title="Instagram @tra__studio"
               className="w-11 h-11 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:text-studio-red hover:border-studio-red/60 transition-all duration-200 active:scale-95 shadow-sm"
             >
               <Instagram className="w-5 h-5" />

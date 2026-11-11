@@ -16,7 +16,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   settings,
   onStartBooking,
 }) => {
-  const { t, isRTL } = useThemeLanguage();
+  const { t } = useThemeLanguage();
   const phoneCallNumber = (settings?.phone || '+212660719968').replace(/\s+/g, '');
   const displayPhone = settings?.phone || '+212 660-719968';
 
@@ -46,11 +46,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </picture>
 
         {/* Desktop gradient overlay */}
-        <div className={`hidden md:block absolute inset-0 pointer-events-none ${
-          isRTL
-            ? 'bg-gradient-to-l from-black/85 via-black/50 via-45% to-transparent'
-            : 'bg-gradient-to-r from-black/85 via-black/45 via-45% to-transparent'
-        }`} />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 via-45% to-transparent pointer-events-none" />
         
         {/* Mobile top and bottom vignettes */}
         <div className="md:hidden absolute inset-0 bg-gradient-to-b from-black/90 via-transparent via-45% to-black/95 pointer-events-none" />
@@ -60,9 +56,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-black via-black/50 to-transparent pointer-events-none" />
 
         {/* Subtle dark red ambient atmospheric glow (#8B0000) */}
-        <div className={`absolute top-1/3 w-96 h-96 bg-[#8B0000]/20 rounded-full blur-[140px] pointer-events-none ${
-          isRTL ? 'right-10' : 'left-10'
-        }`} />
+        <div className="absolute top-1/3 left-10 w-96 h-96 bg-[#8B0000]/20 rounded-full blur-[140px] pointer-events-none" />
       </div>
 
       {/* =========================================================================
@@ -74,12 +68,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="max-w-3xl space-y-3 sm:space-y-4 md:space-y-5 pt-2 sm:pt-4 text-start">
           
           {/* Eyebrow */}
-          <p className="font-sans text-[11px] sm:text-xs font-bold tracking-[0.18em] text-white uppercase select-none drop-shadow-md">
+          <p className="font-sans text-[11px] sm:text-xs font-bold tracking-[0.2em] text-zinc-300 uppercase select-none drop-shadow-md">
             {t('hero', 'eyebrow')}
           </p>
 
           {/* Main Headline: Modern, bold, crystal clear & ultra-readable */}
-          <h1 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-[4.4rem] xl:text-[4.9rem] tracking-tight leading-[1.08] drop-shadow-2xl">
+          <h1 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-[4.3rem] xl:text-[4.8rem] tracking-tight leading-[1.08] drop-shadow-2xl">
             <span className="block text-white">
               {t('hero', 'title_line1')}
             </span>
@@ -112,7 +106,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               className="h-12 px-7 rounded-full bg-[#8B0000] hover:bg-[#A00000] text-white font-bold text-sm tracking-wide shadow-xl shadow-[#8B0000]/40 hover:shadow-[#8B0000]/60 transition-all duration-200 active:scale-95 flex items-center gap-2.5 cursor-pointer border border-[#A00000]/40 hover:scale-[1.02]"
             >
               <span>{t('hero', 'cta_book')}</span>
-              <ArrowRight className={`w-4 h-4 ${isRTL ? 'rotate-180' : ''}`} />
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -133,7 +127,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="flex-1 h-11 px-5 rounded-full bg-[#8B0000] hover:bg-[#A00000] text-white font-bold text-xs tracking-wide shadow-xl shadow-[#8B0000]/40 active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-[#A00000]/40"
           >
             <span>{t('hero', 'cta_book')}</span>
-            <ArrowRight className={`w-3.5 h-3.5 ${isRTL ? 'rotate-180' : ''}`} />
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 

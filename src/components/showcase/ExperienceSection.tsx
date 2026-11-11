@@ -358,8 +358,8 @@ export const ExperienceSection: React.FC = () => {
         <ScrollReveal animation="fade-up" delay={150}>
           <div className="pt-8 sm:pt-12 border-t border-zinc-200 dark:border-zinc-900/90 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-start">
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal">
-              {language === 'ar'
-                ? 'هل ترغب في زيارة الاستوديو بتمارة لمعاينة التجهيزات والديكورات قبل الحجز ؟'
+              {language === 'en'
+                ? 'Want to visit our studio in Témara before your first shoot?'
                 : 'Envie de visiter le studio à Témara avant votre premier tournage ?'}
             </p>
             <button
@@ -371,8 +371,8 @@ export const ExperienceSection: React.FC = () => {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-900 border border-zinc-300 dark:bg-zinc-900/90 dark:hover:bg-zinc-800 dark:border-zinc-700/80 dark:text-white text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer shadow-sm"
             >
               <span>
-                {language === 'ar'
-                  ? 'معاينة الموقع وتحديد موعد الزيارة'
+                {language === 'en'
+                  ? 'View location and schedule a studio visit'
                   : "Voir l'adresse et planifier une visite"}
               </span>
               <ArrowUpRight className="w-3.5 h-3.5 text-studio-red" />

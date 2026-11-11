@@ -29,20 +29,20 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' 
 );
 
 export const STUDIO_SERVICES_LIST = [
-  { fr: 'Podcast Multicam 4K + Montage', ar: 'بودكاست 4K متعدد الكاميرات + مونتاج' },
-  { fr: 'Podcast Tournage Brut (Rushs 4K)', ar: 'بودكاست تصوير خام (Rushs 4K)' },
-  { fr: 'Formats Courts (Reels & TikTok)', ar: 'فيديوهات قصيرة (Reels و TikTok)' },
-  { fr: 'Plateau Cyclorama & Shooting Photo', ar: 'بلاطو سيكلوراما وجلسات تصوير فوتوغرافي' },
-  { fr: 'Projet Sur-Mesure / Production Complète', ar: 'مشروع مخصص / إنتاج سمعي بصري متكامل' },
+  { fr: 'Podcast Multicam 4K + Montage', en: 'Podcast + Full Editing (4K)' },
+  { fr: 'Podcast Tournage Brut (Rushs 4K)', en: 'Raw Podcast Capture (Rushs 4K)' },
+  { fr: 'Formats Courts (Reels & TikTok)', en: 'Reels & Short-Form Content' },
+  { fr: 'Plateau Cyclorama & Shooting Photo', en: 'White Cyclorama & Photoshoot' },
+  { fr: 'Projet Sur-Mesure / Production Complète', en: 'Custom Project / Full Production' },
 ];
 
 const DURATION_OPTIONS = [
-  { id: '1h', labelFr: '1 heure', labelAr: '1 ساعة' },
-  { id: '2h', labelFr: '2 heures', labelAr: 'ساعتان (2h)' },
-  { id: '3h', labelFr: '3 heures', labelAr: '3 ساعات' },
-  { id: '4h', labelFr: 'Demi-journée (4h)', labelAr: 'نصف يوم (4 ساعات)' },
-  { id: '8h', labelFr: 'Journée complète (8h)', labelAr: 'يوم كامل (8 ساعات)' },
-  { id: 'custom', labelFr: 'Sur-mesure', labelAr: 'حسب الطلب' },
+  { id: '1h', labelFr: '1 heure', labelEn: '1 hour' },
+  { id: '2h', labelFr: '2 heures', labelEn: '2 hours' },
+  { id: '3h', labelFr: '3 heures', labelEn: '3 hours' },
+  { id: '4h', labelFr: 'Demi-journée (4h)', labelEn: 'Half-day (4h)' },
+  { id: '8h', labelFr: 'Journée complète (8h)', labelEn: 'Full day (8h)' },
+  { id: 'custom', labelFr: 'Sur-mesure', labelEn: 'Custom duration' },
 ];
 
 const TIME_SLOTS = [
@@ -58,15 +58,15 @@ const TIME_SLOTS = [
 ];
 
 const WEEKDAYS_FR = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-const WEEKDAYS_AR = ['إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت', 'أحد'];
+const WEEKDAYS_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const MONTHS_FR = [
   'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
   'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
 ];
-const MONTHS_AR = [
-  'يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو',
-  'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر'
+const MONTHS_EN = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'
 ];
 
 const DRAFT_STORAGE_KEY = 'tra_booking_draft_modern_cal_2026';
@@ -85,7 +85,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
   settings,
   initialService,
 }) => {
-  const { language, isRTL, t } = useThemeLanguage();
+  const { language, t } = useThemeLanguage();
   const [isRendered, setIsRendered] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [view, setView] = useState<'form' | 'success'>('form');
@@ -164,10 +164,10 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
         (s) =>
           s.fr.toLowerCase().includes(initialService.toLowerCase()) ||
           initialService.toLowerCase().includes(s.fr.toLowerCase().split(' ')[0]) ||
-          s.ar.includes(initialService)
+          s.en.toLowerCase().includes(initialService.toLowerCase())
       );
       if (matched) {
-        setService(language === 'ar' ? matched.ar : matched.fr);
+        setService(language === 'en' ? matched.en : matched.fr);
       } else {
         setService(initialService);
       }
@@ -269,12 +269,12 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
   };
 
   const formattedSelectedDate = useMemo(() => {
-    if (!selectedDate) return language === 'ar' ? 'لم يتم تحديد تاريخ' : 'Aucune date sélectionnée';
+    if (!selectedDate) return language === 'en' ? 'No date selected' : 'Aucune date sélectionnée';
     
-    if (language === 'ar') {
-      const dayName = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'][selectedDate.getDay()];
-      const monthName = MONTHS_AR[selectedDate.getMonth()];
-      return `${dayName} ${selectedDate.getDate()} ${monthName} ${selectedDate.getFullYear()}`;
+    if (language === 'en') {
+      const dayName = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][selectedDate.getDay()];
+      const monthName = MONTHS_EN[selectedDate.getMonth()];
+      return `${dayName}, ${monthName} ${selectedDate.getDate()}, ${selectedDate.getFullYear()}`;
     }
 
     const dayName = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'][selectedDate.getDay()];
@@ -287,16 +287,16 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
     const errs: { [key: string]: string } = {};
 
     if (!fullName.trim() || fullName.trim().length < 3) {
-      errs.fullName = language === 'ar' ? 'يرجى إدخال اسمك الكامل.' : 'Veuillez saisir votre nom complet.';
+      errs.fullName = language === 'en' ? 'Please enter your full name.' : 'Veuillez saisir votre nom complet.';
     }
 
     const cleanedPhone = phone.replace(/[^0-9]/g, '');
     if (!cleanedPhone || cleanedPhone.length < 8) {
-      errs.phone = language === 'ar' ? 'يرجى إدخال رقم هاتف صحيح.' : 'Veuillez renseigner un numéro de téléphone valide.';
+      errs.phone = language === 'en' ? 'Please enter a valid phone number.' : 'Veuillez renseigner un numéro de téléphone valide.';
     }
 
     if (!selectedDate) {
-      errs.date = language === 'ar' ? 'يرجى اختيار تاريخ الجلسة.' : 'Veuillez choisir une date pour votre session.';
+      errs.date = language === 'en' ? 'Please select a session date.' : 'Veuillez choisir une date pour votre session.';
     }
 
     setErrors(errs);
@@ -374,8 +374,8 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
       }
     } catch {
       setErrors({
-        general: language === 'ar'
-          ? 'حدث خطأ أثناء حفظ الطلب. يرجى إعادة المحاولة.'
+        general: language === 'en'
+          ? 'An error occurred while saving your request. Please try again.'
           : "Une erreur est survenue lors de l'enregistrement. Veuillez réessayer.",
       });
     } finally {
@@ -391,8 +391,8 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
 
   if (!isRendered) return null;
 
-  const weekdays = language === 'ar' ? WEEKDAYS_AR : WEEKDAYS_FR;
-  const currentMonthName = language === 'ar' ? MONTHS_AR[viewMonth.getMonth()] : MONTHS_FR[viewMonth.getMonth()];
+  const weekdays = language === 'en' ? WEEKDAYS_EN : WEEKDAYS_FR;
+  const currentMonthName = language === 'en' ? MONTHS_EN[viewMonth.getMonth()] : MONTHS_FR[viewMonth.getMonth()];
 
   return (
     <div
@@ -411,13 +411,11 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
       />
 
       {/* 2. SIDE DRAWER */}
-      <div className={`fixed inset-0 pointer-events-none flex ${isRTL ? 'justify-start' : 'justify-end'}`}>
+      <div className="fixed inset-0 pointer-events-none flex justify-end">
         <div
           ref={panelRef}
-          className={`pointer-events-auto relative w-full max-w-xl lg:max-w-2xl h-full bg-white dark:bg-[#09090b] text-zinc-900 dark:text-white border-zinc-200 dark:border-zinc-800/90 shadow-2xl flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            isRTL ? 'border-r' : 'border-l'
-          } ${
-            isAnimating ? 'translate-x-0' : isRTL ? '-translate-x-full' : 'translate-x-full'
+          className={`pointer-events-auto relative w-full max-w-xl lg:max-w-2xl h-full bg-white dark:bg-[#09090b] text-zinc-900 dark:text-white border-l border-zinc-200 dark:border-zinc-800/90 shadow-2xl flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            isAnimating ? 'translate-x-0' : 'translate-x-full'
           }`}
           onClick={(e) => e.stopPropagation()}
         >
@@ -427,7 +425,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
               <div className="space-y-1.5 pr-4 text-start">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[10px] font-mono tracking-widest text-zinc-700 dark:text-zinc-300 uppercase shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-studio-red animate-pulse" />
-                  <span>{language === 'ar' ? 'استوديو TRA • حجز جلسة' : 'TRA Studio • Réservation'}</span>
+                  <span>{language === 'en' ? 'TRA Studio • Studio Booking' : 'TRA Studio • Réservation'}</span>
                 </div>
                 <h2
                   id="booking-drawer-title"
@@ -480,7 +478,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                     className="w-full px-4 h-12 bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-2xl text-xs sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-studio-red transition-colors cursor-pointer"
                   >
                     {STUDIO_SERVICES_LIST.map((srv) => {
-                      const displayTitle = language === 'ar' ? srv.ar : srv.fr;
+                      const displayTitle = language === 'en' ? srv.en : srv.fr;
                       return (
                         <option key={srv.fr} value={displayTitle} className="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white py-1">
                           {displayTitle}
@@ -501,7 +499,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {DURATION_OPTIONS.map((opt) => {
-                      const optLabel = language === 'ar' ? opt.labelAr : opt.labelFr;
+                      const optLabel = language === 'en' ? opt.labelEn : opt.labelFr;
                       const isSelectedDuration = duration === optLabel;
                       return (
                         <button
@@ -526,7 +524,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-900 dark:text-white font-bold">
                       <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
-                      <span>{language === 'ar' ? 'تقويم الجلسات المتاحة' : 'Calendrier des séances'}</span>
+                      <span>{language === 'en' ? 'Session Availability Calendar' : 'Calendrier des séances'}</span>
                     </div>
 
                     {/* Month Switcher */}
@@ -535,7 +533,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                         type="button"
                         onClick={handlePrevMonth}
                         className="w-7 h-7 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 flex items-center justify-center text-zinc-700 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
-                        aria-label="Mois précédent"
+                        aria-label="Previous month"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
@@ -546,7 +544,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                         type="button"
                         onClick={handleNextMonth}
                         className="w-7 h-7 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 flex items-center justify-center text-zinc-700 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
-                        aria-label="Mois suivant"
+                        aria-label="Next month"
                       >
                         <ChevronRight className="w-4 h-4" />
                       </button>
@@ -602,7 +600,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   {/* Selected Date Indicator Banner */}
                   <div className="p-3 rounded-xl bg-white dark:bg-zinc-950/80 border border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between text-xs">
                     <span className="text-zinc-600 dark:text-zinc-400 font-normal">
-                      {language === 'ar' ? 'التاريخ المحدد :' : 'Date sélectionnée :'}
+                      {language === 'en' ? 'Selected Date:' : 'Date sélectionnée :'}
                     </span>
                     <span className="font-semibold text-zinc-900 dark:text-white font-mono flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-studio-red" />
@@ -645,10 +643,10 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/70 pb-2">
                     <span className="text-xs font-mono uppercase tracking-wider text-zinc-900 dark:text-white font-bold flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
-                      <span>{language === 'ar' ? 'معلومات التواصل' : 'Vos coordonnées'}</span>
+                      <span>{language === 'en' ? 'Contact Details' : 'Vos coordonnées'}</span>
                     </span>
                     <span className="text-[10px] font-mono text-zinc-500">
-                      {language === 'ar' ? '* حقول إلزامية' : '* Obligatoire'}
+                      {language === 'en' ? '* Required fields' : '* Obligatoire'}
                     </span>
                   </div>
 
@@ -766,14 +764,14 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
 
                   <div className="space-y-1.5 max-w-md mx-auto">
                     <span className="inline-block px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[10px] font-mono text-zinc-600 dark:text-zinc-400 uppercase tracking-widest">
-                      {language === 'ar' ? 'تم تسجيل الطلب' : 'Demande enregistrée'}
+                      {language === 'en' ? 'Request Registered' : 'Demande enregistrée'}
                     </span>
                     <h3 className="text-2xl font-black text-zinc-900 dark:text-white uppercase tracking-tight">
-                      {language === 'ar' ? 'تم إرسال طلبكم بنجاح.' : 'Votre demande est transmise.'}
+                      {language === 'en' ? 'Your booking request is sent.' : 'Votre demande est transmise.'}
                     </h3>
                     <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed">
-                      {language === 'ar'
-                        ? 'فريق استوديو TRA يراجع تفاصيل الحجز وسيتواصل معكم لتأكيد الجلسة.'
+                      {language === 'en'
+                        ? 'Our technical team at TRA Studio is reviewing your session requirements and will confirm within 24 hours.'
                         : "L'équipe technique de TRA Studio vérifie la régie et vous répond sous 24h pour confirmer votre créneau."}
                     </p>
                   </div>
@@ -783,7 +781,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                 <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800/80 space-y-3 text-xs text-start">
                   <div className="border-b border-zinc-200 dark:border-zinc-800 pb-2 flex items-center justify-between">
                     <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
-                      {language === 'ar' ? 'ملخص جلستك :' : 'Récapitulatif de votre séance :'}
+                      {language === 'en' ? 'Session Summary:' : 'Récapitulatif de votre séance :'}
                     </span>
                     <span className="text-studio-red font-mono text-[10px] font-bold">
                       TRA STUDIO TÉMARA
@@ -793,42 +791,42 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-zinc-700 dark:text-zinc-300">
                     <div>
                       <span className="text-zinc-500 font-mono text-[10px] block">
-                        {language === 'ar' ? 'الخدمة :' : 'Prestation :'}
+                        {language === 'en' ? 'Package:' : 'Prestation :'}
                       </span>
                       <span className="text-zinc-900 dark:text-white font-semibold">{service}</span>
                     </div>
 
                     <div>
                       <span className="text-zinc-500 font-mono text-[10px] block">
-                        {language === 'ar' ? 'المدة :' : 'Durée prévue :'}
+                        {language === 'en' ? 'Duration:' : 'Durée prévue :'}
                       </span>
                       <span className="text-studio-red font-semibold">{duration}</span>
                     </div>
 
                     <div>
                       <span className="text-zinc-500 font-mono text-[10px] block">
-                        {language === 'ar' ? 'التاريخ :' : 'Date :'}
+                        {language === 'en' ? 'Date:' : 'Date :'}
                       </span>
                       <span className="text-zinc-900 dark:text-white font-mono">{formattedSelectedDate}</span>
                     </div>
 
                     <div>
                       <span className="text-zinc-500 font-mono text-[10px] block">
-                        {language === 'ar' ? 'الوقت :' : 'Heure :'}
+                        {language === 'en' ? 'Time:' : 'Heure :'}
                       </span>
                       <span className="text-zinc-900 dark:text-white font-mono">{selectedTime}</span>
                     </div>
 
                     <div>
                       <span className="text-zinc-500 font-mono text-[10px] block">
-                        {language === 'ar' ? 'الاسم :' : 'Responsable :'}
+                        {language === 'en' ? 'Lead Contact:' : 'Responsable :'}
                       </span>
                       <span className="text-zinc-900 dark:text-white font-semibold">{fullName}</span>
                     </div>
 
                     <div>
                       <span className="text-zinc-500 font-mono text-[10px] block">
-                        {language === 'ar' ? 'الهاتف :' : 'Téléphone :'}
+                        {language === 'en' ? 'Phone:' : 'Téléphone :'}
                       </span>
                       <span className="text-zinc-900 dark:text-white font-mono">{phone}</span>
                     </div>
@@ -844,8 +842,8 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   >
                     <WhatsAppIcon className="w-5 h-5 fill-current" />
                     <span>
-                      {language === 'ar'
-                        ? 'متابعة المحادثة مباشرة عبر واتساب'
+                      {language === 'en'
+                        ? 'Chat Directly on WhatsApp'
                         : 'Échanger directement sur WhatsApp'}
                     </span>
                     <ExternalLink className="w-4 h-4 ml-1 opacity-80" />
@@ -856,7 +854,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                     onClick={onClose}
                     className="w-full py-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-850 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
                   >
-                    {language === 'ar' ? 'إغلاق والعودة للموقع' : 'Fermer et retourner au site'}
+                    {language === 'en' ? 'Close & Return to Website' : 'Fermer et retourner au site'}
                   </button>
                 </div>
               </div>
@@ -871,7 +869,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                 onClick={onClose}
                 className="px-4 py-2.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors cursor-pointer"
               >
-                {language === 'ar' ? 'إلغاء' : 'Annuler'}
+                {t('booking_modal', 'cancel_btn')}
               </button>
 
               <button
@@ -883,16 +881,12 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                 {isSubmitting ? (
                   <>
                     <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    <span>{language === 'ar' ? 'جاري التحويل...' : 'Transmission...'}</span>
+                    <span>{language === 'en' ? 'Sending...' : 'Transmission...'}</span>
                   </>
                 ) : (
                   <>
                     <WhatsAppIcon className="w-4 h-4 fill-current" />
-                    <span>
-                      {language === 'ar'
-                        ? 'تأكيد الحجز عبر واتساب'
-                        : 'Envoyer ma demande de réservation'}
-                    </span>
+                    <span>{t('booking_modal', 'submit_btn')}</span>
                   </>
                 )}
               </button>

@@ -9,8 +9,8 @@ interface FaqItem {
   number: string;
   questionFr: string;
   answerFr: string;
-  questionAr: string;
-  answerAr: string;
+  questionEn: string;
+  answerEn: string;
 }
 
 interface FaqSectionProps {
@@ -23,40 +23,40 @@ const FAQS: FaqItem[] = [
     number: '01',
     questionFr: 'Quels types de prestations propose TRA Studio ?',
     answerFr:
-      "Nous accompagnons créateurs, entreprises et marques à travers plusieurs expertises : l'enregistrement de podcasts multicaméras 4K (avec micros broadcast Shure), la production de formats courts verticaux pour les réseaux sociaux (Reels, TikTok, shorts), les interviews de fond, ainsi que les shootings photo et vidéo sur notre cyclorama blanc. Selon vos objectifs, vous pouvez opter pour une formule avec rushs bruts remis immédiatement, ou pour une prise en charge complète avec montage, étalonnage et mastering sonore.",
-    questionAr: 'ما هي أنواع الخدمات التي يقدمها استوديو TRA ؟',
-    answerAr:
-      'نواكب صناع المحتوى والشركات والعلامات التجارية عبر خدمات متكاملة: تسجيل البودكاست متعدد الكاميرات بدقة 4K مع ميكروفونات Shure الإذاعية، تصوير وإنتاج الفيديوهات القصيرة (Reels و TikTok)، اللقاءات الحوارية، وجلسات التصوير الفوتوغرافي والفيديو على خلفية السيكلوراما البيضاء. يمكنك اختيار باقة الحصول على الملفات الخام فور انتهاء التصوير، أو باقة المونتاج المتكامل مع ضبط الألوان وهندسة الصوت الاحترافية.',
+      "Nous accompagnons créateurs, entreprises et marques à travers plusieurs expertises : l'enregistrement de podcasts multicaméras 4K (avec micros broadcast Shure), la production de formats courts verticaux pour les réseaux sociaux (Reels, TikTok, Shorts), les interviews de fond, ainsi que les shootings photo et vidéo sur notre cyclorama blanc. Selon vos objectifs, vous pouvez opter pour une formule avec rushs bruts remis immédiatement, ou pour une prise en charge complète avec montage, étalonnage et mastering sonore.",
+    questionEn: 'What types of production services does TRA Studio offer?',
+    answerEn:
+      'We support creators, brands, and agencies across multiple production tiers: multi-camera 4K podcast recording (powered by Shure SM7B broadcast microphones), high-impact short-form vertical video production (Reels, TikTok, Shorts), executive interviews, and photoshoots on our seamless white cyclorama. Depending on your goals, you can choose raw footage delivery immediately after shooting, or full post-production with editing, color grading, and audio mastering.',
   },
   {
     id: 'faq-2',
     number: '02',
     questionFr: 'Comment réserver une séance au studio ?',
     answerFr:
-      "La réservation s'effectue directement en ligne en toute simplicité : parcourez nos formules dans la section Services, choisissez votre prestation et sélectionnez votre date et votre créneau horaire parmi nos disponibilités du lundi au samedi (de 10h à 18h). Dès validation, notre équipe prépare le plateau technique pour votre venue. Vous pouvez également réserver directement via WhatsApp.",
-    questionAr: 'كيف يمكنني حجز جلسة في الاستوديو ؟',
-    answerAr:
-      'يتم الحجز مباشرة وسهولة عبر الموقع: تصفح باقاتنا في قسم الخدمات، اختر الباقة المناسبة، وحدد اليوم والوقت المتاحين لك من الإثنين إلى السبت (من 10:00 صباحاً إلى 18:00 مساءً). فور التأكيد عبر واتساب، يجهز فريقنا التقني البلاطو والكاميرات لاستقبالك.',
+      "La réservation s'effectue directement en ligne en toute simplicité : parcourez nos formules dans la section Services, choisissez votre prestation et sélectionnez votre date et votre créneau horaire parmi nos disponibilités du lundi au samedi (de 10h à 18h). Dès validation, notre équipe prépare le plateau technique pour votre venue. Vous pouvez également échanger directement avec nous via WhatsApp.",
+    questionEn: 'How can I book a session at the studio?',
+    answerEn:
+      'Booking is straightforward through our online platform: explore our packages in the Services section, select your preferred formula, and choose your preferred date and time slot from Monday to Saturday (10:00 AM to 6:00 PM). Upon confirmation via WhatsApp, our technical team prepares the studio set and calibration for your session.',
   },
   {
     id: 'faq-3',
     number: '03',
     questionFr: 'Puis-je venir avec mon propre concept ou scénario ?',
     answerFr:
-      "Tout à fait. Vous conservez l'entière direction artistique et éditoriale de vos contenus. Que vous arriviez avec un conducteur détaillé, un script ou simplement une idée directrice, nous adaptons le plateau (disposition des micros, cadrages, ambiance lumineuse et néons) pour sublimer votre univers sans jamais le dénaturer.",
-    questionAr: 'هل يمكنني الحضور بفكرتي أو السيناريو الخاص بي ؟',
-    answerAr:
-      'بكل تأكيد. تحتفظ بالتحكم الكامل في المحتوى والرؤية الفنية لمشروعك. سواء كان لديك سيناريو مفصل أو فكرة عامة، نكيف البلاطو وتوزيع الميكروفونات والإضاءة وزوايا التصوير لتجسيد هويتك بأفضل صورة.',
+      "Absolument. Vous conservez l'entière direction artistique et éditoriale de vos contenus. Que vous arriviez avec un conducteur détaillé, un script ou simplement une idée directrice, nous adaptons le plateau (disposition des micros, cadrages, ambiance lumineuse et néons) pour sublimer votre univers sans jamais le dénaturer.",
+    questionEn: 'Can I bring my own creative concept or script?',
+    answerEn:
+      'Absolutely. You maintain complete creative and editorial ownership over your content. Whether you arrive with a detailed storyboard, a full script, or an outline concept, we adapt the studio setup (microphone placement, camera framing, lighting atmosphere, and accent colors) to elevate your identity.',
   },
   {
     id: 'faq-4',
     number: '04',
     questionFr: 'Comment obtenir un devis personnalisé ?',
     answerFr:
-      "Pour les projets d'envergure, les besoins de tournage sur une demi-journée ou journée complète, ou les formats nécessitant des décors et configurations sur mesure, contactez-nous par WhatsApp ou via notre formulaire de contact. Nous analysons vos contraintes techniques et vous transmettons un devis précis sous 24 à 48 heures.",
-    questionAr: 'كيف أحصل على عرض سعر مخصص لمشروعي ؟',
-    answerAr:
-      'للمشاريع الكبرى أو أيام التصوير الكاملة أو الإنتاجات التي تتطلب ديكورات وتجهيزات مخصصة، تواصل معنا مباشرة عبر واتساب. نقوم بدراسة متطلباتك التقنية وتزويدك بعرض مفصل وشفاف في غضون 24 إلى 48 ساعة.',
+      "Pour les projets d'envergure, les besoins de tournage sur une demi-journée ou journée complète, ou les formats nécessitant des décors et configurations sur mesure, contactez-nous par WhatsApp. Nous analysons vos contraintes techniques et vous transmettons un devis précis sous 24 à 48 heures.",
+    questionEn: 'How can I request a customized quote for large projects?',
+    answerEn:
+      'For extensive projects, full-day filming, recurring series, or custom set design requirements, please reach out to us directly on WhatsApp. We assess your technical specifications and provide a detailed, transparent proposal within 24 to 48 hours.',
   },
   {
     id: 'faq-5',
@@ -64,9 +64,9 @@ const FAQS: FaqItem[] = [
     questionFr: 'Combien de temps à l’avance faut-il réserver ?',
     answerFr:
       "Nous vous conseillons de réserver entre 3 et 7 jours à l'avance afin de vous assurer de la disponibilité du créneau qui vous convient le mieux. Pour les demandes urgentes ou les opportunités de dernière minute, écrivez-nous directement sur WhatsApp : nous faisons le maximum pour vous proposer une solution selon le planning du jour.",
-    questionAr: 'كم من الوقت مسبقاً ينبغي علي الحجز ؟',
-    answerAr:
-      'ننصح بالحجز قبل 3 إلى 7 أيام لضمان توفر الموعد والوقت الذي يناسبك. بالنسبة للطلبات المستعجلة، راسلنا مباشرة عبر واتساب وسنبذل قصارى جهدنا لبرمجة جلستك حسب توفر الاستوديو.',
+    questionEn: 'How far in advance should I book my session?',
+    answerEn:
+      'We recommend booking 3 to 7 days in advance to secure your preferred date and time slot. For urgent or last-minute opportunities, text us directly on WhatsApp and we will do our best to accommodate your production based on studio availability.',
   },
   {
     id: 'faq-6',
@@ -74,9 +74,9 @@ const FAQS: FaqItem[] = [
     questionFr: 'Puis-je demander des modifications après la production ?',
     answerFr:
       'Oui. Toutes nos formules incluant la post-production comprennent un tour de révision complet. Vous recevez une première version de travail pour vérifier le rythme, les coupes, le mixage voix et le titrage. Nous appliquons vos retours avec soin avant de vous livrer la version finale masterisée en très haute définition.',
-    questionAr: 'هل يمكنني طلب تعديلات على الفيديو بعد المونتاج ؟',
-    answerAr:
-      'نعم، جميع باقاتنا التي تتضمن المونتاج تشمل جولة مراجعة كاملة. نرسل لك نسخة أولية للاطلاع على الإيقاع والقصات والترجمة وماسترينغ الصوت، ونطبق ملاحظاتك بدقة قبل تسليم النسخة النهائية بدقة 4K.',
+    questionEn: 'Can I request edits and revisions after the video is produced?',
+    answerEn:
+      'Yes. All our post-production packages include a full revision round. You receive a first review cut to verify pacing, cuts, audio balancing, and animated captions. We apply your feedback diligently before delivering your mastered 4K final files.',
   },
 ];
 
@@ -89,8 +89,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onStartBooking }) => {
   };
 
   const whatsappHref = `https://wa.me/${STUDIO_WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-    language === 'ar'
-      ? 'مرحباً استوديو TRA، أود الاستفسار حول خدمات وتجهيزات الاستوديو.'
+    language === 'en'
+      ? 'Hello TRA Studio, I would like to inquire about your production packages and studio availability.'
       : 'Bonjour TRA Studio, je souhaite échanger à propos de vos prestations et disponibilités.'
   )}`;
 
@@ -134,13 +134,13 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onStartBooking }) => {
               <ScrollReveal animation="fade-up" delay={120} duration={600}>
                 <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800/80 backdrop-blur-sm shadow-md dark:shadow-xl space-y-4">
                   <h3 className="text-base font-bold text-zinc-900 dark:text-white tracking-tight">
-                    {language === 'ar'
-                      ? 'هل لديك فكرة أو مشروع خاص ؟ فلنتحدث معاً.'
+                    {language === 'en'
+                      ? 'Have a specific project in mind? Let’s talk.'
                       : 'Vous avez un projet en tête ? Parlons-en.'}
                   </h3>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed">
-                    {language === 'ar'
-                      ? 'فريقنا رهن إشارتك لمناقشة المتطلبات وتجهيز البلاطو وتحديد موعد جلستك القادمة.'
+                    {language === 'en'
+                      ? 'Our team is at your service to review your technical requirements, calibrate the studio set, and schedule your next session.'
                       : 'Notre équipe est à votre écoute pour évaluer vos besoins, adapter le plateau et planifier votre prochaine session.'}
                   </p>
                   <div className="pt-2 flex flex-col sm:flex-row items-stretch gap-3">
@@ -166,8 +166,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onStartBooking }) => {
             <div className="divide-y divide-zinc-200 dark:divide-zinc-800/90 border-y border-zinc-200 dark:border-zinc-800/90">
               {FAQS.map((item) => {
                 const isOpen = openId === item.id;
-                const question = language === 'ar' ? item.questionAr : item.questionFr;
-                const answer = language === 'ar' ? item.answerAr : item.answerFr;
+                const question = language === 'en' ? item.questionEn : item.questionFr;
+                const answer = language === 'en' ? item.answerEn : item.answerFr;
 
                 return (
                   <div key={item.id} className="transition-colors duration-200">
@@ -229,13 +229,13 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onStartBooking }) => {
               <ScrollReveal animation="fade-up" delay={150} duration={600}>
                 <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800/80 shadow-md space-y-3">
                   <h3 className="text-base font-bold text-zinc-900 dark:text-white tracking-tight">
-                    {language === 'ar'
-                      ? 'هل لديك فكرة أو استفسار ؟ فلنتحدث معاً.'
+                    {language === 'en'
+                      ? 'Have a specific project in mind? Let’s talk.'
                       : 'Vous avez un projet en tête ? Parlons-en.'}
                   </h3>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed">
-                    {language === 'ar'
-                      ? 'فريقنا رهن إشارتك لمناقشة المتطلبات وتجهيز البلاطو وتحديد موعد جلستك القادمة.'
+                    {language === 'en'
+                      ? 'Our team is at your service to review your technical requirements, calibrate the studio set, and schedule your next session.'
                       : 'Notre équipe est à votre écoute pour évaluer vos besoins, adapter le plateau et planifier votre prochaine session.'}
                   </p>
                   <div className="pt-2">

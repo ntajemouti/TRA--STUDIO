@@ -20,16 +20,18 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ settings }) => {
-  const { t, language } = useThemeLanguage();
+  const { t, language, isDark } = useThemeLanguage();
   const currentYear = new Date().getFullYear();
+
+  const logoSrc = isDark ? './tra-logo-white.png' : './tra-logo-black.png';
 
   // Studio Verified Details
   const studioName = settings?.studioName || 'TRA Studio';
   const waNumber = settings?.whatsappNumber || STUDIO_WHATSAPP_NUMBER;
   const cleanWaNumber = waNumber.replace(/[^0-9]/g, '');
   const waUrl = `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
-    language === 'ar'
-      ? 'مرحباً استوديو TRA، أود الاستفسار حول خدمات وتجهيزات الاستوديو.'
+    language === 'en'
+      ? 'Hello TRA Studio, I would like to inquire about your production packages and studio availability.'
       : 'Bonjour TRA Studio, je souhaite obtenir des informations sur vos prestations et disponibilités.'
   )}`;
   const phone = settings?.phone || '+212 660-719968';
@@ -37,9 +39,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
   const igUrl =
     settings?.instagramUrl || 'https://www.instagram.com/tra__studio?igsi=MThkb3NqdzBmODVuYQ==';
   const address =
-    language === 'ar'
-      ? 'حي العلويين، شارع الحسن الثاني، عمارة ب، الطابق الأول، تمارة'
-      : settings?.address || 'Hay Al Alaouiyine, Boulevard Hassan II, Imm. B, 1er Étage, Témara';
+    settings?.address || 'Hay Al Alaouiyine, Boulevard Hassan II, Imm. B, 1er Étage, Témara';
   const itineraryUrl =
     'https://www.google.com/maps/dir/?api=1&destination=TRA+STUDIO,+Boulevard+Hassan+II,+Temara';
 
@@ -86,7 +86,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
               title={studioName}
             >
               <img
-                src="./tra-logo.png"
+                src={logoSrc}
                 alt={studioName}
                 className="h-10 sm:h-12 w-auto object-contain"
                 loading="lazy"
@@ -100,7 +100,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
             {/* Quick site links */}
             <div className="pt-2 space-y-2.5">
               <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 font-bold block">
-                {language === 'ar' ? 'أقسام الموقع' : 'Plan du site'}
+                {language === 'en' ? 'Quick Links' : 'Plan du site'}
               </span>
               <nav aria-label="Navigation secondaire" className="flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm">
                 <a
@@ -246,7 +246,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
           <div className="lg:col-span-4 space-y-3">
             <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-900 dark:text-white font-bold flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
-              <span>{language === 'ar' ? 'موقعنا على الخريطة' : 'Localisation Studio'}</span>
+              <span>{language === 'en' ? 'Studio Location' : 'Localisation Studio'}</span>
             </h4>
 
             {/* Embedded map iframe */}
@@ -289,7 +289,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
             onClick={scrollToTop}
             className="inline-flex items-center gap-1.5 hover:text-studio-red transition-colors cursor-pointer font-medium"
           >
-            <span>{language === 'ar' ? 'العودة إلى الأعلى' : 'Haut de page'}</span>
+            <span>{language === 'en' ? 'Back to top' : 'Haut de page'}</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>

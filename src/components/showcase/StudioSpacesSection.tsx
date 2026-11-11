@@ -11,7 +11,7 @@ interface StudioSpacesSectionProps {
 export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
   onExploreServices,
 }) => {
-  const { t, isRTL } = useThemeLanguage();
+  const { t } = useThemeLanguage();
 
   const handleScrollToCatalogue = () => {
     if (onExploreServices) {
@@ -66,9 +66,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                   className="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-full bg-studio-red hover:bg-studio-redHover text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-xl shadow-studio-red/30 hover:shadow-studio-red/50 hover:scale-[1.02] active:scale-95 group cursor-pointer border border-studio-redHover/40"
                 >
                   <span>{t('spaces', 'cta')}</span>
-                  <ArrowRight className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                    isRTL ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'
-                  }`} />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
               </div>
             </ScrollReveal>

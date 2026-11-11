@@ -31,46 +31,46 @@ export interface BookingFormData {
 export function buildWhatsAppBookingUrl(
   data: BookingFormData,
   customNumber?: string,
-  lang: 'fr' | 'ar' = 'fr'
+  lang: 'fr' | 'en' = 'fr'
 ): string {
   const targetNumber = (customNumber || STUDIO_WHATSAPP_NUMBER).replace(/[^0-9]/g, '');
 
-  if (lang === 'ar') {
+  if (lang === 'en') {
     const lines: string[] = [
-      '*طلب حجز جديد — استوديو TRA*',
+      '*NEW BOOKING REQUEST — TRA STUDIO*',
       '',
-      `• *الاسم الكامل :* ${data.fullName.trim()}`,
-      `• *رقم الهاتف :* ${data.phone.trim()}`,
+      `• *Full Name:* ${data.fullName.trim()}`,
+      `• *Phone / WhatsApp:* ${data.phone.trim()}`,
     ];
 
     if (data.email && data.email.trim()) {
-      lines.push(`• *البريد الإلكتروني :* ${data.email.trim()}`);
+      lines.push(`• *Email Address:* ${data.email.trim()}`);
     }
 
-    lines.push(`• *نوع الخدمة :* ${data.service}`);
+    lines.push(`• *Requested Package:* ${data.service}`);
 
     if (data.preferredDate && data.preferredDate.trim()) {
-      lines.push(`• *التاريخ المطلوب :* ${data.preferredDate.trim()}`);
+      lines.push(`• *Desired Date:* ${data.preferredDate.trim()}`);
     }
 
     if (data.preferredTime && data.preferredTime.trim()) {
-      lines.push(`• *ساعة البدء :* ${data.preferredTime.trim()}`);
+      lines.push(`• *Start Time:* ${data.preferredTime.trim()}`);
     }
 
     if (data.duration && data.duration.trim()) {
-      lines.push(`• *المدة المطلوبة :* ${data.duration.trim()}`);
+      lines.push(`• *Duration:* ${data.duration.trim()}`);
     }
 
     if (data.message && data.message.trim()) {
       lines.push('');
-      lines.push(`• *تفاصيل المشروع / ملاحظات :*`);
+      lines.push(`• *Project Details / Notes:*`);
       lines.push(data.message.trim());
     }
 
     lines.push('');
     lines.push('___');
-    lines.push('*استوديو TRA — تمارة، المغرب*');
-    lines.push('_تم إرسال الطلب عبر الموقع الإلكتروني_');
+    lines.push('*TRA Studio — Témara, Morocco*');
+    lines.push('_Sent via official website booking portal_');
 
     const fullText = lines.join('\n');
     return `https://wa.me/${targetNumber}?text=${encodeURIComponent(fullText)}`;
