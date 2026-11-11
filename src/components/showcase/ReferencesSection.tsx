@@ -1,182 +1,154 @@
-import React from 'react';
-import { ShieldCheck, Award, CheckCircle2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { Award, ShieldCheck, Sparkles, Building2 } from 'lucide-react';
 import { ScrollReveal } from '../ui/ScrollReveal';
 
-export const ReferencesSection: React.FC = () => {
-  const STATS = [
-    { value: '+150', label: 'Sessions Studio Réalisées', sub: 'Tournages podcast & vidéo' },
-    { value: '+50', label: 'Marques & Créateurs', sub: 'Partenaires accompagnés' },
-    { value: '4K', label: 'Standard Broadcast', sub: 'Caméras cinéma & régie live' },
-    { value: '100%', label: 'Fichiers Remis Immédiatement', sub: 'Rushs bruts exportés sur SSD' },
-  ];
+export interface ReferenceLogo {
+  id: string;
+  name: string;
+  category: string;
+  logoUrl: string;
+}
 
-  const REFERENCES = [
-    {
-      id: 'ref-1',
-      category: 'INSTITUTIONNEL & MINISTÈRES',
-      name: 'Communication Publique & Événements',
-      description: 'Captation officielle, interviews protocolaires et spots de sensibilisation nationale.',
-      badge: 'Institutionnel',
-      highlight: 'Standard Broadcast 4K',
-    },
-    {
-      id: 'ref-2',
-      category: 'HÔTELLERIE & MARQUES DE PRESTIGE',
-      name: 'Sofitel Luxury & Hôtellerie Haut de Gamme',
-      description: 'Vidéos de promotion, captations événementielles et visuels de marque premium.',
-      badge: 'Luxe & Hospitalité',
-      highlight: 'Direction Artistique Cinéma',
-    },
-    {
-      id: 'ref-3',
-      category: 'INDUSTRIE & DÉVELOPPEMENT',
-      name: 'Al Moutmir & Grands Groupes',
-      description: 'Reportages de terrain, témoignages d’experts et valorisation des initiatives d’entreprise.',
-      badge: 'Corporate',
-      highlight: 'Équipe Mobile Terrain',
-    },
-    {
-      id: 'ref-4',
-      category: 'SÉCURITÉ & ORGANISMES NATIONAUX',
-      name: 'Narsa, CNDP & Solamta',
-      description: 'Animations motion design 2D/3D, campagnes de sensibilisation et protection des données.',
-      badge: 'Sensibilisation',
-      highlight: 'Motion Design & 3D',
-    },
-    {
-      id: 'ref-5',
-      category: 'CRÉATEURS & TALK-SHOWS',
-      name: 'Podcasteurs, Créateurs de Contenu & Média',
-      description: 'Émissions hebdomadaires, interviews en table ronde et formats courts 9:16 pour TikTok & Reels.',
-      badge: 'Digital & Média',
-      highlight: 'Multicam Shure SM7B',
-    },
-    {
-      id: 'ref-6',
-      category: 'SANTÉ & EXPERTISES DIRIGEANTS',
-      name: 'Dr Azzouzi & Entretiens Professionnels',
-      description: 'Masterclasses spécialisées, prise de parole de dirigeants et vidéos éducatives de référence.',
-      badge: 'Professionnel',
-      highlight: 'Plateau Privatisé',
-    },
-  ];
+// 13 authentic client references from TRA Studio
+export const CLIENT_REFERENCES: ReferenceLogo[] = [
+  { id: 'colorado', name: 'Colorado', category: 'Peintures & Décoration', logoUrl: './images/references/colorado.png' },
+  { id: 'cmr', name: 'CMR', category: 'Caisse Marocaine des Retraites', logoUrl: './images/references/cmr.png' },
+  { id: 'narsa', name: 'NARSA', category: 'Sécurité Routière', logoUrl: './images/references/narsa.png' },
+  { id: 'cndp', name: 'CNDP', category: 'Protection des Données', logoUrl: './images/references/cndp.png' },
+  { id: 'onssa', name: 'ONSSA', category: 'Sécurité Sanitaire', logoUrl: './images/references/onssa.png' },
+  { id: 'suez', name: 'Suez', category: 'Services & Environnement', logoUrl: './images/references/suez.png' },
+  { id: 'benda', name: 'Benda', category: 'Marque & Design', logoUrl: './images/references/benda.png' },
+  { id: 'solamta', name: 'Solamta', category: 'Industrie & Énergie', logoUrl: './images/references/solamta.png' },
+  { id: 'sprite', name: 'Sprite', category: 'Agroalimentaire & Boissons', logoUrl: './images/references/sprite.png' },
+  { id: 'glovo', name: 'Glovo', category: 'Technologie & Livraison', logoUrl: './images/references/glovo.png' },
+  { id: 'moissons', name: 'Moissons', category: 'Boulangerie & Pâtisserie', logoUrl: './images/references/moissons.png' },
+  { id: 'be-live', name: 'Be Live Hotels', category: 'Hôtellerie & Luxe', logoUrl: './images/references/be-live.png' },
+  { id: 'anda', name: 'ANDA', category: 'Aquaculture Nationale', logoUrl: './images/references/anda.png' },
+];
+
+// Duplicated for 0% -> -50% seamless endless ticker
+const MARQUEE_ITEMS = [...CLIENT_REFERENCES, ...CLIENT_REFERENCES];
+
+export const ReferencesSection: React.FC = () => {
+  const [isPaused, setIsPaused] = useState(false);
+  const [activeBrand, setActiveBrand] = useState<ReferenceLogo | null>(null);
 
   return (
-    <section id="references" className="py-14 sm:py-20 bg-zinc-950 text-white scroll-mt-20 relative overflow-hidden">
-      {/* Ambient Red Glow */}
-      <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-studio-red/10 rounded-full blur-[140px] pointer-events-none"></div>
+    <section id="references" className="py-14 sm:py-20 bg-[#080808] text-white scroll-mt-20 relative overflow-hidden border-y border-zinc-900/80">
+      {/* Ambient Red Glow in Background */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[250px] bg-studio-red/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+      <div className="w-full space-y-8 sm:space-y-10 relative z-10">
+        
         {/* =========================================================================
-            HEADER
+            HEADER: Editorial Title & Subtitle
            ========================================================================= */}
         <ScrollReveal animation="fade-down">
-          <div className="text-center max-w-3xl mx-auto space-y-3.5">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-bold text-zinc-300 shadow-md">
-              <Award className="w-4 h-4 text-studio-red" />
-              <span className="text-white font-black tracking-wider uppercase">CONFIANCE & EXPERTISE</span>
-              <span className="text-zinc-600">•</span>
-              <span className="text-studio-red">TRA STUDIO</span>
+          <div className="text-center max-w-3xl mx-auto px-4 space-y-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-[11px] font-mono tracking-widest text-zinc-300 uppercase shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-studio-red animate-pulse" />
+              <span>TRA Studio • Références & Partenaires</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-tight">
-              Ils font confiance à <span className="text-studio-red">TRA Studio</span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-wide uppercase leading-tight">
+              <span className="text-white">Ils font confiance à </span>
+              <span className="text-studio-red drop-shadow-[0_2px_15px_rgba(139,0,0,0.4)]">
+                TRA Studio
+              </span>
             </h2>
 
-            <p className="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed">
-              Entreprises, institutions, marques prestigieuses et créateurs indépendants nous confient leurs productions audiovisuelles à Témara.
+            <p className="text-xs sm:text-sm md:text-base text-zinc-400 font-normal leading-relaxed max-w-2xl mx-auto">
+              Grandes marques, institutions publiques, groupes d'envergure et créateurs ambitieux qui ont choisi nos plateaux et notre expertise audiovisuelle à Témara.
             </p>
           </div>
         </ScrollReveal>
 
         {/* =========================================================================
-            KEY STATS BAR
+            CONTINUOUS INFINITE TICKER (MOUVEMENT CONTINU AVEC PAUSE SURVOL)
            ========================================================================= */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {STATS.map((stat, idx) => (
-            <ScrollReveal key={idx} animation="zoom-in" delay={idx * 100}>
-              <div className="p-5 sm:p-6 rounded-2xl bg-zinc-900/70 border border-zinc-800/90 shadow-xl flex flex-col justify-between space-y-2 text-center sm:text-left h-full">
-                <span className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-                  <span className="text-studio-red">{stat.value}</span>
-                </span>
-                <div>
-                  <p className="text-xs sm:text-sm font-bold text-zinc-200">
-                    {stat.label}
-                  </p>
-                  <p className="text-[11px] text-zinc-500 font-medium pt-0.5">
-                    {stat.sub}
-                  </p>
+        <div
+          className="relative w-full overflow-hidden py-4 select-none group"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => {
+            setIsPaused(false);
+            setActiveBrand(null);
+          }}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
+        >
+          {/* Left Fade Gradient Mask */}
+          <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 md:w-40 bg-gradient-to-r from-[#080808] to-transparent z-20 pointer-events-none" />
+
+          {/* Right Fade Gradient Mask */}
+          <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 md:w-40 bg-gradient-to-l from-[#080808] to-transparent z-20 pointer-events-none" />
+
+          {/* Continuous Running Track */}
+          <div
+            className="flex items-center gap-4 sm:gap-6 w-max animate-marquee"
+            style={{
+              animationPlayState: isPaused ? 'paused' : 'running',
+              animationDuration: '32s',
+            }}
+          >
+            {MARQUEE_ITEMS.map((brand, index) => {
+              const isHoveredCard = activeBrand?.id === brand.id;
+
+              return (
+                <div
+                  key={`${brand.id}-${index}`}
+                  className="flex-shrink-0"
+                  onMouseEnter={() => setActiveBrand(brand)}
+                  onMouseLeave={() => setActiveBrand(null)}
+                >
+                  <div
+                    className={`relative w-40 sm:w-48 h-24 sm:h-28 rounded-2xl bg-white flex flex-col items-center justify-center p-4 border transition-all duration-300 cursor-pointer shadow-lg ${
+                      isHoveredCard
+                        ? 'border-studio-red scale-105 shadow-xl shadow-studio-red/25 -translate-y-1'
+                        : 'border-zinc-200/80 hover:border-studio-red hover:shadow-studio-red/20 hover:scale-105'
+                    }`}
+                  >
+                    {/* Brand Logo Image */}
+                    <img
+                      src={brand.logoUrl}
+                      alt={brand.name}
+                      loading="lazy"
+                      className="max-h-12 sm:max-h-14 max-w-[125px] sm:max-w-[150px] w-auto h-auto object-contain transition-transform duration-300 filter contrast-105"
+                    />
+
+                    {/* Subtle Category Pill on Hover */}
+                    <div
+                      className={`absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-zinc-950 border text-[9px] sm:text-[10px] font-medium tracking-wide whitespace-nowrap transition-all duration-200 shadow-md ${
+                        isHoveredCard
+                          ? 'border-studio-red text-white opacity-100 translate-y-0'
+                          : 'border-zinc-800 text-zinc-400 opacity-0 translate-y-1 group-hover:opacity-100'
+                      }`}
+                    >
+                      <span>{brand.name}</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </ScrollReveal>
-          ))}
+              );
+            })}
+          </div>
         </div>
 
         {/* =========================================================================
-            REFERENCES GRID
+            INTERACTION HINT / STATS BAR
            ========================================================================= */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {REFERENCES.map((ref, idx) => (
-            <ScrollReveal key={ref.id} animation="fade-up" delay={idx * 80}>
-              <div className="rounded-2xl p-6 bg-zinc-900/50 border border-zinc-800/80 hover:border-studio-red/50 hover:shadow-xl hover:shadow-studio-red/15 transition-all duration-300 flex flex-col justify-between space-y-4 shadow-lg text-left group h-full">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-1 rounded-lg bg-studio-red/15 text-studio-red border border-studio-red/30 text-[10px] font-black uppercase tracking-wider">
-                      {ref.badge}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-studio-red">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>Référence Validée</span>
-                    </span>
-                  </div>
-
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono text-studio-red font-bold uppercase tracking-wider">
-                      {ref.category}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-studio-red transition-colors">
-                      {ref.name}
-                    </h3>
-                  </div>
-
-                  <p className="text-xs text-zinc-400 leading-relaxed">
-                    {ref.description}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-zinc-800/70 flex items-center justify-between text-xs">
-                  <span className="text-zinc-500 text-[11px]">Compétence clé :</span>
-                  <span className="font-semibold text-zinc-300 text-[11px] px-2 py-0.5 rounded bg-zinc-800/60">
-                    {ref.highlight}
-                  </span>
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs font-mono text-zinc-500 pt-2 border-t border-zinc-900">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-3.5 h-3.5 text-studio-red" />
+              <span>Survoler avec la souris pour mettre en pause</span>
+            </div>
+            <div className="hidden sm:inline text-zinc-700">•</div>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-3.5 h-3.5 text-studio-red" />
+              <span>13 Références Institutionnelles & Marques Validées</span>
+            </div>
+          </div>
         </div>
 
-        {/* Studio Commitment Banner */}
-        <ScrollReveal animation="fade-up" delay={150}>
-          <div className="p-6 sm:p-7 rounded-3xl bg-zinc-900/80 border border-zinc-800 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-studio-red/10 border border-studio-red/20 flex items-center justify-center text-studio-red shrink-0">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="text-sm sm:text-base font-bold text-white">
-                  Engagement Qualité & Confidentialité Broadcast
-                </h4>
-                <p className="text-xs text-zinc-400">
-                  Vos données, fichiers bruts et créations sont sécurisés et sauvegardés sur SSD haute vitesse.
-                </p>
-              </div>
-            </div>
-
-            <span className="px-4 py-2 rounded-xl bg-studio-red/15 text-white font-bold text-xs uppercase tracking-wider shrink-0 border border-studio-red/40">
-              TRA Studio Certified
-            </span>
-          </div>
-        </ScrollReveal>
       </div>
     </section>
   );

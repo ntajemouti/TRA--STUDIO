@@ -8,6 +8,7 @@ import { HeroSection } from './components/showcase/HeroSection';
 import { StudioSpacesSection } from './components/showcase/StudioSpacesSection';
 import { Step2Package } from './components/client/Step2Package';
 import { ClientReelsSection } from './components/showcase/ClientReelsSection';
+import { ReferencesSection } from './components/showcase/ReferencesSection';
 import { InstagramSection } from './components/showcase/InstagramSection';
 import { ExperienceSection } from './components/showcase/ExperienceSection';
 import { FaqSection } from './components/showcase/FaqSection';
@@ -86,7 +87,12 @@ export function App() {
             />
           </div>
 
-          {/* 5. Instagram Feed 6 Posts */}
+          {/* 5. Client References & Brand Partners (Continuous Ticker with Pause on Hover) */}
+          <div id="references" className="scroll-mt-20">
+            <ReferencesSection />
+          </div>
+
+          {/* 6. Instagram Feed 6 Posts */}
           <div id="instagram" className="scroll-mt-20">
             <InstagramSection settings={settings} />
           </div>
