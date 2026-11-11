@@ -8,67 +8,39 @@ export interface ClientReelItem {
   posterUrl?: string;
 }
 
-// 15 authentic reels and videos from TRA Studio
+// 8 authentic vertical reels (1080x1920) from TRA Studio, scrambled and varied
 const CLIENT_REELS: ClientReelItem[] = [
   {
-    id: 'tra-reel-01',
-    videoUrl: './reels/tra-reel-01.mp4',
-  },
-  {
-    id: 'tra-reel-02',
-    videoUrl: './reels/tra-reel-02.mp4',
+    id: 'tra-reel-06',
+    videoUrl: './reels/tra-reel-06.mp4',
   },
   {
     id: 'tra-reel-03',
     videoUrl: './reels/tra-reel-03.mp4',
   },
   {
-    id: 'tra-reel-04',
-    videoUrl: './reels/tra-reel-04.mp4',
+    id: 'tra-reel-08',
+    videoUrl: './reels/tra-reel-08.mp4',
   },
   {
-    id: 'tra-reel-05',
-    videoUrl: './reels/tra-reel-05.mp4',
-  },
-  {
-    id: 'tra-reel-06',
-    videoUrl: './reels/tra-reel-06.mp4',
+    id: 'tra-reel-01',
+    videoUrl: './reels/tra-reel-01.mp4',
   },
   {
     id: 'tra-reel-07',
     videoUrl: './reels/tra-reel-07.mp4',
   },
   {
-    id: 'tra-reel-08',
-    videoUrl: './reels/tra-reel-08.mp4',
+    id: 'tra-reel-04',
+    videoUrl: './reels/tra-reel-04.mp4',
   },
   {
-    id: 'tra-reel-09',
-    videoUrl: './reels/tra-reel-09.mp4',
+    id: 'tra-reel-02',
+    videoUrl: './reels/tra-reel-02.mp4',
   },
   {
-    id: 'tra-reel-10',
-    videoUrl: './reels/tra-reel-10.mp4',
-  },
-  {
-    id: 'tra-reel-11',
-    videoUrl: './reels/tra-reel-11.mp4',
-  },
-  {
-    id: 'tra-reel-12',
-    videoUrl: './reels/tra-reel-12.mp4',
-  },
-  {
-    id: 'tra-reel-13',
-    videoUrl: './reels/tra-reel-13.mp4',
-  },
-  {
-    id: 'tra-reel-14',
-    videoUrl: './reels/tra-reel-14.mp4',
-  },
-  {
-    id: 'tra-reel-15',
-    videoUrl: './reels/tra-reel-15.mp4',
+    id: 'tra-reel-05',
+    videoUrl: './reels/tra-reel-05.mp4',
   },
 ];
 
