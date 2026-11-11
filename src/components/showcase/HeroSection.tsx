@@ -65,15 +65,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-between md:justify-center py-6 sm:py-8 md:py-0">
         
         {/* Text Block */}
-        <div className="max-w-3xl space-y-3 sm:space-y-4 md:space-y-5 pt-2 sm:pt-4 text-start">
+        <div className="max-w-3xl space-y-4 sm:space-y-5 md:space-y-6 pt-2 sm:pt-4 text-start">
           
           {/* Eyebrow */}
-          <p className="font-sans text-[11px] sm:text-xs font-bold tracking-[0.2em] text-zinc-300 uppercase select-none drop-shadow-md">
+          <p className="font-sans text-[11px] sm:text-xs font-bold tracking-[0.22em] text-zinc-300 uppercase select-none drop-shadow-md mb-2">
             {t('hero', 'eyebrow')}
           </p>
 
           {/* Main Headline: Modern, bold, crystal clear & ultra-readable */}
-          <h1 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-[4.3rem] xl:text-[4.8rem] tracking-tight leading-[1.08] drop-shadow-2xl">
+          <h1 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.5rem] tracking-normal leading-[1.24] sm:leading-[1.18] drop-shadow-2xl space-y-1">
             <span className="block text-white">
               {t('hero', 'title_line1')}
             </span>
@@ -83,12 +83,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </h1>
 
           {/* Subtitle / Paragraph */}
-          <p className="font-sans text-xs sm:text-sm md:text-base text-zinc-200 font-normal leading-relaxed max-w-xl drop-shadow-md">
+          <p className="font-sans text-sm sm:text-base md:text-lg text-zinc-200 font-normal leading-relaxed max-w-2xl pt-2 drop-shadow-md">
             {t('hero', 'subtitle')}
           </p>
 
           {/* CTAs on desktop/tablet */}
-          <div className="hidden md:flex items-center gap-3.5 pt-3 sm:pt-4">
+          <div className="hidden md:flex items-center gap-4 pt-4 sm:pt-6">
             {/* 1. Phone Button */}
             <a
               href={`tel:${phoneCallNumber}`}

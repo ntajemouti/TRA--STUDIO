@@ -38,11 +38,11 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 2xl:gap-16 items-center">
           
           {/* LEFT COLUMN: EDITORIAL PRESENTATION */}
-          <div className="lg:col-span-5 xl:col-span-4 space-y-5 text-start">
+          <div className="lg:col-span-5 xl:col-span-4 space-y-6 sm:space-y-7 text-start">
             
             {/* 1. Headline */}
             <ScrollReveal animation="fade-up" delay={60} duration={650}>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.35rem] xl:text-[2.7rem] font-black uppercase tracking-tight text-zinc-900 dark:text-white leading-tight flex flex-wrap items-center gap-x-3 gap-y-1">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.35rem] xl:text-[2.7rem] font-display font-extrabold uppercase tracking-normal text-zinc-900 dark:text-white leading-snug flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
                 <span>{t('spaces', 'title_part1')}</span>
                 <span className="text-studio-red inline-flex items-center gap-x-2">
                   <span>{t('spaces', 'title_part2')}</span>
@@ -52,7 +52,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
 
             {/* 2. Narrative Paragraph */}
             <ScrollReveal animation="fade-up" delay={120} duration={700}>
-              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal">
+              <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal my-4">
                 {t('spaces', 'description')}
               </p>
             </ScrollReveal>

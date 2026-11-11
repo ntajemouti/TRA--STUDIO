@@ -72,7 +72,7 @@ function MainAppContent() {
           />
 
           {/* 3. Client References & Brand Partners (Positioned BEFORE Services as requested) */}
-          <div id="references" className="scroll-mt-20">
+          <div className="w-full">
             <ReferencesSection />
           </div>
 

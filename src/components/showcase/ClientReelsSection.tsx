@@ -294,15 +294,15 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
             HEADER: Title & Paragraph ONLY
            ========================================================================= */}
         <ScrollReveal animation="fade-down">
-          <div className="text-center max-w-3xl mx-auto px-4 space-y-3">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight uppercase leading-tight">
+          <div className="text-center max-w-3xl mx-auto px-4 space-y-4 sm:space-y-5">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-normal uppercase leading-snug">
               <span className="text-zinc-900 dark:text-white">{t('reels', 'title_part1')} </span>
               <span className="text-[#8B0000] drop-shadow-[0_2px_15px_rgba(139,0,0,0.35)]">
                 {t('reels', 'title_part2')}
               </span>
             </h2>
 
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-2xl mx-auto pt-1">
               {t('reels', 'subtitle')}
             </p>
           </div>

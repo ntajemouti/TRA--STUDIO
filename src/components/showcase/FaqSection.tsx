@@ -113,17 +113,17 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onStartBooking }) => {
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28 text-start">
             
             <ScrollReveal animation="fade-down" duration={600}>
-              <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono tracking-widest text-zinc-600 dark:text-zinc-400 uppercase shadow-sm">
+              <div className="space-y-4 sm:space-y-5">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono tracking-widest text-zinc-600 dark:text-zinc-400 uppercase shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
                   <span>{t('faq', 'badge')}</span>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold uppercase tracking-tight text-zinc-900 dark:text-white leading-[1.08]">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold uppercase tracking-normal text-zinc-900 dark:text-white leading-snug">
                   {t('faq', 'title')}
                 </h2>
 
-                <p className="text-xs sm:text-sm md:text-base text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed">
+                <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed pt-1">
                   {t('faq', 'subtitle')}
                 </p>
               </div>

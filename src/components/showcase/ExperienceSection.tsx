@@ -114,12 +114,12 @@ export const ExperienceSection: React.FC = () => {
             SECTION HEADER: Clean & Editorial
            ========================================================================= */}
         <ScrollReveal animation="fade-down" duration={700}>
-          <div className="max-w-3xl space-y-3 sm:space-y-4 text-start">
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold uppercase tracking-tight text-zinc-900 dark:text-white leading-[1.08]">
+          <div className="max-w-3xl space-y-4 sm:space-y-5 text-start">
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold uppercase tracking-normal text-zinc-900 dark:text-white leading-tight">
               {t('experience', 'title')}
             </h2>
 
-            <p className="text-sm sm:text-base lg:text-lg text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base lg:text-lg text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-2xl pt-1">
               {t('experience', 'subtitle')}
             </p>
           </div>
@@ -213,7 +213,7 @@ export const ExperienceSection: React.FC = () => {
                   >
                     {/* Big Title */}
                     <h3
-                      className={`text-2xl xl:text-3xl font-display font-extrabold uppercase tracking-tight leading-tight mb-4 transition-colors duration-300 ${
+                      className={`text-2xl xl:text-3xl font-display font-extrabold uppercase tracking-normal leading-snug mb-4 transition-colors duration-300 ${
                         isActive
                           ? 'text-zinc-900 dark:text-white'
                           : 'text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-700 dark:group-hover:text-zinc-200'
@@ -323,7 +323,7 @@ export const ExperienceSection: React.FC = () => {
                 >
                   {/* Big Title */}
                   <h3
-                    className={`text-xl sm:text-2xl font-display font-extrabold uppercase tracking-tight leading-snug transition-colors duration-300 ${
+                    className={`text-xl sm:text-2xl font-display font-extrabold uppercase tracking-normal leading-snug transition-colors duration-300 ${
                       isActive ? 'text-zinc-900 dark:text-white' : 'text-zinc-600 dark:text-zinc-400'
                     }`}
                   >

@@ -40,10 +40,32 @@
     background-color: var(--studio-bg);
     color: #18181B;
     transition: background-color 0.25s ease, color 0.25s ease;
+    letter-spacing: 0.015em;
+    word-spacing: 0.05em;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   html.dark body {
     color: #F4F4F5;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: 0.025em;
+    word-spacing: 0.07em;
+    line-height: 1.35;
+  }
+
+  p {
+    letter-spacing: 0.015em;
+    word-spacing: 0.05em;
+    line-height: 1.75;
+  }
+
+  span, a, button, input, label, li {
+    word-spacing: 0.04em;
   }
 
   /* Sleek Studio Dark Scrollbar */

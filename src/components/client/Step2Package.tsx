@@ -159,16 +159,16 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
           SECTION HEADER: Clean & Clear
          ========================================================================= */}
       <ScrollReveal animation="fade-down" duration={600}>
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono tracking-widest text-zinc-600 dark:text-zinc-400 uppercase shadow-sm">
+        <div className="text-center max-w-3xl mx-auto space-y-4 sm:space-y-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono tracking-widest text-zinc-600 dark:text-zinc-400 uppercase shadow-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
             <span>{t('services', 'badge')}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight text-zinc-900 dark:text-white uppercase drop-shadow-sm leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-normal text-zinc-900 dark:text-white uppercase drop-shadow-sm leading-snug">
             {t('services', 'title')}
           </h2>
-          <p className="text-xs sm:text-sm md:text-base text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-xl mx-auto">
+          <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-2xl mx-auto pt-1">
             {t('services', 'subtitle')}
           </p>
         </div>

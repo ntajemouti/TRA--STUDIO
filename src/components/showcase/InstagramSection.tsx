@@ -102,7 +102,7 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
             SECTION HEADER
            ========================================================================= */}
         <ScrollReveal animation="fade-down">
-          <div className="text-center max-w-3xl mx-auto px-4 space-y-3">
+          <div className="text-center max-w-3xl mx-auto px-4 space-y-4 sm:space-y-5">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 shadow-sm">
               <Instagram className="w-4 h-4 text-studio-red" />
               <span className="font-extrabold tracking-wider uppercase">{t('instagram', 'badge')}</span>
@@ -110,12 +110,12 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
               <span className="text-studio-red font-semibold">@{handle}</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-zinc-900 dark:text-white leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold uppercase tracking-normal text-zinc-900 dark:text-white leading-snug">
               <span>{t('instagram', 'title_part1')} </span>
               <span className="text-studio-red">{t('instagram', 'title_part2')}</span>
             </h2>
 
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed pt-1">
               {t('instagram', 'subtitle')}
             </p>
           </div>
