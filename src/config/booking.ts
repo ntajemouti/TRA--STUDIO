@@ -25,12 +25,58 @@ export interface BookingFormData {
 
 /**
  * Builds the official Click-to-Chat WhatsApp URL
- * Uses clean, universal markdown bullets to prevent encoding corruption () across devices.
+ * Uses clean markdown bullets to prevent encoding corruption across devices.
  * Format: https://wa.me/NUMBER?text=ENCODED_MESSAGE
  */
-export function buildWhatsAppBookingUrl(data: BookingFormData, customNumber?: string): string {
+export function buildWhatsAppBookingUrl(
+  data: BookingFormData,
+  customNumber?: string,
+  lang: 'fr' | 'ar' = 'fr'
+): string {
   const targetNumber = (customNumber || STUDIO_WHATSAPP_NUMBER).replace(/[^0-9]/g, '');
 
+  if (lang === 'ar') {
+    const lines: string[] = [
+      '*طلب حجز جديد — استوديو TRA*',
+      '',
+      `• *الاسم الكامل :* ${data.fullName.trim()}`,
+      `• *رقم الهاتف :* ${data.phone.trim()}`,
+    ];
+
+    if (data.email && data.email.trim()) {
+      lines.push(`• *البريد الإلكتروني :* ${data.email.trim()}`);
+    }
+
+    lines.push(`• *نوع الخدمة :* ${data.service}`);
+
+    if (data.preferredDate && data.preferredDate.trim()) {
+      lines.push(`• *التاريخ المطلوب :* ${data.preferredDate.trim()}`);
+    }
+
+    if (data.preferredTime && data.preferredTime.trim()) {
+      lines.push(`• *ساعة البدء :* ${data.preferredTime.trim()}`);
+    }
+
+    if (data.duration && data.duration.trim()) {
+      lines.push(`• *المدة المطلوبة :* ${data.duration.trim()}`);
+    }
+
+    if (data.message && data.message.trim()) {
+      lines.push('');
+      lines.push(`• *تفاصيل المشروع / ملاحظات :*`);
+      lines.push(data.message.trim());
+    }
+
+    lines.push('');
+    lines.push('___');
+    lines.push('*استوديو TRA — تمارة، المغرب*');
+    lines.push('_تم إرسال الطلب عبر الموقع الإلكتروني_');
+
+    const fullText = lines.join('\n');
+    return `https://wa.me/${targetNumber}?text=${encodeURIComponent(fullText)}`;
+  }
+
+  // Default French format
   const lines: string[] = [
     '*NOUVELLE DEMANDE DE RÉSERVATION — TRA STUDIO*',
     '',

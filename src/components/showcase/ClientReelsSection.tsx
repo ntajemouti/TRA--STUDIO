@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Volume2, VolumeX, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { ScrollReveal } from '../ui/ScrollReveal';
+import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 
 export interface ClientReelItem {
   id: string;
@@ -280,8 +281,10 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
     }
   };
 
+  const { t } = useThemeLanguage();
+
   return (
-    <section id="reels" className="pt-14 pb-8 sm:pt-20 sm:pb-10 bg-studio-bg text-white scroll-mt-20 relative overflow-hidden">
+    <section id="reels" className="pt-14 pb-8 sm:pt-20 sm:pb-10 bg-white dark:bg-studio-bg text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden transition-colors duration-250">
       {/* Ambient background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-gradient-to-r from-studio-red/10 via-studio-red/15 to-studio-red/10 rounded-full blur-[160px] pointer-events-none" />
 
@@ -292,26 +295,21 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
            ========================================================================= */}
         <ScrollReveal animation="fade-down">
           <div className="text-center max-w-3xl mx-auto px-4 space-y-3">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-black tracking-wide uppercase leading-tight">
-              <span className="text-white">Des reels et vidéos </span>
-              <span className="text-[#8B0000] drop-shadow-[0_2px_15px_rgba(139,0,0,0.4)]">
-                de nos clients
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight uppercase leading-tight">
+              <span className="text-zinc-900 dark:text-white">{t('reels', 'title_part1')} </span>
+              <span className="text-[#8B0000] drop-shadow-[0_2px_15px_rgba(139,0,0,0.35)]">
+                {t('reels', 'title_part2')}
               </span>
             </h2>
 
-            <p className="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed max-w-2xl mx-auto">
-              Explorez les vidéos produites dans nos studios et découvrez ce que nos clients ont créé avec notre expertise.
-              Inspirez-vous et laissez-nous sublimer vos projets !
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-2xl mx-auto">
+              {t('reels', 'subtitle')}
             </p>
           </div>
         </ScrollReveal>
 
         {/* =========================================================================
-            INFINITE CIRCULAR REELS CAROUSEL:
-            - Desktop: 6 reels visible at once spanning wide from corner to corner ("chadin mn 9nt")
-            - Mobile: Exactly 1 reel visible at a time
-            - Continuous infinite circle like Podcasty without rewind ("boucle infinie / da2ira")
-            - Auto-scrolls every 10 seconds smoothly
+            INFINITE CIRCULAR REELS CAROUSEL
            ========================================================================= */}
         <ScrollReveal animation="fade-up">
           <div
@@ -323,7 +321,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
             <button
               type="button"
               onClick={handlePrev}
-              className="hidden md:flex absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-zinc-900/95 border border-zinc-700/80 text-white items-center justify-center shadow-2xl backdrop-blur-md transition-all duration-200 z-30 hover:scale-110 hover:border-[#8B0000] hover:bg-zinc-800 cursor-pointer"
+              className="hidden md:flex absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 dark:bg-zinc-900/95 border border-zinc-200 dark:border-zinc-700/80 text-zinc-800 dark:text-white items-center justify-center shadow-xl dark:shadow-2xl backdrop-blur-md transition-all duration-200 z-30 hover:scale-110 hover:border-[#8B0000] hover:text-[#8B0000] cursor-pointer"
               aria-label="Reel précédent"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -332,7 +330,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
             <button
               type="button"
               onClick={handleNext}
-              className="hidden md:flex absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-zinc-900/95 border border-zinc-700/80 text-white items-center justify-center shadow-2xl backdrop-blur-md transition-all duration-200 z-30 hover:scale-110 hover:border-[#8B0000] hover:bg-zinc-800 cursor-pointer"
+              className="hidden md:flex absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 dark:bg-zinc-900/95 border border-zinc-200 dark:border-zinc-700/80 text-zinc-800 dark:text-white items-center justify-center shadow-xl dark:shadow-2xl backdrop-blur-md transition-all duration-200 z-30 hover:scale-110 hover:border-[#8B0000] hover:text-[#8B0000] cursor-pointer"
               aria-label="Reel suivant"
             >
               <ChevronRight className="w-5 h-5" />

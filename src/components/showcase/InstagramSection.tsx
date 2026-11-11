@@ -2,6 +2,7 @@ import React from 'react';
 import { Instagram, ExternalLink } from 'lucide-react';
 import { StudioSettings } from '../../types';
 import { ScrollReveal } from '../ui/ScrollReveal';
+import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 
 interface InstagramSectionProps {
   settings?: StudioSettings;
@@ -83,6 +84,7 @@ const INSTAGRAM_POSTS: InstagramPost[] = [
 ];
 
 export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) => {
+  const { t } = useThemeLanguage();
   const instagramUrl = settings?.instagramUrl || 'https://www.instagram.com/tra__studio?igsi=MThkb3NqdzBmODVuYQ==';
   const handle = settings?.instagramHandle || 'tra__studio';
 
@@ -91,29 +93,30 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
   };
 
   return (
-    <section id="instagram" className="pt-6 sm:pt-8 pb-14 sm:pb-20 bg-studio-bg text-white scroll-mt-20 relative overflow-hidden">
+    <section id="instagram" className="pt-6 sm:pt-8 pb-14 sm:pb-20 bg-zinc-50 dark:bg-studio-bg text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden transition-colors duration-250">
       {/* Ambient decorative glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-studio-red/10 rounded-full blur-[140px] pointer-events-none"></div>
 
       <div className="w-full px-2 sm:px-4 md:px-6 lg:px-8 space-y-8 sm:space-y-10 relative z-10">
         {/* =========================================================================
-            SECTION HEADER: Balanced spacing right after reels section
+            SECTION HEADER
            ========================================================================= */}
         <ScrollReveal animation="fade-down">
           <div className="text-center max-w-3xl mx-auto px-4 space-y-3">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-bold text-zinc-300 shadow-md">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 shadow-sm">
               <Instagram className="w-4 h-4 text-studio-red" />
-              <span className="text-white font-black tracking-wider uppercase">COMMUNAUTÉ & COULISSES</span>
-              <span className="text-zinc-600">•</span>
+              <span className="font-extrabold tracking-wider uppercase">{t('instagram', 'badge')}</span>
+              <span className="text-zinc-400 dark:text-zinc-600">•</span>
               <span className="text-studio-red font-semibold">@{handle}</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-tight">
-              Suivez-nous sur <span className="text-studio-red">Instagram</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-zinc-900 dark:text-white leading-tight">
+              <span>{t('instagram', 'title_part1')} </span>
+              <span className="text-studio-red">{t('instagram', 'title_part2')}</span>
             </h2>
 
-            <p className="text-sm sm:text-base text-zinc-400 font-normal leading-relaxed">
-              Découvrez nos coulisses de tournage, les nouveaux setups d'éclairage et les projets réalisés au studio au quotidien.
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed">
+              {t('instagram', 'subtitle')}
             </p>
           </div>
         </ScrollReveal>

@@ -10,12 +10,40 @@
     --tra-red-rgb: 139, 0, 0;
     --tra-black: #0A0A0A;
     --tra-offwhite: #F5F5F5;
+
+    /* Light Theme Defaults */
+    --studio-bg: #FAFAFA;
+    --studio-card: #FFFFFF;
+    --studio-card-hover: #F4F4F5;
+    --studio-border: #E4E4E7;
+    --studio-border-light: #D4D4D8;
+    --studio-muted: #71717A;
+    --studio-subtle: #A1A1AA;
   }
+
+  html.dark {
+    /* Dark Theme Studio Noir */
+    --studio-bg: #0A0A0A;
+    --studio-card: #121212;
+    --studio-card-hover: #181818;
+    --studio-border: #232323;
+    --studio-border-light: #323232;
+    --studio-muted: #8E8E93;
+    --studio-subtle: #5A5A60;
+  }
+
   html {
     scroll-behavior: smooth;
   }
+
   body {
-    @apply bg-studio-bg text-zinc-100;
+    background-color: var(--studio-bg);
+    color: #18181B;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark body {
+    color: #F4F4F5;
   }
 
   /* Sleek Studio Dark Scrollbar */

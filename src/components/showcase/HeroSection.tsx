@@ -1,6 +1,7 @@
 import React from 'react';
 import { StudioSettings } from '../../types';
 import { ArrowRight, Phone } from 'lucide-react';
+import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 
 interface HeroSectionProps {
   settings: StudioSettings;
@@ -8,13 +9,14 @@ interface HeroSectionProps {
   onExploreStudios?: () => void;
 }
 
-const HERO_BACKGROUND_IMAGE_HD = '/images/hero-mockup/tra-hero-vintage-decor-hd.jpg';
-const HERO_BACKGROUND_IMAGE_ORIGINAL = '/images/hero-mockup/tra-hero-vintage-decor.jpg';
+const HERO_BACKGROUND_IMAGE_HD = './images/hero-mockup/tra-hero-vintage-decor-hd.jpg';
+const HERO_BACKGROUND_IMAGE_ORIGINAL = './images/hero-mockup/tra-hero-vintage-decor.jpg';
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   settings,
   onStartBooking,
 }) => {
+  const { t, isRTL } = useThemeLanguage();
   const phoneCallNumber = (settings?.phone || '+212660719968').replace(/\s+/g, '');
   const displayPhone = settings?.phone || '+212 660-719968';
 
@@ -23,10 +25,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       
       {/* =========================================================================
           BACKGROUND IMAGE: Authentic TRA Studio Vintage Decor Setup
-          - On mobile (phones): object-contain ensures 100% of the decor (chairs, rug, table, clock, mics)
-            is completely visible with zero cropping, paired with ambient blurred backdrop.
-          - On PC screen (desktop): 2048x1528 2K HD Master Photo spanning the full background,
-            with crisp contrast, bright authentic tones, and soft gradient.
          ========================================================================= */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-[#0A0A0A]">
         {/* Ambient blurred backdrop for mobile portrait screens */}
@@ -37,10 +35,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           className="md:hidden absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-110 pointer-events-none"
         />
 
-        {/* High-quality studio photograph:
-            - Mobile/Tablet: 100% uncropped object-contain
-            - PC / Desktop: 2K HD Master (2048x1528) object-cover with crisp contrast
-        */}
+        {/* Studio photograph */}
         <picture>
           <source media="(min-width: 768px)" srcSet={HERO_BACKGROUND_IMAGE_HD} />
           <img
@@ -50,18 +45,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           />
         </picture>
 
-        {/* Desktop left-to-right gradient: soft & translucent so the photo stays crisp & bright */}
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 via-45% to-transparent pointer-events-none" />
+        {/* Desktop gradient overlay */}
+        <div className={`hidden md:block absolute inset-0 pointer-events-none ${
+          isRTL
+            ? 'bg-gradient-to-l from-black/85 via-black/50 via-45% to-transparent'
+            : 'bg-gradient-to-r from-black/85 via-black/45 via-45% to-transparent'
+        }`} />
         
-        {/* Mobile top and bottom vignettes so text and CTAs stay crystal clear */}
+        {/* Mobile top and bottom vignettes */}
         <div className="md:hidden absolute inset-0 bg-gradient-to-b from-black/90 via-transparent via-45% to-black/95 pointer-events-none" />
 
-        {/* Edge fades for seamless blend with navbar and next section */}
+        {/* Edge fades */}
         <div className="absolute top-0 inset-x-0 h-16 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
         <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-black via-black/50 to-transparent pointer-events-none" />
 
         {/* Subtle dark red ambient atmospheric glow (#8B0000) */}
-        <div className="absolute top-1/3 left-10 w-96 h-96 bg-[#8B0000]/20 rounded-full blur-[140px] pointer-events-none" />
+        <div className={`absolute top-1/3 w-96 h-96 bg-[#8B0000]/20 rounded-full blur-[140px] pointer-events-none ${
+          isRTL ? 'right-10' : 'left-10'
+        }`} />
       </div>
 
       {/* =========================================================================
@@ -70,29 +71,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-between md:justify-center py-6 sm:py-8 md:py-0">
         
         {/* Text Block */}
-        <div className="max-w-3xl space-y-3 sm:space-y-4 md:space-y-5 pt-2 sm:pt-4 text-left">
+        <div className="max-w-3xl space-y-3 sm:space-y-4 md:space-y-5 pt-2 sm:pt-4 text-start">
           
-          {/* Eyebrow: PODCAST // REELS // YOUTUBE VIDEO with dark red slashes */}
-          <p className="font-sans text-[10px] sm:text-xs font-bold tracking-[0.22em] text-white uppercase select-none drop-shadow-md">
-            PODCAST <span className="text-[#8B0000] font-black">//</span> REELS <span className="text-[#8B0000] font-black">//</span> YOUTUBE VIDEO
+          {/* Eyebrow */}
+          <p className="font-sans text-[11px] sm:text-xs font-bold tracking-[0.18em] text-white uppercase select-none drop-shadow-md">
+            {t('hero', 'eyebrow')}
           </p>
 
-          {/* Main Headline: Bebas Neue, 2 lines, VOTRE PROCHAINE (White) / IDÉE FORTE COMMENCE ICI. (Dark Red) */}
-          <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] xl:text-[6rem] tracking-wide uppercase leading-[0.92] drop-shadow-2xl">
-            <span className="block text-white">VOTRE PROCHAINE</span>
-            <span className="block text-[#8B0000] drop-shadow-[0_4px_20px_rgba(139,0,0,0.5)]">
-              IDÉE FORTE COMMENCE ICI.
+          {/* Main Headline: Modern, bold, crystal clear & ultra-readable */}
+          <h1 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-[4.4rem] xl:text-[4.9rem] tracking-tight leading-[1.08] drop-shadow-2xl">
+            <span className="block text-white">
+              {t('hero', 'title_line1')}
+            </span>
+            <span className="block text-[#8B0000] drop-shadow-[0_4px_24px_rgba(139,0,0,0.55)]">
+              {t('hero', 'title_line2')}
             </span>
           </h1>
 
           {/* Subtitle / Paragraph */}
-          <p className="font-sans text-xs sm:text-sm text-zinc-300 font-normal leading-relaxed max-w-lg drop-shadow-md">
-            Studio créatif d'exception à Témara pour donner vie à vos projets audio, vidéo et photo.
+          <p className="font-sans text-xs sm:text-sm md:text-base text-zinc-200 font-normal leading-relaxed max-w-xl drop-shadow-md">
+            {t('hero', 'subtitle')}
           </p>
 
-          {/* CTAs on desktop/tablet (Grouped with text on left) */}
+          {/* CTAs on desktop/tablet */}
           <div className="hidden md:flex items-center gap-3.5 pt-3 sm:pt-4">
-            {/* 1. Phone Button (First, Red Icon Button) */}
+            {/* 1. Phone Button */}
             <a
               href={`tel:${phoneCallNumber}`}
               title={`Appeler TRA Studio (${displayPhone})`}
@@ -102,21 +105,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Phone className="w-5 h-5 text-white" />
             </a>
 
-            {/* 2. Réserver une séance Button (Second) */}
+            {/* 2. Primary CTA Button */}
             <button
               type="button"
               onClick={onStartBooking}
-              className="h-12 px-7 rounded-full bg-[#8B0000] hover:bg-[#A00000] text-white font-semibold text-sm tracking-wide shadow-xl shadow-[#8B0000]/40 hover:shadow-[#8B0000]/60 transition-all duration-200 active:scale-95 flex items-center gap-2.5 cursor-pointer border border-[#A00000]/40 hover:scale-[1.02]"
+              className="h-12 px-7 rounded-full bg-[#8B0000] hover:bg-[#A00000] text-white font-bold text-sm tracking-wide shadow-xl shadow-[#8B0000]/40 hover:shadow-[#8B0000]/60 transition-all duration-200 active:scale-95 flex items-center gap-2.5 cursor-pointer border border-[#A00000]/40 hover:scale-[1.02]"
             >
-              <ArrowRight className="w-4 h-4" />
-              <span>Réserver une séance</span>
+              <span>{t('hero', 'cta_book')}</span>
+              <ArrowRight className={`w-4 h-4 ${isRTL ? 'rotate-180' : ''}`} />
             </button>
           </div>
         </div>
 
-        {/* CTAs on mobile (Docked cleanly at the bottom without blocking the decor) */}
+        {/* CTAs on mobile */}
         <div className="md:hidden pt-4 pb-2 flex items-center gap-3">
-          {/* 1. Phone Button (First, Red Icon Button) */}
           <a
             href={`tel:${phoneCallNumber}`}
             aria-label="Appeler TRA Studio"
@@ -125,14 +127,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <Phone className="w-5 h-5 text-white" />
           </a>
 
-          {/* 2. Réserver une séance Button (Second) */}
           <button
             type="button"
             onClick={onStartBooking}
-            className="flex-1 h-11 px-5 rounded-full bg-[#8B0000] hover:bg-[#A00000] text-white font-semibold text-xs tracking-wide shadow-xl shadow-[#8B0000]/40 active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-[#A00000]/40"
+            className="flex-1 h-11 px-5 rounded-full bg-[#8B0000] hover:bg-[#A00000] text-white font-bold text-xs tracking-wide shadow-xl shadow-[#8B0000]/40 active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-[#A00000]/40"
           >
-            <ArrowRight className="w-3.5 h-3.5" />
-            <span>Réserver une séance</span>
+            <span>{t('hero', 'cta_book')}</span>
+            <ArrowRight className={`w-3.5 h-3.5 ${isRTL ? 'rotate-180' : ''}`} />
           </button>
         </div>
 
@@ -140,5 +141,3 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     </section>
   );
 };
-
-

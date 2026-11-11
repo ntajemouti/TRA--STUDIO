@@ -13,8 +13,9 @@ import { InstagramSection } from './components/showcase/InstagramSection';
 import { ExperienceSection } from './components/showcase/ExperienceSection';
 import { FaqSection } from './components/showcase/FaqSection';
 import { StudioBookingModal } from './components/client/StudioBookingModal';
+import { ThemeLanguageProvider } from './context/ThemeLanguageContext';
 
-export function App() {
+function MainAppContent() {
   // Static Studio Data States
   const [packages] = useState<StudioPackage[]>(() => getPackages());
   const [settings] = useState<StudioSettings>(() => getSettings());
@@ -41,7 +42,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-studio-bg text-zinc-100 flex flex-col selection:bg-studio-red selection:text-white">
+    <div className="min-h-screen bg-studio-bg text-zinc-900 dark:text-zinc-100 flex flex-col selection:bg-studio-red selection:text-white transition-colors duration-250">
       {/* Real-time Interactive Scroll Progress Bar */}
       <ScrollProgressBar />
 
@@ -64,14 +65,19 @@ export function App() {
 
         <div className="w-full space-y-4">
 
-          {/* 2. “Our Studio Spaces” Section (Positioned immediately before Services) */}
+          {/* 2. “Our Studio Spaces” Section */}
           <StudioSpacesSection
             onExploreSpaces={() => handleScrollTo('services')}
             onExploreServices={() => handleScrollTo('services')}
           />
 
-          {/* 3. Existing Studio Services Section (Preserved with descriptions, details and pricing) */}
-          <section id="services" className="py-12 sm:py-16 bg-studio-bg scroll-mt-20">
+          {/* 3. Client References & Brand Partners (Positioned BEFORE Services as requested) */}
+          <div id="references" className="scroll-mt-20">
+            <ReferencesSection />
+          </div>
+
+          {/* 4. Studio Services Section */}
+          <section id="services" className="py-12 sm:py-16 bg-studio-bg scroll-mt-20 transition-colors duration-250">
             <div id="catalogue" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <Step2Package
                 packages={packages}
@@ -80,31 +86,26 @@ export function App() {
             </div>
           </section>
 
-          {/* 4. Client Reels & Authentic TRA Videos */}
+          {/* 5. Client Reels & Authentic TRA Videos */}
           <div id="reels" className="scroll-mt-20">
             <ClientReelsSection
               onStartBooking={() => handleOpenBooking('SOCIAL MEDIA CONTENT (Formats Verticaux 9:16)')}
             />
           </div>
 
-          {/* 5. Client References & Brand Partners (Continuous Ticker with Pause on Hover) */}
-          <div id="references" className="scroll-mt-20">
-            <ReferencesSection />
-          </div>
-
-          {/* 6. Instagram Feed 6 Posts */}
+          {/* 6. Instagram Feed 8 Posts */}
           <div id="instagram" className="scroll-mt-20">
             <InstagramSection settings={settings} />
           </div>
 
-          {/* 8. Studio Experience */}
+          {/* 7. Studio Experience */}
           <div id="a-propos" className="scroll-mt-20">
             <div id="experience">
               <ExperienceSection />
             </div>
           </div>
 
-          {/* 9. Frequently Asked Questions */}
+          {/* 8. Frequently Asked Questions */}
           <div id="faq" className="scroll-mt-20">
             <FaqSection onStartBooking={() => handleOpenBooking()} />
           </div>
@@ -112,14 +113,14 @@ export function App() {
         </div>
       </main>
 
-      {/* 10. Modern Editorial Footer with verified location and studio details */}
+      {/* 9. Modern Editorial Footer with verified location and studio details */}
       <Footer
         settings={settings}
         onSelectService={(serviceName) => handleOpenBooking(serviceName)}
         onStartBooking={() => handleOpenBooking()}
       />
 
-      {/* 13. Direct Frontend-Only Booking Modal (Connected to WhatsApp) */}
+      {/* 10. Direct Frontend-Only Booking Modal (Connected to WhatsApp) */}
       <StudioBookingModal
         isOpen={isBookingModalOpen}
         onClose={handleCloseBooking}
@@ -128,6 +129,14 @@ export function App() {
         initialService={selectedServiceForModal}
       />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <ThemeLanguageProvider>
+      <MainAppContent />
+    </ThemeLanguageProvider>
   );
 }
 

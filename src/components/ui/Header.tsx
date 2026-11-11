@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Instagram } from 'lucide-react';
+import { Calendar, Instagram, Sun, Moon } from 'lucide-react';
 import { StudioSettings } from '../../types';
 import { STUDIO_WHATSAPP_NUMBER } from '../../config/booking';
+import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 
 const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
   <svg
@@ -21,20 +22,22 @@ interface HeaderProps {
 
 interface NavItem {
   id: string;
-  label: string;
+  labelKey: string;
   targetId: string;
 }
 
-const NAV_ITEMS: NavItem[] = [
-  { id: 'accueil', label: 'Accueil', targetId: 'hero' },
-  { id: 'univers', label: "L'Univers", targetId: 'univers' },
-  { id: 'services', label: 'Services', targetId: 'services' },
-  { id: 'reels', label: 'Reels', targetId: 'reels' },
-  { id: 'a-propos', label: 'A propos de nous', targetId: 'a-propos' },
-  { id: 'contact', label: 'Contact', targetId: 'contact' },
+const NAV_BASE_ITEMS: NavItem[] = [
+  { id: 'accueil', labelKey: 'accueil', targetId: 'hero' },
+  { id: 'univers', labelKey: 'univers', targetId: 'univers' },
+  { id: 'references', labelKey: 'references', targetId: 'references' },
+  { id: 'services', labelKey: 'services', targetId: 'services' },
+  { id: 'reels', labelKey: 'reels', targetId: 'reels' },
+  { id: 'a-propos', labelKey: 'about', targetId: 'a-propos' },
+  { id: 'contact', labelKey: 'contact', targetId: 'contact' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
+  const { language, isDark, toggleTheme, setLanguage, t } = useThemeLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('accueil');
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
@@ -47,6 +50,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
       const aboutEl = document.getElementById('a-propos') || document.getElementById('experience');
       const reelsEl = document.getElementById('reels');
       const servicesEl = document.getElementById('services') || document.getElementById('catalogue');
+      const referencesEl = document.getElementById('references');
       const universEl = document.getElementById('univers') || document.getElementById('studios');
 
       if (contactEl && scrollPos >= contactEl.offsetTop) {
@@ -57,6 +61,8 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
         setActiveSection('reels');
       } else if (servicesEl && scrollPos >= servicesEl.offsetTop) {
         setActiveSection('services');
+      } else if (referencesEl && scrollPos >= referencesEl.offsetTop) {
+        setActiveSection('references');
       } else if (universEl && scrollPos >= universEl.offsetTop) {
         setActiveSection('univers');
       } else {
@@ -100,31 +106,32 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
   const igUrl = settings?.instagramUrl || 'https://www.instagram.com/tra__studio';
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-black/95 backdrop-blur-md border-b border-zinc-900/90 shadow-2xl transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[80px] sm:h-[88px] md:h-[96px] flex items-center justify-between">
+    <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-900/90 shadow-lg dark:shadow-2xl transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[80px] sm:h-[88px] md:h-[96px] flex items-center justify-between gap-4">
         
         {/* LEFT: OFFICIAL LOGO */}
         <button
           onClick={() => scrollToSection('hero', 'accueil')}
-          className="flex items-center py-2 pr-6 focus:outline-none group cursor-pointer transition-all hover:opacity-95"
+          className="flex items-center py-2 pr-4 sm:pr-6 focus:outline-none group cursor-pointer transition-all hover:opacity-95 shrink-0"
           title={settings?.studioName || 'TRA Studio'}
         >
           <img
-            src="/tra-logo.png"
+            src="./tra-logo.png"
             alt={settings?.studioName || 'TRA Studio'}
-            className="h-[52px] sm:h-[60px] md:h-[66px] lg:h-[69px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+            className="h-[50px] sm:h-[58px] md:h-[64px] lg:h-[68px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
           />
         </button>
 
-        {/* MIDDLE: EDITORIAL NAVIGATION (White words, Red underline & text on hover) */}
+        {/* MIDDLE: EDITORIAL NAVIGATION */}
         <nav
-          className="hidden lg:flex items-center gap-6 xl:gap-8 text-[15px] font-medium"
+          className="hidden xl:flex items-center gap-5 2xl:gap-7 text-[14px] 2xl:text-[15px] font-medium"
           onMouseLeave={() => setHoveredNav(null)}
         >
-          {NAV_ITEMS.map((item) => {
+          {NAV_BASE_ITEMS.map((item) => {
             const isHovered = hoveredNav === item.id;
             const isActive = !hoveredNav && activeSection === item.id;
             const isHighlighted = isHovered || isActive;
+            const label = t('nav', item.labelKey);
 
             return (
               <button
@@ -132,14 +139,16 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
                 type="button"
                 onMouseEnter={() => setHoveredNav(item.id)}
                 onClick={() => scrollToSection(item.targetId, item.id)}
-                className="relative py-2.5 px-1 transition-colors duration-200 cursor-pointer group select-none"
+                className="relative py-2.5 px-1 transition-colors duration-200 cursor-pointer group select-none whitespace-nowrap"
               >
                 <span
                   className={`transition-colors duration-200 ${
-                    isHighlighted ? 'text-studio-red font-semibold' : 'text-white'
+                    isHighlighted
+                      ? 'text-studio-red font-bold'
+                      : 'text-zinc-800 dark:text-zinc-200 group-hover:text-studio-red'
                   }`}
                 >
-                  {item.label}
+                  {label}
                 </span>
 
                 <span
@@ -152,38 +161,83 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
           })}
         </nav>
 
-        {/* RIGHT: "Je réserve 📅" CTA BUTTON ONLY */}
-        <div className="flex items-center gap-3">
+        {/* RIGHT CONTROLS: THEME TOGGLE + LANGUAGE SELECTOR + "JE RÉSERVE" CTA */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          
+          {/* 1. Language Switcher (FR | عربي) */}
+          <div className="flex items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full p-0.5 text-xs font-semibold shadow-inner">
+            <button
+              type="button"
+              onClick={() => setLanguage('fr')}
+              className={`px-2.5 py-1 rounded-full transition-all duration-200 cursor-pointer ${
+                language === 'fr'
+                  ? 'bg-studio-red text-white shadow-sm font-bold'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+              }`}
+              title="Français"
+            >
+              FR
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage('ar')}
+              className={`px-2.5 py-1 rounded-full transition-all duration-200 cursor-pointer font-arabic ${
+                language === 'ar'
+                  ? 'bg-studio-red text-white shadow-sm font-bold'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+              }`}
+              title="العربية"
+            >
+              عربي
+            </button>
+          </div>
+
+          {/* 2. Theme Toggle (Sun/Moon) */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? t('nav', 'theme_light') : t('nav', 'theme_dark')}
+            title={isDark ? t('nav', 'theme_light') : t('nav', 'theme_dark')}
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:text-studio-red dark:hover:text-studio-red hover:border-studio-red/50 transition-all duration-200 cursor-pointer shadow-sm hover:scale-105 active:scale-95"
+          >
+            {isDark ? (
+              <Sun className="w-4 h-4 text-amber-400 transition-transform duration-300 hover:rotate-90" />
+            ) : (
+              <Moon className="w-4 h-4 text-zinc-700 transition-transform duration-300 hover:-rotate-12" />
+            )}
+          </button>
+
+          {/* 3. Booking CTA Button */}
           <button
             type="button"
             onClick={handleBookingClick}
-            className="flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full bg-studio-red hover:bg-studio-redHover text-white font-bold text-sm transition-all duration-200 cursor-pointer shadow-xl shadow-studio-red/40 hover:scale-105 active:scale-95 border border-studio-redHover/40"
+            className="flex items-center gap-2 px-3.5 sm:px-5 md:px-6 py-2 sm:py-2.5 rounded-full bg-studio-red hover:bg-studio-redHover text-white font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer shadow-xl shadow-studio-red/40 hover:scale-105 active:scale-95 border border-studio-redHover/40 whitespace-nowrap"
           >
-            <span>Je réserve</span>
-            <Calendar className="w-4 h-4 ml-0.5" />
+            <span>{t('nav', 'book_now')}</span>
+            <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
           </button>
 
-          {/* Mobile Hamburger Button */}
+          {/* 4. Mobile Hamburger Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Menu de navigation"
-            className="lg:hidden relative w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex flex-col items-center justify-center gap-1.5 focus:outline-none transition-all duration-300 hover:border-studio-red active:scale-95 cursor-pointer ml-1"
+            className="xl:hidden relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col items-center justify-center gap-1.5 focus:outline-none transition-all duration-300 hover:border-studio-red active:scale-95 cursor-pointer ml-1"
             title="Menu"
           >
             <span
-              className={`block w-5 h-[2px] rounded-full transition-all duration-300 ease-in-out ${
-                mobileMenuOpen ? 'translate-y-2 rotate-45 bg-studio-red' : 'bg-white'
+              className={`block w-4 sm:w-5 h-[2px] rounded-full transition-all duration-300 ease-in-out ${
+                mobileMenuOpen ? 'translate-y-2 rotate-45 bg-studio-red' : 'bg-zinc-800 dark:bg-white'
               }`}
             />
             <span
-              className={`block w-5 h-[2px] rounded-full transition-all duration-300 ease-in-out ${
-                mobileMenuOpen ? 'opacity-0 -translate-x-2' : 'bg-white opacity-100'
+              className={`block w-4 sm:w-5 h-[2px] rounded-full transition-all duration-300 ease-in-out ${
+                mobileMenuOpen ? 'opacity-0 -translate-x-2' : 'bg-zinc-800 dark:bg-white opacity-100'
               }`}
             />
             <span
-              className={`block w-5 h-[2px] rounded-full transition-all duration-300 ease-in-out ${
-                mobileMenuOpen ? '-translate-y-2 -rotate-45 bg-studio-red' : 'bg-white'
+              className={`block w-4 sm:w-5 h-[2px] rounded-full transition-all duration-300 ease-in-out ${
+                mobileMenuOpen ? '-translate-y-2 -rotate-45 bg-studio-red' : 'bg-zinc-800 dark:bg-white'
               }`}
             />
           </button>
@@ -192,34 +246,91 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
 
       {/* MOBILE DRAWER MENU */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-black/98 border-b border-zinc-800 px-6 py-6 space-y-4 animate-in slide-in-from-top-2 duration-200">
-          <div className="flex flex-col space-y-3 text-base font-semibold text-white">
-            {NAV_ITEMS.map((item) => (
+        <div className="xl:hidden bg-white/98 dark:bg-black/98 border-b border-zinc-200 dark:border-zinc-800 px-6 py-6 space-y-5 animate-in slide-in-from-top-2 duration-200 shadow-2xl">
+          
+          {/* Mobile Quick Controls: Language & Theme */}
+          <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800/80">
+            <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+              {language === 'ar' ? 'الإعدادات السريعة' : 'Préférences'}
+            </span>
+            <div className="flex items-center gap-3">
+              {/* Language */}
+              <div className="flex items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full p-0.5 text-xs font-semibold">
+                <button
+                  type="button"
+                  onClick={() => setLanguage('fr')}
+                  className={`px-2.5 py-1 rounded-full transition-all duration-200 ${
+                    language === 'fr'
+                      ? 'bg-studio-red text-white shadow-sm font-bold'
+                      : 'text-zinc-600 dark:text-zinc-400'
+                  }`}
+                >
+                  FR
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLanguage('ar')}
+                  className={`px-2.5 py-1 rounded-full transition-all duration-200 font-arabic ${
+                    language === 'ar'
+                      ? 'bg-studio-red text-white shadow-sm font-bold'
+                      : 'text-zinc-600 dark:text-zinc-400'
+                  }`}
+                >
+                  عربي
+                </button>
+              </div>
+
+              {/* Theme */}
               <button
-                key={item.id}
                 type="button"
-                onClick={() => scrollToSection(item.targetId, item.id)}
-                className={`text-left py-2.5 border-b border-zinc-900 transition-colors flex items-center justify-between ${
-                  activeSection === item.id ? 'text-studio-red font-bold' : 'hover:text-studio-red'
-                }`}
+                onClick={toggleTheme}
+                aria-label={isDark ? t('nav', 'theme_light') : t('nav', 'theme_dark')}
+                className="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300"
               >
-                <span>{item.label}</span>
-                {activeSection === item.id && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
+                {isDark ? (
+                  <Sun className="w-4 h-4 text-amber-400" />
+                ) : (
+                  <Moon className="w-4 h-4 text-zinc-700" />
                 )}
               </button>
-            ))}
+            </div>
+          </div>
+
+          {/* Navigation Links */}
+          <div className="flex flex-col space-y-2 text-base font-semibold">
+            {NAV_BASE_ITEMS.map((item) => {
+              const label = t('nav', item.labelKey);
+              const isActive = activeSection === item.id;
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.targetId, item.id)}
+                  className={`text-left py-2.5 border-b border-zinc-100 dark:border-zinc-900 transition-colors flex items-center justify-between ${
+                    isActive
+                      ? 'text-studio-red font-bold'
+                      : 'text-zinc-800 dark:text-zinc-200 hover:text-studio-red'
+                  }`}
+                >
+                  <span>{label}</span>
+                  {isActive && (
+                    <span className="w-2 h-2 rounded-full bg-studio-red" />
+                  )}
+                </button>
+              );
+            })}
           </div>
 
           {/* Social Links on Mobile */}
-          <div className="pt-4 border-t border-zinc-900/90 flex items-center justify-center gap-5">
+          <div className="pt-3 border-t border-zinc-100 dark:border-zinc-900 flex items-center justify-center gap-5">
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
               title="Contacter sur WhatsApp"
-              className="w-12 h-12 rounded-full bg-zinc-900/90 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-studio-red hover:border-studio-red/60 hover:bg-studio-red/10 transition-all duration-200 active:scale-95 shadow-md"
+              className="w-11 h-11 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:text-studio-red hover:border-studio-red/60 transition-all duration-200 active:scale-95 shadow-sm"
             >
               <WhatsAppIcon className="w-5 h-5 fill-current" />
             </a>
@@ -230,7 +341,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
               rel="noopener noreferrer"
               aria-label="Instagram"
               title="Page Instagram @tra__studio"
-              className="w-12 h-12 rounded-full bg-zinc-900/90 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-studio-red hover:border-studio-red/60 hover:bg-studio-red/10 transition-all duration-200 active:scale-95 shadow-md"
+              className="w-11 h-11 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:text-studio-red hover:border-studio-red/60 transition-all duration-200 active:scale-95 shadow-sm"
             >
               <Instagram className="w-5 h-5" />
             </a>

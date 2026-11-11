@@ -9,23 +9,24 @@ export default {
     extend: {
       colors: {
         studio: {
-          bg: '#0A0A0A',
-          card: '#121212',
-          cardHover: '#181818',
-          border: '#232323',
-          borderLight: '#323232',
+          bg: 'var(--studio-bg, #0A0A0A)',
+          card: 'var(--studio-card, #121212)',
+          cardHover: 'var(--studio-card-hover, #181818)',
+          border: 'var(--studio-border, #232323)',
+          borderLight: 'var(--studio-border-light, #323232)',
           red: '#8B0000', // TRA Studio primary brand red (deep red) #8B0000
           redHover: '#A00000', // Hover / pressed shade of the brand red
           burgundy: '#8B0000',
           burgundyLight: '#A00000',
           burgundyDark: '#5C0000',
-          muted: '#8E8E93',
-          subtle: '#5A5A60',
+          muted: 'var(--studio-muted, #8E8E93)',
+          subtle: 'var(--studio-subtle, #5A5A60)',
         }
       },
       fontFamily: {
-        display: ['"Bebas Neue"', 'sans-serif'],
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'Cairo', 'Inter', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Cairo', 'Inter', 'system-ui', 'sans-serif'],
+        arabic: ['Cairo', 'system-ui', 'sans-serif'],
       },
     },
   },
