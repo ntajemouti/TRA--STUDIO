@@ -31,3 +31,10 @@ dist-ssr
 
 # Local helpers
 PUSH_TO_GITHUB.bat
+.vercel
+serve.cjs
+
+# Files exceeding GitHub 100MB hard limit
+public/reels/tra-reel-13.mp4
+public/reels/tra-reel-14.mp4
+public/reels/tra-reel-15.mp4

@@ -5,55 +5,70 @@ import { ScrollReveal } from '../ui/ScrollReveal';
 export interface ClientReelItem {
   id: string;
   videoUrl: string;
-  posterUrl: string;
+  posterUrl?: string;
 }
 
-// 9 completely UNIQUE authentic videos from TRA without duplicates
+// 15 authentic reels and videos from TRA Studio
 const CLIENT_REELS: ClientReelItem[] = [
   {
-    id: 'reel-1',
-    videoUrl: '/reels/reel-1.mp4',
-    posterUrl: '/reels/reel-1-poster.jpg',
+    id: 'tra-reel-01',
+    videoUrl: './reels/tra-reel-01.mp4',
   },
   {
-    id: 'reel-2',
-    videoUrl: '/reels/reel-2.mp4',
-    posterUrl: '/reels/reel-2-poster.jpg',
+    id: 'tra-reel-02',
+    videoUrl: './reels/tra-reel-02.mp4',
   },
   {
-    id: 'reel-3',
-    videoUrl: '/reels/reel-3.mp4',
-    posterUrl: '/reels/reel-3-poster.jpg',
+    id: 'tra-reel-03',
+    videoUrl: './reels/tra-reel-03.mp4',
   },
   {
-    id: 'reel-4',
-    videoUrl: '/reels/reel-4.mp4',
-    posterUrl: '/reels/reel-4-poster.jpg',
+    id: 'tra-reel-04',
+    videoUrl: './reels/tra-reel-04.mp4',
   },
   {
-    id: 'reel-5',
-    videoUrl: '/reels/reel-5.mp4',
-    posterUrl: '/reels/reel-5-poster.jpg',
+    id: 'tra-reel-05',
+    videoUrl: './reels/tra-reel-05.mp4',
   },
   {
-    id: 'reel-6',
-    videoUrl: '/reels/reel-6.mp4',
-    posterUrl: '/reels/reel-6-poster.jpg',
+    id: 'tra-reel-06',
+    videoUrl: './reels/tra-reel-06.mp4',
   },
   {
-    id: 'reel-7',
-    videoUrl: '/reels/reel-7.mp4',
-    posterUrl: '/reels/reel-7-poster.jpg',
+    id: 'tra-reel-07',
+    videoUrl: './reels/tra-reel-07.mp4',
   },
   {
-    id: 'reel-8',
-    videoUrl: '/reels/reel-8.mp4',
-    posterUrl: '/reels/reel-8-poster.jpg',
+    id: 'tra-reel-08',
+    videoUrl: './reels/tra-reel-08.mp4',
   },
   {
-    id: 'reel-9',
-    videoUrl: '/reels/reel-9.mp4',
-    posterUrl: '/reels/reel-9-poster.jpg',
+    id: 'tra-reel-09',
+    videoUrl: './reels/tra-reel-09.mp4',
+  },
+  {
+    id: 'tra-reel-10',
+    videoUrl: './reels/tra-reel-10.mp4',
+  },
+  {
+    id: 'tra-reel-11',
+    videoUrl: './reels/tra-reel-11.mp4',
+  },
+  {
+    id: 'tra-reel-12',
+    videoUrl: './reels/tra-reel-12.mp4',
+  },
+  {
+    id: 'tra-reel-13',
+    videoUrl: './reels/tra-reel-13.mp4',
+  },
+  {
+    id: 'tra-reel-14',
+    videoUrl: './reels/tra-reel-14.mp4',
+  },
+  {
+    id: 'tra-reel-15',
+    videoUrl: './reels/tra-reel-15.mp4',
   },
 ];
 
