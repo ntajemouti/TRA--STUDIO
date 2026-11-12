@@ -52,10 +52,12 @@ export const TRANSLATIONS = {
       cta: 'Découvrir nos formules',
     },
     references: {
-      badge: 'TRA Studio • Références & Partenaires',
-      title_part1: 'Ils font confiance à',
+      badge: 'RÉFÉRENCES OFFICIELLES',
+      title_part1: 'Ils ont choisi',
       title_part2: 'TRA Studio',
-      subtitle: "Grandes marques, institutions publiques, groupes d'envergure et créateurs d'impact qui ont choisi notre expertise audiovisuelle à Témara.",
+      tag_institutions: 'Institutions Publiques',
+      tag_brands: 'Grandes Marques',
+      tag_media: 'Podcasts & Médias',
       hover_tip: 'Survolez un logo pour faire une pause',
     },
     services: {
@@ -174,10 +176,12 @@ export const TRANSLATIONS = {
       cta: 'Explore Packages',
     },
     references: {
-      badge: 'TRA Studio • Clients & Partners',
-      title_part1: 'Trusted by',
-      title_part2: 'Industry Leaders',
-      subtitle: 'Leading national brands, public institutions, and visionary creators who trust our production expertise in Témara.',
+      badge: 'OFFICIAL REFERENCES',
+      title_part1: 'They Choose',
+      title_part2: 'TRA Studio',
+      tag_institutions: 'Public Institutions',
+      tag_brands: 'Leading Brands',
+      tag_media: 'Podcasts & Media',
       hover_tip: 'Hover over any logo to pause',
     },
     services: {

@@ -142,11 +142,19 @@ export const ReferencesSection: React.FC = () => {
       <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-8 sm:space-y-10 relative z-10">
         
         {/* =========================================================================
-            HEADER: Editorial Title & Subtitle Only (Badge & Hover Prompt Removed as Requested)
+            HEADER: Elite Studio References Header (Redesigned & Punchy)
            ========================================================================= */}
         <ScrollReveal animation="fade-down">
-          <div className="text-center max-w-3xl mx-auto px-4 space-y-3 sm:space-y-4">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-extrabold uppercase leading-snug tracking-normal">
+          <div className="text-center max-w-4xl mx-auto px-4 space-y-3.5 sm:space-y-4">
+            
+            {/* 1. Subtle Eyebrow Studio Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-mono tracking-widest uppercase bg-zinc-900/60 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-studio-red animate-pulse" />
+              <span>{t('references', 'badge')}</span>
+            </div>
+
+            {/* 2. Bold, Punchy Headline */}
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-extrabold uppercase leading-tight tracking-tight">
               <span className={isDark ? 'text-white' : 'text-zinc-950'}>
                 {t('references', 'title_part1')}{' '}
               </span>
@@ -155,13 +163,39 @@ export const ReferencesSection: React.FC = () => {
               </span>
             </h2>
 
-            <p
-              className={`text-xs sm:text-sm md:text-base font-normal leading-relaxed max-w-2xl mx-auto ${
-                isDark ? 'text-zinc-400' : 'text-zinc-600'
-              }`}
-            >
-              {t('references', 'subtitle')}
-            </p>
+            {/* 3. Three Sleek Category Micro-Pills (Replaces boring paragraph) */}
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider border transition-all ${
+                  isDark
+                    ? 'bg-zinc-900/40 border-zinc-800/80 text-zinc-300'
+                    : 'bg-white/70 border-zinc-200 text-zinc-700 shadow-sm'
+                }`}
+              >
+                {t('references', 'tag_institutions')}
+              </span>
+              <span className="text-studio-red font-bold hidden sm:inline">•</span>
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider border transition-all ${
+                  isDark
+                    ? 'bg-zinc-900/40 border-zinc-800/80 text-zinc-300'
+                    : 'bg-white/70 border-zinc-200 text-zinc-700 shadow-sm'
+                }`}
+              >
+                {t('references', 'tag_brands')}
+              </span>
+              <span className="text-studio-red font-bold hidden sm:inline">•</span>
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider border transition-all ${
+                  isDark
+                    ? 'bg-zinc-900/40 border-zinc-800/80 text-zinc-300'
+                    : 'bg-white/70 border-zinc-200 text-zinc-700 shadow-sm'
+                }`}
+              >
+                {t('references', 'tag_media')}
+              </span>
+            </div>
+
           </div>
         </ScrollReveal>
 
