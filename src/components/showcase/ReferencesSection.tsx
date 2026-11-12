@@ -130,11 +130,7 @@ export const ReferencesSection: React.FC = () => {
   return (
     <section
       id="references"
-      className={`py-14 sm:py-20 scroll-mt-20 relative overflow-hidden transition-colors duration-300 ${
-        isDark
-          ? 'bg-[#0A0A0A] text-white'
-          : 'bg-white text-zinc-900'
-      }`}
+      className="py-14 sm:py-20 scroll-mt-20 relative overflow-hidden transition-colors duration-300 bg-transparent text-zinc-900 dark:text-white"
     >
       {/* Ambient Red Glow in Background */}
       <div

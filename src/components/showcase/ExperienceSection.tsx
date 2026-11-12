@@ -102,7 +102,7 @@ export const ExperienceSection: React.FC = () => {
   return (
     <section
       id="experience"
-      className="py-20 sm:py-28 lg:py-32 bg-white dark:bg-studio-bg text-zinc-900 dark:text-white relative overflow-x-clip transition-colors duration-250"
+      className="py-20 sm:py-28 lg:py-32 bg-transparent text-zinc-900 dark:text-white relative overflow-x-clip transition-colors duration-250"
     >
       {/* Subtle ambient lighting glow */}
       <div className="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-studio-red/8 rounded-full blur-[170px] pointer-events-none" />

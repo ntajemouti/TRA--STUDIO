@@ -116,7 +116,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
   return (
     <section
       id="univers"
-      className="relative w-full py-14 sm:py-18 lg:py-20 bg-white dark:bg-[#0A0A0A] text-zinc-900 dark:text-zinc-100 overflow-hidden scroll-mt-20 select-none transition-colors duration-250"
+      className="relative w-full py-14 sm:py-18 lg:py-20 bg-transparent text-zinc-900 dark:text-zinc-100 overflow-hidden scroll-mt-20 select-none transition-colors duration-250"
     >
       {/* Subtle deep red ambient glow */}
       <div

@@ -111,7 +111,7 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
     <section
       ref={sectionRef}
       id="instagram"
-      className="pt-6 sm:pt-8 pb-14 sm:pb-20 bg-zinc-50 dark:bg-studio-bg text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden transition-colors duration-250"
+      className="pt-6 sm:pt-8 pb-14 sm:pb-20 bg-transparent text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden transition-colors duration-250"
     >
       {/* Ambient decorative glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-studio-red/10 rounded-full blur-[140px] pointer-events-none"></div>

@@ -14,6 +14,7 @@ import { ExperienceSection } from './components/showcase/ExperienceSection';
 import { FaqSection } from './components/showcase/FaqSection';
 import { StudioBookingModal } from './components/client/StudioBookingModal';
 import { ThemeLanguageProvider } from './context/ThemeLanguageContext';
+import { StudioBackgroundAnimation } from './components/ui/StudioBackgroundAnimation';
 
 function MainAppContent() {
   // Static Studio Data States
@@ -42,7 +43,10 @@ function MainAppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-studio-bg text-zinc-900 dark:text-zinc-100 flex flex-col selection:bg-studio-red selection:text-white transition-colors duration-250">
+    <div className="min-h-screen bg-studio-bg text-zinc-900 dark:text-zinc-100 flex flex-col selection:bg-studio-red selection:text-white transition-colors duration-250 relative overflow-x-hidden">
+      {/* Dynamic Ambient Studio Background Animation (Waveforms, Cinema Viewfinders, REC tally, Acoustic ripples) */}
+      <StudioBackgroundAnimation />
+
       {/* Real-time Interactive Scroll Progress Bar */}
       <ScrollProgressBar />
 
@@ -53,7 +57,7 @@ function MainAppContent() {
       />
 
       {/* Main Public Website Sections */}
-      <main className="flex-1 w-full flex flex-col items-center justify-start">
+      <main className="flex-1 w-full flex flex-col items-center justify-start relative z-10">
         {/* 1. Hero Showcase (Full Width Edge-to-Edge, Flush with Header) */}
         <div id="hero" className="w-full">
           <HeroSection
@@ -77,7 +81,7 @@ function MainAppContent() {
           </div>
 
           {/* 4. Studio Services Section */}
-          <section id="services" className="py-12 sm:py-16 bg-white dark:bg-studio-bg scroll-mt-20 transition-colors duration-250">
+          <section id="services" className="py-12 sm:py-16 bg-transparent scroll-mt-20 transition-colors duration-250">
             <div id="catalogue" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <Step2Package
                 packages={packages}
