@@ -116,7 +116,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
   return (
     <section
       id="univers"
-      className="relative w-full py-14 sm:py-18 lg:py-20 bg-transparent text-zinc-900 dark:text-zinc-100 overflow-hidden scroll-mt-20 select-none transition-colors duration-250"
+      className="relative w-full py-10 sm:py-14 lg:py-16 bg-transparent text-zinc-900 dark:text-zinc-100 overflow-hidden scroll-mt-20 select-none transition-colors duration-250"
     >
       {/* Subtle deep red ambient glow */}
       <div
@@ -126,52 +126,61 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
 
       {/* FULL-WIDTH SCREEN CONTAINER */}
       <div className="w-full px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 max-w-[1920px] mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-start">
           
           {/* =========================================================================
-              LEFT COLUMN: WELL-ORGANIZED EDITORIAL PRESENTATION
+              LEFT COLUMN: WELL-ORGANIZED EDITORIAL PRESENTATION (Aligned to Top)
              ========================================================================= */}
-          <div className="lg:col-span-6 xl:col-span-5 space-y-5 sm:space-y-6 text-start">
+          <div className="lg:col-span-6 xl:col-span-5 space-y-6 sm:space-y-7 xl:space-y-8 text-start pt-1 lg:pt-2">
             
-            {/* 1. Main Headline */}
+            {/* 1. Main Headline with distinct spacing between title parts */}
             <ScrollReveal animation="fade-up" delay={60} duration={650}>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] xl:text-[2.85rem] font-display font-extrabold uppercase tracking-normal text-zinc-900 dark:text-white leading-[1.14]">
-                <span>{t('spaces', 'title_part1')}{' '}</span>
-                <span className="text-studio-red drop-shadow-[0_2px_15px_rgba(139,0,0,0.35)]">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[2.65rem] xl:text-[3.15rem] font-display font-extrabold uppercase tracking-tight text-zinc-900 dark:text-white leading-[1.12]">
+                <span className="block text-zinc-900 dark:text-white mb-2 sm:mb-2.5">
+                  {t('spaces', 'title_part1')}
+                </span>
+                <span className="block text-studio-red drop-shadow-[0_2px_15px_rgba(139,0,0,0.35)]">
                   {t('spaces', 'title_part2')}
                 </span>
               </h2>
             </ScrollReveal>
 
-            {/* 3. Narrative Paragraph (Well-Organized & Balanced) */}
+            {/* 2. Narrative Paragraph (Well-Organized & Balanced) */}
             <ScrollReveal animation="fade-up" delay={120} duration={700}>
-              <p className="text-sm sm:text-base md:text-base lg:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal max-w-xl">
+              <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal max-w-xl">
                 {t('spaces', 'description')}
               </p>
             </ScrollReveal>
 
-            {/* 4. Structured Key Studio Highlights */}
+            {/* 3. Structured Key Studio Highlights (Structured Cards for Full Space Harmony) */}
             <ScrollReveal animation="fade-up" delay={160} duration={650}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 max-w-lg">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 max-w-lg">
                 {features.map((feat, i) => (
-                  <div key={i} className="flex items-center gap-2 text-xs sm:text-[13px] font-medium text-zinc-700 dark:text-zinc-300">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-studio-red shrink-0" />
-                    <span>{feat}</span>
+                  <div
+                    key={i}
+                    className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs sm:text-[13px] font-medium transition-all ${
+                      isDark
+                        ? 'bg-zinc-900/50 border-zinc-800 text-zinc-200'
+                        : 'bg-white/70 border-zinc-200/90 text-zinc-800 shadow-sm'
+                    }`}
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-studio-red shrink-0" />
+                    <span className="font-medium tracking-tight">{feat}</span>
                   </div>
                 ))}
               </div>
             </ScrollReveal>
 
-            {/* 5. CTA Button */}
+            {/* 4. CTA Button */}
             <ScrollReveal animation="fade-up" delay={200} duration={600}>
-              <div className="pt-2">
+              <div className="pt-1">
                 <button
                   type="button"
                   onClick={handleScrollToCatalogue}
-                  className="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-full bg-studio-red hover:bg-studio-redHover text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-xl shadow-studio-red/30 hover:shadow-studio-red/50 hover:scale-[1.02] active:scale-95 group cursor-pointer border border-studio-redHover/40"
+                  className="inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-studio-red hover:bg-studio-redHover text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 shadow-xl shadow-studio-red/30 hover:shadow-studio-red/50 hover:scale-[1.02] active:scale-95 group cursor-pointer border border-studio-redHover/40"
                 >
                   <span>{t('spaces', 'cta')}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
               </div>
             </ScrollReveal>

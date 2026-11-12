@@ -172,7 +172,7 @@ export const ReferencesSection: React.FC = () => {
             - Logos haute définition (Vector SVG & HD anti-aliased) 100% lisibles
            ========================================================================= */}
         <div
-          className="relative w-full overflow-hidden py-4 select-none group"
+          className="relative w-full overflow-hidden py-6 sm:py-8 select-none group"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => {
             setIsPaused(false);
@@ -183,28 +183,28 @@ export const ReferencesSection: React.FC = () => {
         >
           {/* Left Fade Gradient Mask */}
           <div
-            className={`absolute left-0 top-0 bottom-0 w-16 sm:w-28 md:w-40 z-20 pointer-events-none transition-colors duration-300 ${
+            className={`absolute left-0 top-0 bottom-0 w-20 sm:w-32 md:w-48 z-20 pointer-events-none transition-colors duration-300 ${
               isDark
-                ? 'bg-gradient-to-r from-[#060606] to-transparent'
-                : 'bg-gradient-to-r from-[#F9FAFB] to-transparent'
+                ? 'bg-gradient-to-r from-[#0A0A0A] to-transparent'
+                : 'bg-gradient-to-r from-white to-transparent'
             }`}
           />
 
           {/* Right Fade Gradient Mask */}
           <div
-            className={`absolute right-0 top-0 bottom-0 w-16 sm:w-28 md:w-40 z-20 pointer-events-none transition-colors duration-300 ${
+            className={`absolute right-0 top-0 bottom-0 w-20 sm:w-32 md:w-48 z-20 pointer-events-none transition-colors duration-300 ${
               isDark
-                ? 'bg-gradient-to-l from-[#060606] to-transparent'
-                : 'bg-gradient-to-l from-[#F9FAFB] to-transparent'
+                ? 'bg-gradient-to-l from-[#0A0A0A] to-transparent'
+                : 'bg-gradient-to-l from-white to-transparent'
             }`}
           />
 
-          {/* Continuous Running Track: Pure Floating Logos (No Card / No Frame) */}
+          {/* Continuous Running Track: Pure Floating Large Logos */}
           <div
-            className="flex items-center gap-8 sm:gap-12 md:gap-16 lg:gap-20 w-max animate-marquee"
+            className="flex items-center gap-10 sm:gap-14 md:gap-18 lg:gap-24 w-max animate-marquee"
             style={{
               animationPlayState: isPaused ? 'paused' : 'running',
-              animationDuration: '32s',
+              animationDuration: '38s',
             }}
           >
             {MARQUEE_ITEMS.map((brand, index) => {
@@ -214,18 +214,18 @@ export const ReferencesSection: React.FC = () => {
               return (
                 <div
                   key={`${brand.id}-${index}`}
-                  className="flex-shrink-0 flex items-center justify-center py-2 px-2 transition-transform duration-300 cursor-pointer"
+                  className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 cursor-pointer"
                   onMouseEnter={() => setActiveBrand(brand)}
                 >
                   <img
                     src={logoSrc}
                     alt={`${brand.name} logo`}
-                    className={`h-10 sm:h-12 md:h-14 lg:h-16 w-auto max-w-[140px] sm:max-w-[170px] md:max-w-[200px] object-contain transition-all duration-300 ${
+                    className={`h-12 sm:h-16 md:h-20 lg:h-22 xl:h-24 w-auto max-w-[160px] sm:max-w-[200px] md:max-w-[250px] lg:max-w-[280px] xl:max-w-[320px] object-contain transition-all duration-300 ${
                       isHovered
-                        ? 'scale-110 opacity-100 filter drop-shadow-md'
+                        ? 'scale-110 opacity-100 filter drop-shadow-lg'
                         : isDark
                           ? 'opacity-85 hover:opacity-100'
-                          : 'opacity-80 hover:opacity-100'
+                          : 'opacity-85 hover:opacity-100'
                     }`}
                     loading="lazy"
                   />
