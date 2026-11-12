@@ -3,6 +3,7 @@ import { StudioPackage, StudioSettings } from '../../types';
 import { STUDIO_WHATSAPP_NUMBER, buildWhatsAppBookingUrl } from '../../config/booking';
 import { addQuote } from '../../data/storage';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext';
+import { STUDIO_CATALOG_SERVICES, StudioServiceItem } from '../../data/servicesCatalog';
 import {
   X,
   Clock,
@@ -15,6 +16,18 @@ import {
   ChevronLeft,
   ChevronRight,
   Sparkles,
+  Check,
+  Minus,
+  Zap,
+  Tag,
+  Camera,
+  Mic,
+  Smartphone,
+  Aperture,
+  Tv,
+  Headphones,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 
 const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
@@ -28,21 +41,19 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' 
   </svg>
 );
 
-export const STUDIO_SERVICES_LIST = [
-  { fr: 'Podcast Multicam 4K + Montage', en: 'Podcast + Full Editing (4K)' },
-  { fr: 'Podcast Tournage Brut (Rushs 4K)', en: 'Raw Podcast Capture (Rushs 4K)' },
-  { fr: 'Formats Courts (Reels & TikTok)', en: 'Reels & Short-Form Content' },
-  { fr: 'Plateau Cyclorama & Shooting Photo', en: 'White Cyclorama & Photoshoot' },
-  { fr: 'Projet Sur-Mesure / Production Complète', en: 'Custom Project / Full Production' },
-];
+export const STUDIO_SERVICES_LIST = STUDIO_CATALOG_SERVICES.map((s) => ({
+  fr: s.nameFr,
+  en: s.nameEn,
+  id: s.id,
+}));
 
 const DURATION_OPTIONS = [
-  { id: '1h', labelFr: '1 heure', labelEn: '1 hour' },
-  { id: '2h', labelFr: '2 heures', labelEn: '2 hours' },
-  { id: '3h', labelFr: '3 heures', labelEn: '3 hours' },
-  { id: '4h', labelFr: 'Demi-journée (4h)', labelEn: 'Half-day (4h)' },
-  { id: '8h', labelFr: 'Journée complète (8h)', labelEn: 'Full day (8h)' },
-  { id: 'custom', labelFr: 'Sur-mesure', labelEn: 'Custom duration' },
+  { id: '1h', labelFr: '1 heure', labelEn: '1 hour', hours: 1 },
+  { id: '2h', labelFr: '2 heures', labelEn: '2 hours', hours: 2 },
+  { id: '3h', labelFr: '3 heures', labelEn: '3 hours', hours: 3 },
+  { id: '4h', labelFr: 'Demi-journée (4h)', labelEn: 'Half-day (4h)', hours: 4 },
+  { id: '8h', labelFr: 'Journée complète (8h)', labelEn: 'Full day (8h)', hours: 8 },
+  { id: 'custom', labelFr: 'Sur-mesure', labelEn: 'Custom duration', hours: 0 },
 ];
 
 const TIME_SLOTS = [
@@ -90,8 +101,11 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
   const [isAnimating, setIsAnimating] = useState(false);
   const [view, setView] = useState<'form' | 'success'>('form');
 
+  // Selected Service ID
+  const [selectedServiceId, setSelectedServiceId] = useState<string>('srv-podcast-montage');
+  const [isFormulaDetailsOpen, setIsFormulaDetailsOpen] = useState<boolean>(true);
+
   // Form Fields
-  const [service, setService] = useState<string>(STUDIO_SERVICES_LIST[0].fr);
   const [duration, setDuration] = useState<string>('2 heures');
   const [selectedDate, setSelectedDate] = useState<Date | null>(() => {
     const d = new Date();
@@ -117,6 +131,31 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
   const panelRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
+  // Current active catalog service item
+  const currentServiceItem: StudioServiceItem = useMemo(() => {
+    return (
+      STUDIO_CATALOG_SERVICES.find((s) => s.id === selectedServiceId) ||
+      STUDIO_CATALOG_SERVICES[1]
+    );
+  }, [selectedServiceId]);
+
+  // Sync initialService when modal opens or initialService changes
+  useEffect(() => {
+    if (initialService) {
+      const match = STUDIO_CATALOG_SERVICES.find(
+        (s) =>
+          s.id === initialService ||
+          s.nameFr.toLowerCase().includes(initialService.toLowerCase()) ||
+          initialService.toLowerCase().includes(s.nameFr.toLowerCase().split(' ')[0]) ||
+          s.nameEn.toLowerCase().includes(initialService.toLowerCase()) ||
+          initialService.toLowerCase().includes(s.nameEn.toLowerCase().split(' ')[0])
+      );
+      if (match) {
+        setSelectedServiceId(match.id);
+      }
+    }
+  }, [initialService]);
+
   // Restore draft
   useEffect(() => {
     try {
@@ -126,7 +165,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
         if (draft.fullName) setFullName(draft.fullName);
         if (draft.phone) setPhone(draft.phone);
         if (draft.email) setEmail(draft.email);
-        if (draft.service) setService(draft.service);
+        if (draft.selectedServiceId) setSelectedServiceId(draft.selectedServiceId);
         if (draft.duration) setDuration(draft.duration);
         if (draft.selectedTime) setSelectedTime(draft.selectedTime);
         if (draft.selectedDateStr) setSelectedDate(new Date(draft.selectedDateStr));
@@ -145,7 +184,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
         fullName,
         phone,
         email,
-        service,
+        selectedServiceId,
         duration,
         selectedTime,
         selectedDateStr: selectedDate ? selectedDate.toISOString() : null,
@@ -155,24 +194,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
     } catch {
       // Ignore
     }
-  }, [fullName, phone, email, service, duration, selectedTime, selectedDate, message, view]);
-
-  // Sync initialService
-  useEffect(() => {
-    if (initialService) {
-      const matched = STUDIO_SERVICES_LIST.find(
-        (s) =>
-          s.fr.toLowerCase().includes(initialService.toLowerCase()) ||
-          initialService.toLowerCase().includes(s.fr.toLowerCase().split(' ')[0]) ||
-          s.en.toLowerCase().includes(initialService.toLowerCase())
-      );
-      if (matched) {
-        setService(language === 'en' ? matched.en : matched.fr);
-      } else {
-        setService(initialService);
-      }
-    }
-  }, [initialService, language]);
+  }, [fullName, phone, email, selectedServiceId, duration, selectedTime, selectedDate, message, view]);
 
   // Handle drawer open/close
   useEffect(() => {
@@ -207,6 +229,70 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
       return () => clearTimeout(timer);
     }
   }, [isOpen]);
+
+  // Calculate dynamic price based on duration
+  const priceCalculation = useMemo(() => {
+    if (!currentServiceItem) return null;
+
+    if (currentServiceItem.id === 'srv-emission-custom') {
+      return {
+        rateText: language === 'en' ? 'From 2,500 MAD' : 'À partir de 2 500 DH',
+        totalText: language === 'en' ? 'Custom Quote' : 'Sur devis personnalisé',
+        detailText: language === 'en' ? 'Calculated based on your project scope' : 'Étudié sur mesure selon votre cahier des charges',
+        amountDH: null,
+      };
+    }
+
+    if (currentServiceItem.id === 'srv-reels-montage') {
+      if (duration.includes('4h') || duration.toLowerCase().includes('demi')) {
+        return {
+          rateText: '1 900 DH / session',
+          totalText: '3 500 DH',
+          detailText: language === 'en' ? 'Half-day pack (up to 20 reels)' : 'Pack demi-journée (jusqu’à 20 reels)',
+          amountDH: 3500,
+        };
+      }
+      if (duration.includes('8h') || duration.toLowerCase().includes('journée')) {
+        return {
+          rateText: '1 900 DH / session',
+          totalText: '6 500 DH',
+          detailText: language === 'en' ? 'Full day pack (intensive production)' : 'Pack journée complète (production intensive)',
+          amountDH: 6500,
+        };
+      }
+      return {
+        rateText: '1 900 DH / session',
+        totalText: '1 900 DH',
+        detailText: language === 'en' ? 'Standard session (up to 10 reels)' : 'Séance standard (jusqu’à 10 reels)',
+        amountDH: 1900,
+      };
+    }
+
+    // Hourly rate services (Brut: 1000, Montage: 1500, Cyclo: 800, Voix-off: 600)
+    const base = currentServiceItem.basePrice;
+    let hours = 2;
+    if (duration.includes('1h') || duration.includes('1 heure') || duration.includes('1 hour')) hours = 1;
+    else if (duration.includes('2h') || duration.includes('2 heures') || duration.includes('2 hours')) hours = 2;
+    else if (duration.includes('3h') || duration.includes('3 heures') || duration.includes('3 hours')) hours = 3;
+    else if (duration.includes('4h') || duration.toLowerCase().includes('demi')) hours = 4;
+    else if (duration.includes('8h') || duration.toLowerCase().includes('journée')) hours = 8;
+    else if (duration.toLowerCase().includes('sur-mesure') || duration.toLowerCase().includes('custom')) {
+      return {
+        rateText: `${base.toLocaleString('fr-FR')} DH / heure`,
+        totalText: language === 'en' ? 'Custom Quote' : 'Sur devis',
+        detailText: language === 'en' ? 'Calculated on duration' : 'Calculé selon durée souhaitée',
+        amountDH: null,
+      };
+    }
+
+    const total = base * hours;
+    return {
+      rateText: `${base.toLocaleString('fr-FR')} DH / heure`,
+      totalText: `${total.toLocaleString('fr-FR')} DH`,
+      detailText: `${hours}h × ${base.toLocaleString('fr-FR')} DH/h`,
+      amountDH: total,
+    };
+  }, [currentServiceItem, duration, language]);
 
   // Calendar Helpers
   const calendarDays = useMemo(() => {
@@ -317,10 +403,18 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
     setIsSubmitting(true);
 
     try {
+      const serviceName = language === 'en' ? currentServiceItem.nameEn : currentServiceItem.nameFr;
       const dateStr = selectedDate ? selectedDate.toISOString().split('T')[0] : '';
+      
+      const priceSummary = priceCalculation
+        ? `${priceCalculation.totalText} (${priceCalculation.detailText})`
+        : '';
+
       const fullMessage = [
-        `Service : ${service}`,
-        `Durée souhaitée : ${duration}`,
+        `Prestation : ${serviceName}`,
+        `Formule : ${priceCalculation?.rateText || currentServiceItem.priceTypeFr}`,
+        `Durée prévue : ${duration}`,
+        priceSummary ? `Tarif estimé : ${priceSummary}` : '',
         `Date souhaitée : ${formattedSelectedDate}`,
         `Heure : ${selectedTime}`,
         message.trim() ? `Message client : ${message.trim()}` : '',
@@ -332,12 +426,12 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
           phone: phone.trim(),
           email: email.trim(),
           instagram: '',
-          projectType: service,
+          projectType: serviceName,
           desiredDate: dateStr,
           peopleCount: 2,
-          budgetRange: 'À définir',
+          budgetRange: priceCalculation?.totalText || 'À définir',
           description: fullMessage,
-          services: [service],
+          services: [serviceName],
         });
       } catch (err) {
         console.warn('Quote storage skipped', err);
@@ -345,16 +439,21 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
 
       // Build WhatsApp URL with language support
       const targetNumber = settings?.whatsappNumber || STUDIO_WHATSAPP_NUMBER;
+      const combinedServiceDesc = `${serviceName} [${duration}] — ${priceCalculation?.totalText || ''}`;
+
       const waUrl = buildWhatsAppBookingUrl(
         {
           fullName: fullName.trim(),
           phone: phone.trim(),
           email: email.trim() || undefined,
-          service,
+          service: combinedServiceDesc,
           preferredDate: formattedSelectedDate,
           preferredTime: selectedTime,
           duration: duration,
-          message: message.trim() || undefined,
+          message: [
+            priceSummary ? `• Tarif estimé : ${priceSummary}` : '',
+            message.trim() ? `• Précisions : ${message.trim()}` : '',
+          ].filter(Boolean).join('\n') || undefined,
         },
         targetNumber,
         language
@@ -394,6 +493,30 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
   const weekdays = language === 'en' ? WEEKDAYS_EN : WEEKDAYS_FR;
   const currentMonthName = language === 'en' ? MONTHS_EN[viewMonth.getMonth()] : MONTHS_FR[viewMonth.getMonth()];
 
+  const getServiceIcon = (iconName: StudioServiceItem['iconName']) => {
+    switch (iconName) {
+      case 'Mic':
+        return <Mic className="w-4 h-4" />;
+      case 'Camera':
+        return <Camera className="w-4 h-4" />;
+      case 'Smartphone':
+        return <Smartphone className="w-4 h-4" />;
+      case 'Aperture':
+        return <Aperture className="w-4 h-4" />;
+      case 'Tv':
+        return <Tv className="w-4 h-4" />;
+      case 'Headphones':
+        return <Headphones className="w-4 h-4" />;
+      default:
+        return <Camera className="w-4 h-4" />;
+    }
+  };
+
+  const activeServiceName = language === 'en' ? currentServiceItem.nameEn : currentServiceItem.nameFr;
+  const activeServiceBadge = language === 'en' ? currentServiceItem.badgeEn : currentServiceItem.badgeFr;
+  const activeServiceEquipment = language === 'en' ? currentServiceItem.equipmentEn : currentServiceItem.equipmentFr;
+  const activeServiceDeliverables = language === 'en' ? currentServiceItem.deliverablesEn : currentServiceItem.deliverablesFr;
+
   return (
     <div
       role="dialog"
@@ -403,7 +526,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
     >
       {/* 1. CINEMATIC BACKDROP */}
       <div
-        className={`fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity duration-500 ease-out cursor-pointer ${
+        className={`fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity duration-500 ease-out cursor-pointer ${
           isAnimating ? 'opacity-100' : 'opacity-0'
         }`}
         onClick={onClose}
@@ -425,7 +548,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
               <div className="space-y-1.5 pr-4 text-start">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[10px] font-mono tracking-widest text-zinc-700 dark:text-zinc-300 uppercase shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-studio-red animate-pulse" />
-                  <span>{language === 'en' ? 'TRA Studio • Studio Booking' : 'TRA Studio • Réservation'}</span>
+                  <span>{language === 'en' ? 'TRA Studio • Online Booking' : 'TRA Studio • Réservation & Tarifs'}</span>
                 </div>
                 <h2
                   id="booking-drawer-title"
@@ -434,7 +557,9 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   {t('booking_modal', 'title')}
                 </h2>
                 <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed">
-                  {t('booking_modal', 'subtitle')}
+                  {language === 'en'
+                    ? 'Explore full package inclusions, transparent prices, and book your session in 2 minutes.'
+                    : 'Consultez les détails complets de la formule, les tarifs en direct et réservez votre séance.'}
                 </p>
               </div>
 
@@ -465,35 +590,195 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
             {view === 'form' && (
               <form id="booking-modern-form" onSubmit={handleSubmit} className="space-y-6 text-start">
                 
-                {/* 1. TYPE DE PRESTATION */}
-                <div className="space-y-2.5">
-                  <label className="text-xs font-mono uppercase tracking-wider text-zinc-900 dark:text-white font-bold flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
-                    <span>{t('booking_modal', 'service_label')} <span className="text-studio-red">*</span></span>
-                  </label>
+                {/* =========================================================================
+                    1. SERVICE SELECTOR (Interactive Cards / Tabs)
+                   ========================================================================= */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-mono uppercase tracking-wider text-zinc-900 dark:text-white font-bold flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
+                      <span>{language === 'en' ? 'Select Production Service' : '1. Choisissez votre prestation'} <span className="text-studio-red">*</span></span>
+                    </label>
+                    <span className="text-[10px] font-mono text-zinc-500">
+                      {STUDIO_CATALOG_SERVICES.length} {language === 'en' ? 'services available' : 'formules disponibles'}
+                    </span>
+                  </div>
 
-                  <select
-                    value={service}
-                    onChange={(e) => setService(e.target.value)}
-                    className="w-full px-4 h-12 bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-2xl text-xs sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-studio-red transition-colors cursor-pointer"
-                  >
-                    {STUDIO_SERVICES_LIST.map((srv) => {
-                      const displayTitle = language === 'en' ? srv.en : srv.fr;
+                  {/* Grid of Selectable Services */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {STUDIO_CATALOG_SERVICES.map((srv) => {
+                      const isSelectedService = selectedServiceId === srv.id;
+                      const sName = language === 'en' ? srv.nameEn : srv.nameFr;
+                      const sRate = language === 'en' ? srv.priceTypeEn : srv.priceTypeFr;
+
                       return (
-                        <option key={srv.fr} value={displayTitle} className="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white py-1">
-                          {displayTitle}
-                        </option>
+                        <button
+                          key={srv.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedServiceId(srv.id);
+                            setIsFormulaDetailsOpen(true);
+                          }}
+                          className={`p-3 rounded-2xl border text-start transition-all cursor-pointer relative flex flex-col justify-between gap-2 ${
+                            isSelectedService
+                              ? 'bg-studio-red/10 border-studio-red text-zinc-900 dark:text-white shadow-md shadow-studio-red/15 ring-1 ring-studio-red'
+                              : 'bg-zinc-50 dark:bg-zinc-900/60 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100/80 dark:hover:bg-zinc-850'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <span className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                                isSelectedService
+                                  ? 'bg-studio-red text-white'
+                                  : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
+                              }`}>
+                                {getServiceIcon(srv.iconName)}
+                              </span>
+                              <span className="text-xs font-bold leading-tight line-clamp-1">
+                                {sName}
+                              </span>
+                            </div>
+
+                            {srv.popular && (
+                              <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-studio-red text-white uppercase shrink-0">
+                                Best
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex items-baseline justify-between pt-1 border-t border-zinc-200/60 dark:border-zinc-800/60">
+                            <span className="text-[10px] font-mono text-zinc-500">
+                              {language === 'en' ? 'Rate' : 'Tarif'}
+                            </span>
+                            <span className={`text-xs font-bold font-mono ${
+                              isSelectedService ? 'text-studio-red' : 'text-zinc-800 dark:text-zinc-200'
+                            }`}>
+                              {sRate}
+                            </span>
+                          </div>
+                        </button>
                       );
                     })}
-                  </select>
+                  </div>
                 </div>
 
-                {/* 2. DURÉE DE LA SÉANCE */}
+                {/* =========================================================================
+                    2. EXPANDED FORMULA & PRICING BREAKDOWN CARD
+                   ========================================================================= */}
+                <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#0e0f12] border-2 border-zinc-200 dark:border-zinc-800 space-y-4">
+                  {/* Top Bar: Title, Badge, Price Total */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800/80 pb-3.5">
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase font-bold bg-studio-red/15 text-studio-red border border-studio-red/30">
+                          {activeServiceBadge}
+                        </span>
+                        <span className="text-xs font-mono text-zinc-500">
+                          {priceCalculation?.rateText}
+                        </span>
+                      </div>
+                      <h4 className="text-base sm:text-lg font-display font-extrabold text-zinc-900 dark:text-white">
+                        {activeServiceName}
+                      </h4>
+                    </div>
+
+                    {/* Calculated Price Pill */}
+                    {priceCalculation && (
+                      <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/80 text-start sm:text-end shrink-0 shadow-sm">
+                        <span className="text-[10px] font-mono uppercase text-zinc-500 block">
+                          {language === 'en' ? 'Estimated Total' : 'Total estimé pour la séance'}
+                        </span>
+                        <span className="text-lg sm:text-xl font-extrabold font-mono text-studio-red leading-none">
+                          {priceCalculation.totalText}
+                        </span>
+                        <span className="text-[10px] text-zinc-400 block font-mono">
+                          {priceCalculation.detailText}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Toggle details button */}
+                  <button
+                    type="button"
+                    onClick={() => setIsFormulaDetailsOpen(!isFormulaDetailsOpen)}
+                    className="w-full flex items-center justify-between text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-studio-red transition-colors cursor-pointer py-1 select-none"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-studio-red" />
+                      <span>
+                        {isFormulaDetailsOpen
+                          ? (language === 'en' ? 'Hide equipment and deliverables breakdown' : 'Masquer le détail de la formule')
+                          : (language === 'en' ? 'View included equipment and deliverables' : 'Afficher les équipements inclus & livrables')}
+                      </span>
+                    </span>
+                    {isFormulaDetailsOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  </button>
+
+                  {/* Expanded Checklist details */}
+                  {isFormulaDetailsOpen && (
+                    <div className="space-y-4 pt-1 animate-in fade-in duration-200">
+                      {/* 1. Équipements inclus */}
+                      <div className="space-y-2">
+                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">
+                          {language === 'en' ? 'Included Equipment & Studio Crew:' : 'Matériel régie & équipe incluse :'}
+                        </span>
+                        <div className="space-y-1.5">
+                          {activeServiceEquipment.map((item, idx) => (
+                            <div key={idx} className="flex items-start gap-2 text-xs leading-snug">
+                              {item.included ? (
+                                <span className="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                                  <Check className="w-2.5 h-2.5 stroke-[3.5]" />
+                                </span>
+                              ) : (
+                                <span className="w-4 h-4 rounded-full bg-zinc-300 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 flex items-center justify-center shrink-0 mt-0.5">
+                                  <Minus className="w-2.5 h-2.5 stroke-[3]" />
+                                </span>
+                              )}
+                              <span className={item.included ? 'text-zinc-800 dark:text-zinc-200' : 'text-zinc-400 dark:text-zinc-600 line-through'}>
+                                {item.text}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* 2. Ce que vous recevez */}
+                      <div className="space-y-2 pt-2 border-t border-zinc-200 dark:border-zinc-800/60">
+                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">
+                          {language === 'en' ? 'Deliverables & Handover:' : 'Ce que vous recevez après le tournage :'}
+                        </span>
+                        <div className="space-y-1.5">
+                          {activeServiceDeliverables.map((item, idx) => (
+                            <div key={idx} className="flex items-start gap-2 text-xs leading-snug">
+                              {item.included ? (
+                                <span className="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                                  <Check className="w-2.5 h-2.5 stroke-[3.5]" />
+                                </span>
+                              ) : (
+                                <span className="w-4 h-4 rounded-full bg-zinc-300 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 flex items-center justify-center shrink-0 mt-0.5">
+                                  <Minus className="w-2.5 h-2.5 stroke-[3]" />
+                                </span>
+                              )}
+                              <span className={item.included ? 'text-zinc-800 dark:text-zinc-200' : 'text-zinc-400 dark:text-zinc-600 line-through'}>
+                                {item.text}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* =========================================================================
+                    3. DURÉE DE LA SÉANCE
+                   ========================================================================= */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-mono uppercase tracking-wider text-zinc-900 dark:text-white font-bold flex items-center gap-2">
                       <Clock className="w-3.5 h-3.5 text-studio-red" />
-                      <span>{t('booking_modal', 'duration_label')}</span>
+                      <span>{language === 'en' ? '2. Session Duration' : '2. Durée de la séance'}</span>
                     </label>
                   </div>
 
@@ -519,12 +804,14 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   </div>
                 </div>
 
-                {/* 3. CALENDRIER INTERACTIF & HORAIRE */}
+                {/* =========================================================================
+                    4. CALENDRIER INTERACTIF & HORAIRE
+                   ========================================================================= */}
                 <div className="space-y-4 p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800/80">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-900 dark:text-white font-bold">
                       <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
-                      <span>{language === 'en' ? 'Session Availability Calendar' : 'Calendrier des séances'}</span>
+                      <span>{language === 'en' ? '3. Date & Availability' : '3. Calendrier des séances'}</span>
                     </div>
 
                     {/* Month Switcher */}
@@ -638,12 +925,14 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   </div>
                 </div>
 
-                {/* 4. VOS COORDONNÉES */}
+                {/* =========================================================================
+                    5. VOS COORDONNÉES
+                   ========================================================================= */}
                 <div className="space-y-3.5 pt-2">
                   <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/70 pb-2">
                     <span className="text-xs font-mono uppercase tracking-wider text-zinc-900 dark:text-white font-bold flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
-                      <span>{language === 'en' ? 'Contact Details' : 'Vos coordonnées'}</span>
+                      <span>{language === 'en' ? '4. Contact Details' : '4. Vos coordonnées'}</span>
                     </span>
                     <span className="text-[10px] font-mono text-zinc-500">
                       {language === 'en' ? '* Required fields' : '* Obligatoire'}
@@ -751,6 +1040,29 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   </div>
                 </div>
 
+                {/* SUMMARY RECAP BAR */}
+                <div className="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <div className="space-y-0.5">
+                    <span className="text-[10px] font-mono uppercase text-zinc-500 block">
+                      {language === 'en' ? 'Selected Package & Duration:' : 'Prestation & Durée sélectionnées :'}
+                    </span>
+                    <span className="font-bold text-zinc-900 dark:text-white">
+                      {activeServiceName} • <span className="text-studio-red">{duration}</span>
+                    </span>
+                  </div>
+
+                  {priceCalculation && (
+                    <div className="sm:text-end">
+                      <span className="text-[10px] font-mono uppercase text-zinc-500 block">
+                        {language === 'en' ? 'Estimated Total:' : 'Total estimé :'}
+                      </span>
+                      <span className="font-extrabold font-mono text-studio-red text-sm sm:text-base">
+                        {priceCalculation.totalText}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
               </form>
             )}
 
@@ -793,14 +1105,16 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                       <span className="text-zinc-500 font-mono text-[10px] block">
                         {language === 'en' ? 'Package:' : 'Prestation :'}
                       </span>
-                      <span className="text-zinc-900 dark:text-white font-semibold">{service}</span>
+                      <span className="text-zinc-900 dark:text-white font-semibold">{activeServiceName}</span>
                     </div>
 
                     <div>
                       <span className="text-zinc-500 font-mono text-[10px] block">
-                        {language === 'en' ? 'Duration:' : 'Durée prévue :'}
+                        {language === 'en' ? 'Duration & Price:' : 'Durée & Tarif :'}
                       </span>
-                      <span className="text-studio-red font-semibold">{duration}</span>
+                      <span className="text-studio-red font-semibold">
+                        {duration} {priceCalculation ? `• ${priceCalculation.totalText}` : ''}
+                      </span>
                     </div>
 
                     <div>

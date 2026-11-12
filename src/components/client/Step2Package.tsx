@@ -1,322 +1,237 @@
 import React, { useState } from 'react';
 import { StudioPackage } from '../../types';
 import { ScrollReveal } from '../ui/ScrollReveal';
-import { Check, Minus, Calendar, Zap } from 'lucide-react';
+import {
+  Mic,
+  Camera,
+  Smartphone,
+  Aperture,
+  Tv,
+  Headphones,
+  Calendar,
+  ArrowRight,
+  Sparkles,
+  Zap,
+  CheckCircle2,
+  ChevronRight,
+} from 'lucide-react';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext';
+import { STUDIO_CATALOG_SERVICES, StudioServiceItem } from '../../data/servicesCatalog';
 
 interface Step2PackageProps {
-  packages: StudioPackage[];
+  packages?: StudioPackage[];
   onSelectService: (serviceName: string) => void;
 }
 
-const PACKAGE_TRANSLATIONS_EN: Record<string, {
-  name: string;
-  subtitle: string;
-  badge?: string;
-  deliverablesHeader: string;
-  equipment: { text: string; included: boolean }[];
-  deliverables: { text: string; included: boolean }[];
-}> = {
-  'srv-podcast-montage': {
-    name: 'Podcast + Full Editing',
-    subtitle: 'Turnkey production with a fully edited, ready-to-publish episode.',
-    badge: '⚡ Best Value',
-    deliverablesHeader: 'What you receive after the session:',
-    equipment: [
-      { text: 'Fully equipped studio set of your choice.', included: true },
-      { text: 'Dedicated studio sound and camera operator.', included: true },
-      { text: '3 multi-angle 4K cameras & 2 Shure broadcast mics.', included: true },
-      { text: 'Professional multi-track audio mixing console.', included: true },
-      { text: 'Dedicated video editor assigned to your episode.', included: true },
-    ],
-    deliverables: [
-      { text: 'Immediate delivery of raw 4K audio & video files.', included: true },
-      { text: 'Full episode edit + color grading + audio mastering.', included: true },
-      { text: '1 comprehensive round of revisions.', included: true },
-      { text: 'Seamless removal of unwanted pauses & hesitations.', included: true },
-      { text: 'Secure 7-day raw footage cloud backup.', included: true },
-    ],
-  },
-  'srv-podcast-brut': {
-    name: 'Raw Podcast Capture (Rushs 4K)',
-    subtitle: 'Multi-cam studio recording with immediate raw footage handover.',
-    deliverablesHeader: 'What you receive after the session:',
-    equipment: [
-      { text: 'Fully equipped studio set of your choice.', included: true },
-      { text: 'Dedicated studio sound and camera operator.', included: true },
-      { text: '3 multi-angle 4K cameras & 2 Shure broadcast mics.', included: true },
-      { text: 'Professional multi-track audio mixing console.', included: true },
-      { text: 'Dedicated video editor assigned to your episode.', included: false },
-    ],
-    deliverables: [
-      { text: 'Immediate delivery of raw 4K audio & video files.', included: true },
-      { text: 'Full episode edit + color grading + audio mastering.', included: false },
-      { text: '1 comprehensive round of revisions.', included: false },
-      { text: 'Seamless removal of unwanted pauses & hesitations.', included: false },
-      { text: 'Secure 7-day raw footage cloud backup.', included: true },
-    ],
-  },
-  'srv-reels-montage': {
-    name: 'Reels & Short-Form Content',
-    subtitle: 'High-impact vertical video production tailored for social media.',
-    deliverablesHeader: 'What you receive after the session:',
-    equipment: [
-      { text: 'Fully equipped studio set of your choice.', included: true },
-      { text: 'Dedicated studio sound and camera operator.', included: true },
-      { text: '3 multi-angle 4K cameras & 2 Shure broadcast mics.', included: true },
-      { text: 'Professional multi-track audio mixing console.', included: true },
-      { text: 'Dedicated video editor assigned to your episode.', included: true },
-    ],
-    deliverables: [
-      { text: 'Immediate delivery of raw 4K audio & video files.', included: true },
-      { text: 'Up to 10 professional reels edited with animated captions.', included: true },
-      { text: '1 comprehensive round of revisions.', included: true },
-      { text: '2 complimentary professional portrait photos.', included: true },
-      { text: 'Secure 7-day raw footage cloud backup.', included: true },
-    ],
-  },
-};
-
-const PACKAGE_TRANSLATIONS_FR: Record<string, {
-  name: string;
-  subtitle: string;
-  badge?: string;
-  deliverablesHeader: string;
-  equipment: { text: string; included: boolean }[];
-  deliverables: { text: string; included: boolean }[];
-}> = {
-  'srv-podcast-montage': {
-    name: 'Podcast + Montage',
-    subtitle: 'Formule clé en main avec épisode monté et prêt à diffuser.',
-    badge: '⚡ Meilleure Option',
-    deliverablesHeader: 'Ce que vous recevez après la session :',
-    equipment: [
-      { text: 'Studio tout équipé au choix.', included: true },
-      { text: 'Un opérateur de studio pour la captation audio et vidéo.', included: true },
-      { text: '3 caméras 4K et 2 micros Shure broadcast.', included: true },
-      { text: 'Une table de mixage audio professionnelle.', included: true },
-      { text: 'Un monteur vidéo dédié pour monter votre épisode.', included: true },
-    ],
-    deliverables: [
-      { text: 'Remise immédiate des fichiers bruts audio et vidéo.', included: true },
-      { text: 'Montage complet avec mastering audio et étalonnage.', included: true },
-      { text: '1 tour de révision complet inclus.', included: true },
-      { text: 'Suppression des hésitations et passages indésirables.', included: true },
-      { text: 'Sauvegarde sécurisée des rushs pendant 7 jours.', included: true },
-    ],
-  },
-  'srv-podcast-brut': {
-    name: 'Podcast Tournage Brut',
-    subtitle: 'Enregistrement studio avec rushs bruts remis immédiatement.',
-    deliverablesHeader: 'Ce que vous recevez après la session :',
-    equipment: [
-      { text: 'Studio tout équipé au choix.', included: true },
-      { text: 'Un opérateur de studio pour la captation audio et vidéo.', included: true },
-      { text: '3 caméras 4K et 2 micros Shure broadcast.', included: true },
-      { text: 'Une table de mixage audio professionnelle.', included: true },
-      { text: 'Un monteur vidéo dédié pour monter votre épisode.', included: false },
-    ],
-    deliverables: [
-      { text: 'Remise immédiate des fichiers bruts audio et vidéo.', included: true },
-      { text: 'Montage complet avec mastering audio et étalonnage.', included: false },
-      { text: '1 tour de révision complet inclus.', included: false },
-      { text: 'Suppression des hésitations et passages indésirables.', included: false },
-      { text: 'Sauvegarde sécurisée des rushs pendant 7 jours.', included: true },
-    ],
-  },
-  'srv-reels-montage': {
-    name: 'Reels + Montage',
-    subtitle: 'Idéal pour alimenter vos réseaux sociaux avec un impact maximal.',
-    deliverablesHeader: 'Ce que vous recevez après la session :',
-    equipment: [
-      { text: 'Studio tout équipé au choix.', included: true },
-      { text: 'Un opérateur de studio pour la captation audio et vidéo.', included: true },
-      { text: '3 caméras 4K et 2 micros Shure broadcast.', included: true },
-      { text: 'Une table de mixage audio professionnelle.', included: true },
-      { text: 'Un monteur vidéo dédié pour monter votre épisode.', included: true },
-    ],
-    deliverables: [
-      { text: 'Remise immédiate des fichiers bruts audio et vidéo.', included: true },
-      { text: 'Jusqu’à 10 reels professionnels montés avec sous-titres dynamiques.', included: true },
-      { text: '1 tour de révision complet inclus.', included: true },
-      { text: '2 photos professionnelles offertes.', included: true },
-      { text: 'Sauvegarde sécurisée des rushs pendant 7 jours.', included: true },
-    ],
-  },
-};
-
 export const Step2Package: React.FC<Step2PackageProps> = ({
-  packages,
   onSelectService,
 }) => {
-  const { t, language } = useThemeLanguage();
-  const [activeCardId, setActiveCardId] = useState<string>('srv-podcast-montage');
+  const { language } = useThemeLanguage();
+  const [hoveredServiceId, setHoveredServiceId] = useState<string | null>(null);
+
+  const getIcon = (iconName: StudioServiceItem['iconName']) => {
+    switch (iconName) {
+      case 'Mic':
+        return <Mic className="w-5 h-5" />;
+      case 'Camera':
+        return <Camera className="w-5 h-5" />;
+      case 'Smartphone':
+        return <Smartphone className="w-5 h-5" />;
+      case 'Aperture':
+        return <Aperture className="w-5 h-5" />;
+      case 'Tv':
+        return <Tv className="w-5 h-5" />;
+      case 'Headphones':
+        return <Headphones className="w-5 h-5" />;
+      default:
+        return <Camera className="w-5 h-5" />;
+    }
+  };
 
   return (
-    <div className="w-full space-y-10 sm:space-y-14 animate-in fade-in duration-300 pb-10">
+    <div className="w-full space-y-10 sm:space-y-12 animate-in fade-in duration-300 pb-6">
       
       {/* =========================================================================
-          SECTION HEADER: Clean & Clear
+          SECTION HEADER: Clean, Focused & Modern
          ========================================================================= */}
       <ScrollReveal animation="fade-down" duration={600}>
         <div className="text-center max-w-3xl mx-auto space-y-4 sm:space-y-5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono tracking-widest text-zinc-600 dark:text-zinc-400 uppercase shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
-            <span>{t('services', 'badge')}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-studio-red animate-pulse" />
+            <span>
+              {language === 'en' ? 'OUR PRODUCTION SERVICES' : 'NOS PRESTATIONS DE STUDIO'}
+            </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-normal text-zinc-900 dark:text-white uppercase drop-shadow-sm leading-snug">
-            {t('services', 'title')}
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight text-zinc-900 dark:text-white uppercase leading-tight">
+            {language === 'en' ? (
+              <>Audiovisual Services <span className="text-studio-red">Tailored</span> to Your Vision</>
+            ) : (
+              <>Des Prestations <span className="text-studio-red">Sur-Mesure</span> Pour Chaque Projet</>
+            )}
           </h2>
-          <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-2xl mx-auto pt-1">
-            {t('services', 'subtitle')}
+
+          <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-2xl mx-auto">
+            {language === 'en'
+              ? 'Select the service suited to your creative ambition. Click "Book" to view formulas, included equipment, and transparent pricing.'
+              : 'Sélectionnez la prestation adaptée à votre projet. Cliquez sur « Réserver » pour découvrir le détail des formules, équipements inclus et tarifs.'}
           </p>
         </div>
       </ScrollReveal>
 
       {/* =========================================================================
-          PRICING CARDS
+          SERVICES GRID: Modern Editorial Cards (Clean Titles & Teasers)
          ========================================================================= */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 w-full max-w-[1920px] mx-auto items-stretch text-start">
-        {packages.map((pkg, idx) => {
-          const isActive = activeCardId === pkg.id;
-          const pkgData = language === 'en' ? PACKAGE_TRANSLATIONS_EN[pkg.id] : PACKAGE_TRANSLATIONS_FR[pkg.id];
-          
-          const packageName = pkgData ? pkgData.name : pkg.name;
-          const packageSubtitle = pkgData ? pkgData.subtitle : pkg.subtitle;
-          const badgeText = pkgData?.badge || (pkg.badge ? (language === 'en' ? '⚡ Best Value' : '⚡ Meilleure Option') : undefined);
-          const deliverablesHeader = pkgData ? pkgData.deliverablesHeader : (language === 'en' ? 'What you receive after the session:' : 'Ce que vous recevez après la session :');
-          const equipmentItems = pkgData ? pkgData.equipment : pkg.equipmentItems;
-          const deliverablesItems = pkgData ? pkgData.deliverables : pkg.deliverablesItems;
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 w-full max-w-[1920px] mx-auto items-stretch text-start">
+        {STUDIO_CATALOG_SERVICES.map((service, idx) => {
+          const isHovered = hoveredServiceId === service.id;
+          const serviceName = language === 'en' ? service.nameEn : service.nameFr;
+          const badgeText = language === 'en' ? service.badgeEn : service.badgeFr;
+          const tagline = language === 'en' ? service.taglineEn : service.taglineFr;
+          const description = language === 'en' ? service.descriptionEn : service.descriptionFr;
+          const tags = language === 'en' ? service.tagsEn : service.tagsFr;
+          const priceTeaser = language === 'en' ? `From ${service.priceTypeEn}` : `Dès ${service.priceTypeFr}`;
 
           return (
             <ScrollReveal
-              key={pkg.id}
+              key={service.id}
               animation="fade-up"
-              delay={idx * 100}
-              duration={650}
+              delay={idx * 80}
+              duration={600}
               className="h-full flex"
             >
               <div
-                onMouseEnter={() => setActiveCardId(pkg.id)}
-                onClick={() => setActiveCardId(pkg.id)}
-                className={`relative w-full rounded-[24px] sm:rounded-3xl flex flex-col justify-between transition-all duration-300 overflow-hidden cursor-pointer ${
-                  isActive
-                    ? 'bg-white dark:bg-zinc-950 border-2 border-[#8B0000] shadow-[0_12px_40px_rgba(139,0,0,0.18)] dark:shadow-[0_0_35px_rgba(139,0,0,0.32)] -translate-y-1.5 scale-[1.015]'
-                    : 'bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/90 shadow-md dark:shadow-xl opacity-95 hover:opacity-100 hover:border-zinc-300 dark:hover:border-zinc-700'
-                }`}
+                onMouseEnter={() => setHoveredServiceId(service.id)}
+                onMouseLeave={() => setHoveredServiceId(null)}
+                className={`group relative w-full rounded-3xl flex flex-col justify-between transition-all duration-300 overflow-hidden ${
+                  service.popular
+                    ? 'border-2 border-studio-red/80 shadow-[0_10px_35px_rgba(229,9,20,0.12)] dark:shadow-[0_0_30px_rgba(229,9,20,0.22)]'
+                    : 'border border-zinc-200 dark:border-zinc-800/90 shadow-sm dark:shadow-lg hover:border-zinc-300 dark:hover:border-zinc-700'
+                } ${
+                  isHovered ? '-translate-y-1.5 shadow-xl' : ''
+                } bg-white dark:bg-[#0c0d10]`}
               >
-                {/* 1. Top Highlight Banner */}
-                {badgeText && (
-                  <div
-                    className={`w-full text-xs sm:text-sm font-extrabold uppercase tracking-wider py-2.5 px-4 flex items-center justify-center gap-1.5 transition-colors duration-300 ${
-                      isActive
-                        ? 'bg-[#8B0000] text-white shadow-md'
-                        : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800'
-                    }`}
-                  >
-                    <Zap className="w-4 h-4 fill-current" />
+                {/* Popular / Best Value Eyebrow Accent */}
+                {service.popular && (
+                  <div className="w-full bg-studio-red text-white text-[11px] font-mono uppercase tracking-widest py-1.5 px-4 flex items-center justify-center gap-1.5 font-bold shadow-sm">
+                    <Zap className="w-3.5 h-3.5 fill-current" />
                     <span>{badgeText}</span>
                   </div>
                 )}
 
                 <div className="p-6 sm:p-7 flex flex-col justify-between flex-1 space-y-6">
-                  {/* Top Block: Title, Subtitle, Price & Button */}
+                  {/* Top Block: Icon, Category Badge, Title & Description */}
                   <div className="space-y-4">
-                    
-                    {/* Title & Subtitle */}
-                    <div className="space-y-1.5">
-                      <h3 className={`text-2xl font-black tracking-tight transition-colors duration-300 ${
-                        isActive ? 'text-zinc-900 dark:text-white' : 'text-zinc-800 dark:text-zinc-200'
+                    <div className="flex items-center justify-between gap-3">
+                      {/* Icon */}
+                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors duration-300 shadow-sm ${
+                        service.popular || isHovered
+                          ? 'bg-studio-red text-white shadow-studio-red/30'
+                          : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800'
                       }`}>
-                        {packageName}
+                        {getIcon(service.iconName)}
+                      </div>
+
+                      {/* Subtle Category Pill (when not popular) */}
+                      {!service.popular && badgeText && (
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900/80 px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-800">
+                          {badgeText}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Title */}
+                    <div className="space-y-1.5">
+                      <h3 className="text-xl sm:text-2xl font-display font-extrabold text-zinc-900 dark:text-white tracking-tight leading-snug group-hover:text-studio-red transition-colors duration-250">
+                        {serviceName}
                       </h3>
-                      <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 font-normal leading-relaxed">
-                        {packageSubtitle}
+                      <p className="text-xs font-medium text-studio-red font-mono">
+                        {tagline}
                       </p>
                     </div>
 
-                    {/* Price */}
-                    <div className="flex items-baseline gap-2 pt-1 pb-1">
-                      <span className="text-4xl sm:text-[2.6rem] font-extrabold text-zinc-900 dark:text-white tracking-tight leading-none">
-                        {pkg.price}
-                      </span>
-                      <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
-                        {t('services', 'per_hour')}
-                      </span>
-                    </div>
+                    {/* Concise Narrative */}
+                    <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
+                      {description}
+                    </p>
 
-                    {/* Action Button */}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onSelectService(packageName);
-                      }}
-                      className={`w-full py-3.5 px-4 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition-all duration-300 active:scale-95 cursor-pointer ${
-                        isActive
-                          ? 'bg-[#8B0000] hover:bg-[#A00000] text-white shadow-[#8B0000]/40'
-                          : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-300 dark:bg-[#1E232E] dark:hover:bg-zinc-800 dark:text-white dark:border-zinc-700/80'
-                      }`}
-                    >
-                      <Calendar className="w-4 h-4" />
-                      <span>{t('services', 'book_button')}</span>
-                    </button>
-
-                    {/* Checklist 1: Studio & Equipment */}
-                    <div className="space-y-2.5 pt-4">
-                      {equipmentItems?.map((item, i) => (
-                        <div key={i} className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-snug">
-                          {item.included ? (
-                            <span className="w-4 h-4 rounded-full bg-[#10B981] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                              <Check className="w-2.5 h-2.5 stroke-[3.5]" />
-                            </span>
-                          ) : (
-                            <span className="w-4 h-4 rounded-full bg-[#EF4444] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                              <Minus className="w-2.5 h-2.5 stroke-[3.5]" />
-                            </span>
-                          )}
-                          <span className={item.included ? 'text-zinc-800 dark:text-zinc-200 font-normal' : 'text-zinc-400 dark:text-zinc-500 font-normal line-through'}>
-                            {item.text}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Subheading: What you receive after session */}
-                    <div className="pt-3 pb-1 border-t border-zinc-200 dark:border-zinc-800/80">
-                      <p className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white tracking-wide">
-                        {deliverablesHeader}
-                      </p>
-                    </div>
-
-                    {/* Checklist 2: Deliverables */}
-                    <div className="space-y-2.5">
-                      {deliverablesItems?.map((item, i) => (
-                        <div key={i} className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-snug">
-                          {item.included ? (
-                            <span className="w-4 h-4 rounded-full bg-[#10B981] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                              <Check className="w-2.5 h-2.5 stroke-[3.5]" />
-                            </span>
-                          ) : (
-                            <span className="w-4 h-4 rounded-full bg-[#EF4444] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                              <Minus className="w-2.5 h-2.5 stroke-[3.5]" />
-                            </span>
-                          )}
-                          <span className={item.included ? 'text-zinc-800 dark:text-zinc-200 font-normal' : 'text-zinc-400 dark:text-zinc-500 font-normal line-through'}>
-                            {item.text}
-                          </span>
-                        </div>
+                    {/* Tags Pills */}
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {tags.map((tag, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono bg-zinc-100 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-800/80"
+                        >
+                          <CheckCircle2 className="w-2.5 h-2.5 text-studio-red shrink-0" />
+                          <span>{tag}</span>
+                        </span>
                       ))}
                     </div>
                   </div>
 
+                  {/* Bottom Action Footer */}
+                  <div className="pt-4 border-t border-zinc-100 dark:border-zinc-850/80 space-y-3">
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-[11px] font-mono uppercase text-zinc-400 dark:text-zinc-500">
+                        {language === 'en' ? 'Pricing:' : 'Tarification :'}
+                      </span>
+                      <span className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white font-mono">
+                        {priceTeaser}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onSelectService(serviceName)}
+                      className={`w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 active:scale-[0.98] cursor-pointer shadow-md ${
+                        service.popular || isHovered
+                          ? 'bg-studio-red hover:bg-studio-redHover text-white shadow-studio-red/25'
+                          : 'bg-zinc-900 hover:bg-black text-white dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100'
+                      }`}
+                    >
+                      <Calendar className="w-3.5 h-3.5" />
+                      <span>{language === 'en' ? 'Book This Service' : 'Réserver ce service'}</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </ScrollReveal>
           );
         })}
       </div>
+
+      {/* =========================================================================
+          BOTTOM ASSISTANCE BANNER
+         ========================================================================= */}
+      <ScrollReveal animation="fade-up" delay={200} duration={600}>
+        <div className="p-6 sm:p-8 rounded-3xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800/80 flex flex-col md:flex-row items-center justify-between gap-5 text-start">
+          <div className="space-y-1 max-w-2xl">
+            <h4 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-studio-red" />
+              <span>
+                {language === 'en'
+                  ? 'Looking for a bespoke project or multi-day shooting?'
+                  : 'Projet d’envergure ou tournage sur plusieurs jours ?'}
+              </span>
+            </h4>
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed">
+              {language === 'en'
+                ? 'Our technical directors assist corporate teams, agencies, and creators with custom technical setups and dedicated operators.'
+                : 'Notre régie technique accompagne marques, agences et créateurs avec des dispositifs modulables et un suivi personnalisé.'}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onSelectService(language === 'en' ? 'Custom Project / Full Production' : 'Projet Sur-Mesure / Production Complète')}
+            className="w-full md:w-auto shrink-0 px-6 py-3 rounded-full bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-700 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm flex items-center justify-center gap-2"
+          >
+            <span>{language === 'en' ? 'Request Custom Quote' : 'Demander un devis sur-mesure'}</span>
+            <ChevronRight className="w-4 h-4 text-studio-red" />
+          </button>
+        </div>
+      </ScrollReveal>
 
     </div>
   );
