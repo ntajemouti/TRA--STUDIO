@@ -117,14 +117,64 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     logoUrlLight: './images/references/ref-light-anda.png',
     logoUrlDark: './images/references/ref-dark-anda.png',
   },
+  {
+    id: 'motard',
+    name: 'Motard',
+    categoryFr: 'Équipement & Passion',
+    categoryEn: 'Motorsport & Lifestyle',
+    logoUrlLight: './images/references/ref-light-motard.png',
+    logoUrlDark: './images/references/ref-dark-motard.png',
+  },
+  {
+    id: 'sayman',
+    name: 'Sayman',
+    categoryFr: 'Production & Médias',
+    categoryEn: 'Creative Production',
+    logoUrlLight: './images/references/ref-light-sayman.png',
+    logoUrlDark: './images/references/ref-dark-sayman.png',
+  },
+  {
+    id: 'zemzami',
+    name: 'Zemzami',
+    categoryFr: 'Agroalimentaire & Tradition',
+    categoryEn: 'Heritage Brand Since 1960',
+    logoUrlLight: './images/references/ref-light-zemzami.png',
+    logoUrlDark: './images/references/ref-dark-zemzami.png',
+  },
 ];
 
-// Duplicated for 0% -> -50% seamless endless ticker
-const MARQUEE_ITEMS = [...CLIENT_REFERENCES, ...CLIENT_REFERENCES];
+// Dual-Row Distribution (8 brands per row, duplicated for seamless 0% -> -50% endless marquee)
+// Row 1 (Top Row): Scrolls to the LEFT (ghadi liser)
+const ROW_1_BRANDS: ReferenceLogo[] = [
+  CLIENT_REFERENCES[0],  // Colorado
+  CLIENT_REFERENCES[13], // Motard (New)
+  CLIENT_REFERENCES[3],  // CNDP
+  CLIENT_REFERENCES[5],  // Suez
+  CLIENT_REFERENCES[9],  // Glovo
+  CLIENT_REFERENCES[10], // Moissons
+  CLIENT_REFERENCES[1],  // CMR
+  CLIENT_REFERENCES[14], // Sayman (New)
+];
+
+// Row 2 (Bottom Row): Scrolls to the RIGHT (ghadi limn)
+const ROW_2_BRANDS: ReferenceLogo[] = [
+  CLIENT_REFERENCES[15], // Zemzami (New)
+  CLIENT_REFERENCES[2],  // NARSA
+  CLIENT_REFERENCES[4],  // ONSSA
+  CLIENT_REFERENCES[6],  // Benda
+  CLIENT_REFERENCES[8],  // Sprite
+  CLIENT_REFERENCES[7],  // Solamta
+  CLIENT_REFERENCES[11], // Be Live
+  CLIENT_REFERENCES[12], // ANDA
+];
+
+const MARQUEE_ROW_1 = [...ROW_1_BRANDS, ...ROW_1_BRANDS];
+const MARQUEE_ROW_2 = [...ROW_2_BRANDS, ...ROW_2_BRANDS];
 
 export const ReferencesSection: React.FC = () => {
-  const { t, language, isDark } = useThemeLanguage();
-  const [isPaused, setIsPaused] = useState(false);
+  const { t, isDark } = useThemeLanguage();
+  const [isPausedRow1, setIsPausedRow1] = useState(false);
+  const [isPausedRow2, setIsPausedRow2] = useState(false);
   const [activeBrand, setActiveBrand] = useState<ReferenceLogo | null>(null);
 
   return (
@@ -175,17 +225,15 @@ export const ReferencesSection: React.FC = () => {
             - En Dark Mode: Cadres studio élégants bg-[#131316] avec bordure subtile
             - Logos haute définition (Vector SVG & HD anti-aliased) 100% lisibles
            ========================================================================= */}
-        <div
-          className="relative w-full overflow-hidden py-6 sm:py-8 select-none group"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => {
-            setIsPaused(false);
-            setActiveBrand(null);
-          }}
-          onTouchStart={() => setIsPaused(true)}
-          onTouchEnd={() => setIsPaused(false)}
-        >
-          {/* Left Fade Gradient Mask */}
+        {/* =========================================================================
+            DUAL-ROW BIDIRECTIONAL MARQUEE (Photo 4 Style)
+            - Rangée 1 (Haut) : Défile vers la GAUCHE (ster foçani ghdi liser)
+            - Rangée 2 (Bas)  : Défile vers la DROITE (ster tehtani ghdi limn)
+            - 16 Grandes Marques et Institutions Partenaires
+            ========================================================================= */}
+        <div className="relative w-full overflow-hidden py-4 sm:py-6 select-none space-y-4 sm:space-y-6 md:space-y-8">
+          
+          {/* Left Fade Gradient Mask spanning both rows */}
           <div
             className={`absolute left-0 top-0 bottom-0 w-20 sm:w-32 md:w-48 z-20 pointer-events-none transition-colors duration-300 ${
               isDark
@@ -194,7 +242,7 @@ export const ReferencesSection: React.FC = () => {
             }`}
           />
 
-          {/* Right Fade Gradient Mask */}
+          {/* Right Fade Gradient Mask spanning both rows */}
           <div
             className={`absolute right-0 top-0 bottom-0 w-20 sm:w-32 md:w-48 z-20 pointer-events-none transition-colors duration-300 ${
               isDark
@@ -203,40 +251,98 @@ export const ReferencesSection: React.FC = () => {
             }`}
           />
 
-          {/* Continuous Running Track: Pure Floating Large Logos */}
+          {/* ROW 1: SCROLLS TO THE LEFT (ster foçani ghdi liser) */}
           <div
-            className="flex items-center gap-10 sm:gap-14 md:gap-18 lg:gap-24 w-max animate-marquee"
-            style={{
-              animationPlayState: isPaused ? 'paused' : 'running',
-              animationDuration: '38s',
+            className="overflow-hidden py-1 group/row1"
+            onMouseEnter={() => setIsPausedRow1(true)}
+            onMouseLeave={() => {
+              setIsPausedRow1(false);
+              setActiveBrand(null);
             }}
+            onTouchStart={() => setIsPausedRow1(true)}
+            onTouchEnd={() => setIsPausedRow1(false)}
           >
-            {MARQUEE_ITEMS.map((brand, index) => {
-              const isHovered = activeBrand?.id === brand.id;
-              const logoSrc = isDark ? brand.logoUrlDark : brand.logoUrlLight;
+            <div
+              className="flex items-center gap-8 sm:gap-12 md:gap-16 lg:gap-20 w-max animate-marquee"
+              style={{
+                animationPlayState: isPausedRow1 ? 'paused' : 'running',
+                animationDuration: '34s',
+              }}
+            >
+              {MARQUEE_ROW_1.map((brand, index) => {
+                const isHovered = activeBrand?.id === brand.id;
+                const logoSrc = isDark ? brand.logoUrlDark : brand.logoUrlLight;
 
-              return (
-                <div
-                  key={`${brand.id}-${index}`}
-                  className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 cursor-pointer"
-                  onMouseEnter={() => setActiveBrand(brand)}
-                >
-                  <img
-                    src={logoSrc}
-                    alt={`${brand.name} logo`}
-                    className={`h-12 sm:h-16 md:h-20 lg:h-22 xl:h-24 w-auto max-w-[160px] sm:max-w-[200px] md:max-w-[250px] lg:max-w-[280px] xl:max-w-[320px] object-contain transition-all duration-300 ${
-                      isHovered
-                        ? 'scale-110 opacity-100 filter drop-shadow-lg'
-                        : isDark
-                          ? 'opacity-85 hover:opacity-100'
-                          : 'opacity-85 hover:opacity-100'
-                    }`}
-                    loading="lazy"
-                  />
-                </div>
-              );
-            })}
+                return (
+                  <div
+                    key={`r1-${brand.id}-${index}`}
+                    className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 cursor-pointer"
+                    onMouseEnter={() => setActiveBrand(brand)}
+                  >
+                    <img
+                      src={logoSrc}
+                      alt={`${brand.name} logo`}
+                      className={`h-11 sm:h-14 md:h-16 lg:h-18 xl:h-20 w-auto max-w-[140px] sm:max-w-[180px] md:max-w-[220px] lg:max-w-[260px] object-contain transition-all duration-300 ${
+                        isHovered
+                          ? 'scale-110 opacity-100 filter drop-shadow-lg'
+                          : isDark
+                            ? 'opacity-85 hover:opacity-100'
+                            : 'opacity-85 hover:opacity-100'
+                      }`}
+                      loading="lazy"
+                    />
+                  </div>
+                );
+              })}
+            </div>
           </div>
+
+          {/* ROW 2: SCROLLS TO THE RIGHT (ster tehtani ghdi limn) */}
+          <div
+            className="overflow-hidden py-1 group/row2"
+            onMouseEnter={() => setIsPausedRow2(true)}
+            onMouseLeave={() => {
+              setIsPausedRow2(false);
+              setActiveBrand(null);
+            }}
+            onTouchStart={() => setIsPausedRow2(true)}
+            onTouchEnd={() => setIsPausedRow2(false)}
+          >
+            <div
+              className="flex items-center gap-8 sm:gap-12 md:gap-16 lg:gap-20 w-max animate-marquee-reverse"
+              style={{
+                animationPlayState: isPausedRow2 ? 'paused' : 'running',
+                animationDuration: '34s',
+              }}
+            >
+              {MARQUEE_ROW_2.map((brand, index) => {
+                const isHovered = activeBrand?.id === brand.id;
+                const logoSrc = isDark ? brand.logoUrlDark : brand.logoUrlLight;
+
+                return (
+                  <div
+                    key={`r2-${brand.id}-${index}`}
+                    className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 cursor-pointer"
+                    onMouseEnter={() => setActiveBrand(brand)}
+                  >
+                    <img
+                      src={logoSrc}
+                      alt={`${brand.name} logo`}
+                      className={`h-11 sm:h-14 md:h-16 lg:h-18 xl:h-20 w-auto max-w-[140px] sm:max-w-[180px] md:max-w-[220px] lg:max-w-[260px] object-contain transition-all duration-300 ${
+                        isHovered
+                          ? 'scale-110 opacity-100 filter drop-shadow-lg'
+                          : isDark
+                            ? 'opacity-85 hover:opacity-100'
+                            : 'opacity-85 hover:opacity-100'
+                      }`}
+                      loading="lazy"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
         </div>
 
       </div>

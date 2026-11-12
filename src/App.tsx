@@ -15,6 +15,7 @@ import { FaqSection } from './components/showcase/FaqSection';
 import { StudioBookingModal } from './components/client/StudioBookingModal';
 import { ThemeLanguageProvider } from './context/ThemeLanguageContext';
 import { StudioBackgroundAnimation } from './components/ui/StudioBackgroundAnimation';
+import { CustomCursor } from './components/ui/CustomCursor';
 
 function MainAppContent() {
   // Static Studio Data States
@@ -44,6 +45,9 @@ function MainAppContent() {
 
   return (
     <div className="min-h-screen bg-studio-bg text-zinc-900 dark:text-zinc-100 flex flex-col selection:bg-studio-red selection:text-white transition-colors duration-250 relative overflow-x-hidden">
+      {/* Custom Studio Viewfinder Cursor */}
+      <CustomCursor />
+
       {/* Dynamic Ambient Studio Background Animation (Waveforms, Cinema Viewfinders, REC tally, Acoustic ripples) */}
       <StudioBackgroundAnimation />
 
