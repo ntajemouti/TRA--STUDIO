@@ -9,9 +9,10 @@ export interface ReferenceLogo {
   categoryEn: string;
   logoUrlLight: string;
   logoUrlDark: string;
+  websiteUrl: string;
 }
 
-// 13 authentic client references from TRA Studio with High-Definition Light and Dark assets
+// 16 authentic client references from TRA Studio with direct official website links
 export const CLIENT_REFERENCES: ReferenceLogo[] = [
   {
     id: 'colorado',
@@ -20,6 +21,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Paints & Decor',
     logoUrlLight: './images/references/ref-light-colorado.png',
     logoUrlDark: './images/references/ref-dark-colorado.png',
+    websiteUrl: 'https://www.colorado.ma/',
   },
   {
     id: 'cmr',
@@ -28,6 +30,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Pensions & Social Security',
     logoUrlLight: './images/references/ref-light-cmr.png',
     logoUrlDark: './images/references/ref-dark-cmr.png',
+    websiteUrl: 'https://www.cmr.gov.ma/',
   },
   {
     id: 'narsa',
@@ -36,6 +39,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'National Road Safety',
     logoUrlLight: './images/references/ref-light-narsa.png',
     logoUrlDark: './images/references/ref-dark-narsa.png',
+    websiteUrl: 'https://www.narsa.gov.ma/',
   },
   {
     id: 'cndp',
@@ -44,6 +48,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Data Privacy Authority',
     logoUrlLight: './images/references/ref-light-cndp.png',
     logoUrlDark: './images/references/ref-dark-cndp.png',
+    websiteUrl: 'https://www.cndp.ma/',
   },
   {
     id: 'onssa',
@@ -52,6 +57,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Food Safety Authority',
     logoUrlLight: './images/references/ref-light-onssa.png',
     logoUrlDark: './images/references/ref-dark-onssa.png',
+    websiteUrl: 'https://www.onssa.gov.ma/',
   },
   {
     id: 'suez',
@@ -60,6 +66,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Environmental Services',
     logoUrlLight: './images/references/suez.svg',
     logoUrlDark: './images/references/suez-dark.svg',
+    websiteUrl: 'https://www.suez.com/fr',
   },
   {
     id: 'benda',
@@ -68,6 +75,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Brand & Creative Studio',
     logoUrlLight: './images/references/ref-light-benda.png',
     logoUrlDark: './images/references/ref-dark-benda.png',
+    websiteUrl: 'https://benda.ma/',
   },
   {
     id: 'solamta',
@@ -76,6 +84,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Industrial & Energy Solutions',
     logoUrlLight: './images/references/ref-light-solamta.png',
     logoUrlDark: './images/references/ref-dark-solamta.png',
+    websiteUrl: 'https://solamta.ma/',
   },
   {
     id: 'sprite',
@@ -84,6 +93,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Beverage Brand',
     logoUrlLight: './images/references/sprite.svg',
     logoUrlDark: './images/references/sprite.svg',
+    websiteUrl: 'https://www.sprite.com/',
   },
   {
     id: 'glovo',
@@ -92,6 +102,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'On-Demand Delivery',
     logoUrlLight: './images/references/glovo.svg',
     logoUrlDark: './images/references/glovo-dark.svg',
+    websiteUrl: 'https://glovoapp.com/ma/',
   },
   {
     id: 'moissons',
@@ -100,6 +111,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Artisan Bakery & Pastry',
     logoUrlLight: './images/references/ref-light-moissons.png',
     logoUrlDark: './images/references/ref-dark-moissons.png',
+    websiteUrl: 'https://lesmoissons.ma/',
   },
   {
     id: 'be-live',
@@ -108,6 +120,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Luxury Hospitality',
     logoUrlLight: './images/references/ref-light-be-live.png',
     logoUrlDark: './images/references/ref-dark-be-live.png',
+    websiteUrl: 'https://www.belivehotels.com/',
   },
   {
     id: 'anda',
@@ -116,6 +129,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'National Aquaculture Agency',
     logoUrlLight: './images/references/ref-light-anda.png',
     logoUrlDark: './images/references/ref-dark-anda.png',
+    websiteUrl: 'https://www.anda.gov.ma/',
   },
   {
     id: 'motard',
@@ -124,6 +138,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Motorsport & Lifestyle',
     logoUrlLight: './images/references/ref-light-motard.png',
     logoUrlDark: './images/references/ref-dark-motard.png',
+    websiteUrl: 'https://motard.ma/',
   },
   {
     id: 'sayman',
@@ -132,6 +147,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Creative Production',
     logoUrlLight: './images/references/ref-light-sayman.png',
     logoUrlDark: './images/references/ref-dark-sayman.png',
+    websiteUrl: 'https://sayman.ma/',
   },
   {
     id: 'zemzami',
@@ -140,6 +156,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Heritage Brand Since 1960',
     logoUrlLight: './images/references/ref-light-zemzami.png',
     logoUrlDark: './images/references/ref-dark-zemzami.png',
+    websiteUrl: 'https://zemzami.ma/',
   },
 ];
 
@@ -274,9 +291,13 @@ export const ReferencesSection: React.FC = () => {
                 const logoSrc = isDark ? brand.logoUrlDark : brand.logoUrlLight;
 
                 return (
-                  <div
+                  <a
                     key={`r1-${brand.id}-${index}`}
-                    className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 cursor-pointer"
+                    href={brand.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 cursor-pointer group/logo"
+                    title={`Visiter le site officiel de ${brand.name}`}
                     onMouseEnter={() => setActiveBrand(brand)}
                   >
                     <img
@@ -291,7 +312,7 @@ export const ReferencesSection: React.FC = () => {
                       }`}
                       loading="lazy"
                     />
-                  </div>
+                  </a>
                 );
               })}
             </div>
@@ -320,9 +341,13 @@ export const ReferencesSection: React.FC = () => {
                 const logoSrc = isDark ? brand.logoUrlDark : brand.logoUrlLight;
 
                 return (
-                  <div
+                  <a
                     key={`r2-${brand.id}-${index}`}
-                    className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 cursor-pointer"
+                    href={brand.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 cursor-pointer group/logo"
+                    title={`Visiter le site officiel de ${brand.name}`}
                     onMouseEnter={() => setActiveBrand(brand)}
                   >
                     <img
@@ -337,7 +362,7 @@ export const ReferencesSection: React.FC = () => {
                       }`}
                       loading="lazy"
                     />
-                  </div>
+                  </a>
                 );
               })}
             </div>
