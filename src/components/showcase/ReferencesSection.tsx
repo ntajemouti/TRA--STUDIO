@@ -203,62 +203,36 @@ export const ReferencesSection: React.FC = () => {
             }`}
           />
 
-          {/* Continuous Running Track */}
+          {/* Continuous Running Track: Pure Floating Logos (No Card / No Frame) */}
           <div
-            className="flex items-center gap-4 sm:gap-6 w-max animate-marquee"
+            className="flex items-center gap-8 sm:gap-12 md:gap-16 lg:gap-20 w-max animate-marquee"
             style={{
               animationPlayState: isPaused ? 'paused' : 'running',
               animationDuration: '32s',
             }}
           >
             {MARQUEE_ITEMS.map((brand, index) => {
-              const isHoveredCard = activeBrand?.id === brand.id;
-              const category = language === 'en' ? brand.categoryEn : brand.categoryFr;
+              const isHovered = activeBrand?.id === brand.id;
               const logoSrc = isDark ? brand.logoUrlDark : brand.logoUrlLight;
 
               return (
                 <div
                   key={`${brand.id}-${index}`}
-                  className="flex-shrink-0"
+                  className="flex-shrink-0 flex items-center justify-center py-2 px-2 transition-transform duration-300 cursor-pointer"
                   onMouseEnter={() => setActiveBrand(brand)}
                 >
-                  {/* Cadre Adaptatif: Blanc en Light Mode, Studio Dark en Dark Mode */}
-                  <div
-                    className={`relative w-[190px] sm:w-[220px] md:w-[240px] h-[105px] sm:h-[115px] rounded-2xl p-4 flex flex-col items-center justify-center transition-all duration-300 cursor-pointer ${
-                      isDark
-                        ? isHoveredCard
-                          ? 'bg-[#131316] border-2 border-studio-red shadow-2xl shadow-studio-red/25 -translate-y-1.5 scale-105'
-                          : 'bg-[#131316] border border-zinc-800/90 shadow-xl hover:border-zinc-700'
-                        : isHoveredCard
-                          ? 'bg-white border-2 border-studio-red shadow-2xl shadow-studio-red/20 -translate-y-1.5 scale-105'
-                          : 'bg-white border border-zinc-200/90 shadow-md shadow-zinc-900/5 hover:border-zinc-400'
+                  <img
+                    src={logoSrc}
+                    alt={`${brand.name} logo`}
+                    className={`h-10 sm:h-12 md:h-14 lg:h-16 w-auto max-w-[140px] sm:max-w-[170px] md:max-w-[200px] object-contain transition-all duration-300 ${
+                      isHovered
+                        ? 'scale-110 opacity-100 filter drop-shadow-md'
+                        : isDark
+                          ? 'opacity-85 hover:opacity-100'
+                          : 'opacity-80 hover:opacity-100'
                     }`}
-                  >
-                    {/* Centered Brand Logo Image (Vector SVG / High-Res PNG) */}
-                    <div className="w-full h-[58px] sm:h-[64px] flex items-center justify-center overflow-hidden">
-                      <img
-                        src={logoSrc}
-                        alt={`${brand.name} logo`}
-                        className={`max-h-full max-w-[85%] object-contain transition-transform duration-300 ${
-                          isHoveredCard ? 'scale-110 filter brightness-105' : 'opacity-95'
-                        }`}
-                        loading="lazy"
-                      />
-                    </div>
-
-                    {/* Subtitle / Category underneath */}
-                    <p
-                      className={`text-[10px] tracking-wide font-medium truncate max-w-full text-center transition-colors duration-200 mt-1.5 ${
-                        isHoveredCard
-                          ? 'text-studio-red font-bold'
-                          : isDark
-                            ? 'text-zinc-400'
-                            : 'text-zinc-500'
-                      }`}
-                    >
-                      {category}
-                    </p>
-                  </div>
+                    loading="lazy"
+                  />
                 </div>
               );
             })}
