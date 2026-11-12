@@ -40,6 +40,9 @@ export const TRANSLATIONS = {
       cta_call: 'Appeler le studio',
       badge_hours: 'Disponibilités Lun - Sam • 10h à 18h',
       badge_quality: 'Caméras 4K & Son Broadcast',
+      tab_video: 'Plateau Vidéo',
+      tab_photo: 'Décor Vintage',
+      mute_tooltip: 'Activer / couper le son',
     },
     spaces: {
       eyebrow: "L'UNIVERS TRA STUDIO",
@@ -159,6 +162,9 @@ export const TRANSLATIONS = {
       cta_call: 'Call Studio',
       badge_hours: 'Available Mon - Sat • 10am to 6pm',
       badge_quality: '4K Multi-Cam & Broadcast Audio',
+      tab_video: '4K Studio Set',
+      tab_photo: 'Vintage Decor',
+      mute_tooltip: 'Toggle audio',
     },
     spaces: {
       eyebrow: 'THE TRA STUDIO EXPERIENCE',

@@ -88,12 +88,31 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
   const instagramUrl = settings?.instagramUrl || 'https://www.instagram.com/tra__studio?igsi=MThkb3NqdzBmODVuYQ==';
   const handle = settings?.instagramHandle || 'tra__studio';
 
+  const sectionRef = React.useRef<HTMLElement | null>(null);
+  const [isInView, setIsInView] = React.useState<boolean>(false);
+
+  React.useEffect(() => {
+    if (!sectionRef.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.05, rootMargin: '250px' }
+    );
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   const handlePostClick = (targetUrl?: string) => {
     window.open(targetUrl || instagramUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <section id="instagram" className="pt-6 sm:pt-8 pb-14 sm:pb-20 bg-zinc-50 dark:bg-studio-bg text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden transition-colors duration-250">
+    <section
+      ref={sectionRef}
+      id="instagram"
+      className="pt-6 sm:pt-8 pb-14 sm:pb-20 bg-zinc-50 dark:bg-studio-bg text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden transition-colors duration-250"
+    >
       {/* Ambient decorative glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-studio-red/10 rounded-full blur-[140px] pointer-events-none"></div>
 
@@ -146,28 +165,33 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
               >
                 {/* Visual Media: Playing muted video for Reels OR static photo for image posts */}
                 {post.type === 'video' && post.videoUrl ? (
-                  <video
-                    ref={(el) => {
-                      if (el) {
-                        el.muted = true;
-                        if (el.paused) el.play().catch(() => {});
-                      }
-                    }}
-                    src={post.videoUrl}
-                    poster={post.image}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out pointer-events-none"
-                  />
+                  isInView ? (
+                    <video
+                      src={post.videoUrl}
+                      poster={post.image}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out pointer-events-none"
+                    />
+                  ) : (
+                    <img
+                      src={post.image}
+                      alt={post.alt}
+                      className="w-full h-full object-cover object-center"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )
                 ) : (
                   <img
                     src={post.image}
                     alt={post.alt}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                     loading="lazy"
+                    decoding="async"
                   />
                 )}
 

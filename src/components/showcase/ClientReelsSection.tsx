@@ -121,9 +121,25 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
   const [activeUnmutedId, setActiveUnmutedId] = useState<string | null>(null);
   const [pausedMap, setPausedMap] = useState<Record<string, boolean>>({});
 
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isSectionInView, setIsSectionInView] = useState<boolean>(false);
+
   const videoRefs = useRef<Record<number, HTMLVideoElement | null>>({});
   const touchStartX = useRef<number>(0);
   const touchEndX = useRef<number>(0);
+
+  // IntersectionObserver: conserve resources by only running reels when section is in/near viewport
+  useEffect(() => {
+    if (!sectionRef.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsSectionInView(entry.isIntersecting);
+      },
+      { threshold: 0.05, rootMargin: '250px' }
+    );
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   // Responsive visible count: 1 on mobile, 3 on tablet, 6 on desktop
   useEffect(() => {
@@ -168,11 +184,19 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
 
   // Efficient playback: only play visible and near-visible videos to conserve resources
   useEffect(() => {
+    if (!isSectionInView) {
+      DISPLAY_REELS.forEach((_, idx) => {
+        const vid = videoRefs.current[idx];
+        if (vid && !vid.paused) vid.pause();
+      });
+      return;
+    }
+
     DISPLAY_REELS.forEach((item, idx) => {
       const vid = videoRefs.current[idx];
       if (!vid) return;
 
-      const isNear = idx >= currentIndex - 1 && idx <= currentIndex + visibleCount + 1;
+      const isNear = idx >= currentIndex - 1 && idx <= currentIndex + visibleCount;
       if (isNear) {
         if (!pausedMap[item.id] && vid.paused) {
           vid.play().catch(() => {});
@@ -183,17 +207,19 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
         }
       }
     });
-  }, [currentIndex, visibleCount, pausedMap]);
+  }, [currentIndex, visibleCount, pausedMap, isSectionInView]);
 
-  // Auto-advance carousel every 6 seconds in an endless circular loop (KOUL 6 SECONDS)
+  // Auto-advance carousel every 6 seconds only when section is visible
   useEffect(() => {
+    if (!isSectionInView || isHovered) return;
+
     const timer = setInterval(() => {
       setIsTransitioning(true);
       setCurrentIndex((prev) => prev + 1);
     }, 6000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [isSectionInView, isHovered]);
 
   const handleNext = () => {
     setIsTransitioning(true);
@@ -284,7 +310,11 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
   const { t } = useThemeLanguage();
 
   return (
-    <section id="reels" className="pt-14 pb-8 sm:pt-20 sm:pb-10 bg-white dark:bg-studio-bg text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden transition-colors duration-250">
+    <section
+      ref={sectionRef}
+      id="reels"
+      className="pt-14 pb-8 sm:pt-20 sm:pb-10 bg-white dark:bg-studio-bg text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden transition-colors duration-250"
+    >
       {/* Ambient background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-gradient-to-r from-studio-red/10 via-studio-red/15 to-studio-red/10 rounded-full blur-[160px] pointer-events-none" />
 
@@ -358,7 +388,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
                   const isMuted = activeUnmutedId !== item.id;
                   const isPaused = !!pausedMap[item.id];
                   const isCurrentActive = idx === currentIndex;
-                  const isNearViewport = idx >= currentIndex - 1 && idx <= currentIndex + visibleCount + 1;
+                  const shouldRenderVideo = isSectionInView && idx >= currentIndex - 1 && idx <= currentIndex + visibleCount;
 
                   return (
                     <div
@@ -375,20 +405,38 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
                         }`}
                         onClick={(e) => handleTogglePlay(item.id, idx, e)}
                       >
-                        {/* Video Player */}
-                        <video
-                          ref={(el) => {
-                            videoRefs.current[idx] = el;
-                          }}
-                          src={item.videoUrl}
-                          poster={item.posterUrl}
-                          autoPlay
-                          muted={isMuted}
-                          loop
-                          playsInline
-                          preload={isNearViewport ? 'auto' : 'metadata'}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none"
-                        />
+                        {/* Video Player or lightweight placeholder */}
+                        {shouldRenderVideo ? (
+                          <video
+                            ref={(el) => {
+                              videoRefs.current[idx] = el;
+                            }}
+                            src={item.videoUrl}
+                            poster={item.posterUrl}
+                            autoPlay
+                            muted={isMuted}
+                            loop
+                            playsInline
+                            preload="metadata"
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-zinc-950 flex items-center justify-center overflow-hidden">
+                            {item.posterUrl ? (
+                              <img
+                                src={item.posterUrl}
+                                alt="TRA Studio Reel"
+                                className="w-full h-full object-cover"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            ) : (
+                              <div className="w-full h-full bg-gradient-to-b from-zinc-900 to-black flex items-center justify-center">
+                                <Play className="w-8 h-8 text-white/20" />
+                              </div>
+                            )}
+                          </div>
+                        )}
 
                         {/* Top Action Control: Sound Toggle ONLY */}
                         <div className="absolute top-3 right-3 z-20 pointer-events-auto">
