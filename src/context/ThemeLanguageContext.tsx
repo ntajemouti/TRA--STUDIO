@@ -55,9 +55,7 @@ export const TRANSLATIONS = {
       badge: 'RÉFÉRENCES OFFICIELLES',
       title_part1: 'Ils ont choisi',
       title_part2: 'TRA Studio',
-      tag_institutions: 'Institutions Publiques',
-      tag_brands: 'Grandes Marques',
-      tag_media: 'Podcasts & Médias',
+      subtitle: "Institutions publiques, marques de renom et créateurs d'impact qui nous font confiance.",
       hover_tip: 'Survolez un logo pour faire une pause',
     },
     services: {
@@ -179,9 +177,7 @@ export const TRANSLATIONS = {
       badge: 'OFFICIAL REFERENCES',
       title_part1: 'They Choose',
       title_part2: 'TRA Studio',
-      tag_institutions: 'Public Institutions',
-      tag_brands: 'Leading Brands',
-      tag_media: 'Podcasts & Media',
+      subtitle: 'Leading brands, public institutions, and visionary creators who produce with us.',
       hover_tip: 'Hover over any logo to pause',
     },
     services: {
