@@ -97,7 +97,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onStartBooking }) => {
   return (
     <section
       id="faq"
-      className="py-16 sm:py-24 lg:py-28 bg-zinc-50 dark:bg-studio-bg text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden border-t border-zinc-200 dark:border-zinc-900/80 transition-colors duration-250"
+      className="py-16 sm:py-24 lg:py-28 bg-white dark:bg-studio-bg text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden transition-colors duration-250"
     >
       {/* Ambient background glow */}
       <div

@@ -23,7 +23,7 @@ export const StudioIntroSection: React.FC<StudioIntroSectionProps> = ({
   return (
     <section
       id="univers"
-      className="relative w-full py-16 sm:py-24 lg:py-28 bg-[#0A0A0A] text-zinc-100 overflow-hidden scroll-mt-20 border-b border-zinc-900 select-none"
+      className="relative w-full py-16 sm:py-24 lg:py-28 bg-[#0A0A0A] text-zinc-100 overflow-hidden scroll-mt-20 select-none"
     >
       {/* Subtle deep ambient glow behind the section */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[720px] h-[400px] bg-studio-red/10 rounded-full blur-[160px] pointer-events-none" />

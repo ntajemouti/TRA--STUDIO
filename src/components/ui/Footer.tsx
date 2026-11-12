@@ -65,7 +65,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
   return (
     <footer
       id="contact"
-      className="relative w-full bg-zinc-100 dark:bg-[#070707] text-zinc-900 dark:text-zinc-100 border-t border-zinc-200 dark:border-zinc-900/90 overflow-hidden select-none transition-colors duration-250"
+      className="relative w-full bg-zinc-100 dark:bg-[#070707] text-zinc-900 dark:text-zinc-100 overflow-hidden select-none transition-colors duration-250"
     >
       {/* Subtle ambient lighting */}
       <div className="absolute top-0 right-1/3 w-96 h-96 bg-studio-red/5 rounded-full blur-[140px] pointer-events-none" />

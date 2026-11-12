@@ -116,7 +116,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
   return (
     <section
       id="univers"
-      className="relative w-full py-14 sm:py-18 lg:py-20 bg-white dark:bg-[#0A0A0A] text-zinc-900 dark:text-zinc-100 overflow-hidden scroll-mt-20 border-b border-zinc-200 dark:border-zinc-900 select-none transition-colors duration-250"
+      className="relative w-full py-14 sm:py-18 lg:py-20 bg-white dark:bg-[#0A0A0A] text-zinc-900 dark:text-zinc-100 overflow-hidden scroll-mt-20 select-none transition-colors duration-250"
     >
       {/* Subtle deep red ambient glow */}
       <div
@@ -133,21 +133,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
              ========================================================================= */}
           <div className="lg:col-span-6 xl:col-span-5 space-y-5 sm:space-y-6 text-start">
             
-            {/* 1. Eyebrow Badge */}
-            <ScrollReveal animation="fade-down" duration={600}>
-              <div
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-mono tracking-widest uppercase shadow-sm ${
-                  isDark
-                    ? 'bg-zinc-900/90 border border-zinc-800 text-zinc-300'
-                    : 'bg-white border border-zinc-300 text-zinc-700'
-                }`}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-studio-red animate-pulse" />
-                <span>{t('spaces', 'eyebrow')}</span>
-              </div>
-            </ScrollReveal>
-
-            {/* 2. Main Headline */}
+            {/* 1. Main Headline */}
             <ScrollReveal animation="fade-up" delay={60} duration={650}>
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] xl:text-[2.85rem] font-display font-extrabold uppercase tracking-normal text-zinc-900 dark:text-white leading-[1.14]">
                 <span>{t('spaces', 'title_part1')}{' '}</span>
@@ -216,15 +202,6 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                     loading="lazy"
                     className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-
-                  {/* Top Set Badge */}
-                  <div className="absolute top-3 left-3 z-20">
-                    <span className="px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-white text-[10px] font-mono tracking-wider uppercase flex items-center gap-1.5 shadow-sm">
-                      <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
-                      <span>{language === 'en' ? 'Set 01 • Multicam 4K' : 'Set 01 • Multicam 4K'}</span>
-                    </span>
-                  </div>
                 </div>
               </TiltCard>
             </ScrollReveal>
@@ -248,15 +225,6 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                       loading="lazy"
                       className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-
-                    {/* Badge */}
-                    <div className="absolute top-2.5 left-2.5 z-20">
-                      <span className="px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-white text-[9px] font-mono tracking-wider uppercase flex items-center gap-1 shadow-sm">
-                        <span className="w-1 h-1 rounded-full bg-studio-red" />
-                        <span>{language === 'en' ? 'Set 02' : 'Set 02'}</span>
-                      </span>
-                    </div>
                   </div>
                 </TiltCard>
               </ScrollReveal>
@@ -277,15 +245,6 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                       loading="lazy"
                       className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-
-                    {/* Badge */}
-                    <div className="absolute top-2.5 left-2.5 z-20">
-                      <span className="px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-white text-[9px] font-mono tracking-wider uppercase flex items-center gap-1 shadow-sm">
-                        <span className="w-1 h-1 rounded-full bg-studio-red" />
-                        <span>{language === 'en' ? 'Set 03' : 'Set 03'}</span>
-                      </span>
-                    </div>
                   </div>
                 </TiltCard>
               </ScrollReveal>

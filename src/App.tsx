@@ -63,7 +63,7 @@ function MainAppContent() {
           />
         </div>
 
-        <div className="w-full space-y-4">
+        <div className="w-full">
 
           {/* 2. “Our Studio Spaces” Section */}
           <StudioSpacesSection
@@ -77,7 +77,7 @@ function MainAppContent() {
           </div>
 
           {/* 4. Studio Services Section */}
-          <section id="services" className="py-12 sm:py-16 bg-studio-bg scroll-mt-20 transition-colors duration-250">
+          <section id="services" className="py-12 sm:py-16 bg-white dark:bg-studio-bg scroll-mt-20 transition-colors duration-250">
             <div id="catalogue" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <Step2Package
                 packages={packages}
