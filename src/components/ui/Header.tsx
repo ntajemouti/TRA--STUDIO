@@ -110,7 +110,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-900/90 shadow-md dark:shadow-2xl transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[80px] sm:h-[88px] md:h-[96px] flex items-center justify-between gap-4">
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 h-[80px] sm:h-[88px] md:h-[96px] flex items-center justify-between gap-4">
         
         {/* LEFT: OFFICIAL LOGO (White in Dark mode, Black in Light mode) */}
         <button

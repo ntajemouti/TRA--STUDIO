@@ -91,7 +91,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryFr: 'Technologie & Livraison',
     categoryEn: 'On-Demand Delivery',
     logoUrlLight: './images/references/glovo.svg',
-    logoUrlDark: './images/references/glovo.svg',
+    logoUrlDark: './images/references/glovo-dark.svg',
   },
   {
     id: 'moissons',
@@ -115,7 +115,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryFr: 'Aquaculture Nationale',
     categoryEn: 'National Aquaculture Agency',
     logoUrlLight: './images/references/ref-light-anda.png',
-    logoUrlDark: './images/references/anda.svg',
+    logoUrlDark: './images/references/ref-dark-anda.png',
   },
 ];
 
@@ -143,24 +143,13 @@ export const ReferencesSection: React.FC = () => {
         }`}
       />
 
-      <div className="w-full space-y-8 sm:space-y-10 relative z-10">
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-8 sm:space-y-10 relative z-10">
         
         {/* =========================================================================
-            HEADER: Editorial Title & Subtitle with Generous Spacing
+            HEADER: Editorial Title & Subtitle Only (Badge & Hover Prompt Removed as Requested)
            ========================================================================= */}
         <ScrollReveal animation="fade-down">
-          <div className="text-center max-w-3xl mx-auto px-4 space-y-4">
-            <div
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-mono tracking-widest uppercase shadow-sm ${
-                isDark
-                  ? 'bg-zinc-900/90 border border-zinc-800 text-zinc-300'
-                  : 'bg-white border border-zinc-300 text-zinc-700'
-              }`}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-studio-red animate-pulse" />
-              <span>{t('references', 'badge')}</span>
-            </div>
-
+          <div className="text-center max-w-3xl mx-auto px-4 space-y-3 sm:space-y-4">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-extrabold uppercase leading-snug tracking-normal">
               <span className={isDark ? 'text-white' : 'text-zinc-950'}>
                 {t('references', 'title_part1')}{' '}
@@ -181,10 +170,10 @@ export const ReferencesSection: React.FC = () => {
         </ScrollReveal>
 
         {/* =========================================================================
-            CONTINUOUS INFINITE TICKER (MOUVEMENT CONTINU AVEC PAUSE SURVOL)
+            CONTINUOUS INFINITE TICKER (MOUVEMENT CONTINU)
             - En Light Mode: Cadres blancs éclatants ("khasha tweli byda f light")
-            - En Dark Mode: Cadres 100% noirs purs
-            - Logos haute définition (Vector SVG & HD anti-aliased) sans pixellisation
+            - En Dark Mode: Cadres studio élégants bg-[#131316] avec bordure subtile
+            - Logos haute définition (Vector SVG & HD anti-aliased) 100% lisibles
            ========================================================================= */}
         <div
           className="relative w-full overflow-hidden py-4 select-none group"
@@ -233,13 +222,13 @@ export const ReferencesSection: React.FC = () => {
                   className="flex-shrink-0"
                   onMouseEnter={() => setActiveBrand(brand)}
                 >
-                  {/* Cadre Adaptatif: Blanc en Light Mode, Noir pur en Dark Mode */}
+                  {/* Cadre Adaptatif: Blanc en Light Mode, Studio Dark en Dark Mode */}
                   <div
                     className={`relative w-[190px] sm:w-[220px] md:w-[240px] h-[105px] sm:h-[115px] rounded-2xl p-4 flex flex-col items-center justify-center transition-all duration-300 cursor-pointer ${
                       isDark
                         ? isHoveredCard
-                          ? 'bg-[#000000] border-2 border-studio-red shadow-2xl shadow-studio-red/25 -translate-y-1.5 scale-105'
-                          : 'bg-[#000000] border border-zinc-800/90 shadow-xl hover:border-zinc-700'
+                          ? 'bg-[#131316] border-2 border-studio-red shadow-2xl shadow-studio-red/25 -translate-y-1.5 scale-105'
+                          : 'bg-[#131316] border border-zinc-800/90 shadow-xl hover:border-zinc-700'
                         : isHoveredCard
                           ? 'bg-white border-2 border-studio-red shadow-2xl shadow-studio-red/20 -translate-y-1.5 scale-105'
                           : 'bg-white border border-zinc-200/90 shadow-md shadow-zinc-900/5 hover:border-zinc-400'
@@ -275,15 +264,6 @@ export const ReferencesSection: React.FC = () => {
             })}
           </div>
         </div>
-
-        {/* Hover Pause Hint */}
-        <p
-          className={`text-center text-[11px] tracking-wider font-mono ${
-            isDark ? 'text-zinc-500' : 'text-zinc-400'
-          }`}
-        >
-          {t('references', 'hover_tip')}
-        </p>
 
       </div>
     </section>

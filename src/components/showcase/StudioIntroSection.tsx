@@ -28,7 +28,7 @@ export const StudioIntroSection: React.FC<StudioIntroSectionProps> = ({
       {/* Subtle deep ambient glow behind the section */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[720px] h-[400px] bg-studio-red/10 rounded-full blur-[160px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12 sm:space-y-16">
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-12 sm:space-y-16">
         
         {/* =========================================================================
             PART A & B & C: EDITORIAL LABEL, HEADLINE & INTRODUCTORY NARRATIVE

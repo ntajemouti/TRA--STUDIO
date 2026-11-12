@@ -116,7 +116,7 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
       {/* Ambient decorative glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-studio-red/10 rounded-full blur-[140px] pointer-events-none"></div>
 
-      <div className="w-full px-2 sm:px-4 md:px-6 lg:px-8 space-y-8 sm:space-y-10 relative z-10">
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-8 sm:space-y-10 relative z-10">
         {/* =========================================================================
             SECTION HEADER
            ========================================================================= */}

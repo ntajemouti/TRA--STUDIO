@@ -318,7 +318,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
       {/* Ambient background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-gradient-to-r from-studio-red/10 via-studio-red/15 to-studio-red/10 rounded-full blur-[160px] pointer-events-none" />
 
-      <div className="w-full space-y-8 sm:space-y-10 relative z-10">
+      <div className="w-full max-w-[1920px] mx-auto space-y-8 sm:space-y-10 relative z-10">
         
         {/* =========================================================================
             HEADER: Title & Paragraph ONLY

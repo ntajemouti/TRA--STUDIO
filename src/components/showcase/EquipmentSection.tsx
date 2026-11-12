@@ -56,7 +56,7 @@ export const EquipmentSection: React.FC = () => {
 
   return (
     <section id="equipment" className="py-14 sm:py-20 bg-studio-bg relative overflow-hidden scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10 sm:space-y-12">
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-10 sm:space-y-12">
         {/* Section Heading */}
         <ScrollReveal animation="fade-down">
           <div className="text-center max-w-2xl mx-auto space-y-2.5">

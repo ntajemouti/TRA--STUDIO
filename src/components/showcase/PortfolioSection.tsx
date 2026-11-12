@@ -135,7 +135,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
       {/* Ambient decorative glow */}
       <div className="absolute top-1/3 right-1/4 w-[500px] h-[300px] bg-studio-red/10 rounded-full blur-[140px] pointer-events-none"></div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-10 relative z-10">
         {/* =========================================================================
             SECTION HEADER
            ========================================================================= */}

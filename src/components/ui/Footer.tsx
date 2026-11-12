@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
       <div className="absolute bottom-0 left-10 w-80 h-80 bg-zinc-300/10 dark:bg-zinc-800/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Main Footer Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 relative z-10 text-start">
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 pt-16 pb-12 relative z-10 text-start">
         
         {/* 3-COLUMN EDITORIAL LAYOUT */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 xl:gap-14 pb-14 border-b border-zinc-200 dark:border-zinc-900/90 items-start">
