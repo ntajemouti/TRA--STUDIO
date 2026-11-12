@@ -14,7 +14,7 @@ interface HeroSectionProps {
   onExploreStudios?: () => void;
 }
 
-const HERO_VIDEO = './videos/tra-hero-video.mp4';
+const HERO_VIDEO = './videos/0320_sans_lyrics.mp4';
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   settings,
