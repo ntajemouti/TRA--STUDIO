@@ -140,4 +140,40 @@ export const STUDIO_THREE_SERVICES: StudioServiceItem[] = [
   },
 ];
 
-export const STUDIO_CATALOG_SERVICES = STUDIO_THREE_SERVICES;
+export const STUDIO_CUSTOM_SERVICE: StudioServiceItem = {
+  id: 'srv-sur-mesure',
+  nameFr: 'Projet Sur-Mesure',
+  nameEn: 'Custom Production',
+  taglineFr: 'Un projet spécifique, une émission, un shooting photo ou une production complète sur devis.',
+  taglineEn: 'A specific project, multi-day shoot, or bespoke audiovisual production.',
+  basePrice: 0,
+  priceTypeFr: 'Sur devis personnalisé',
+  priceTypeEn: 'Custom Quote',
+  badgeFr: 'Sur-Mesure',
+  badgeEn: 'Tailored',
+  popular: false,
+  equipmentFr: [
+    { text: 'Plateau configuré selon votre cahier des charges (Podcast, Cyclo, Table ronde).', included: true },
+    { text: 'Équipe technique complète adaptée à votre dispositif.', included: true },
+    { text: 'Caméras 4K multi-angles, micros Shure & éclairage cinéma sur demande.', included: true },
+    { text: 'Accompagnement créatif et régie personnalisée.', included: true },
+  ],
+  equipmentEn: [
+    { text: 'Custom studio set configured to your brief (Podcast, Cyclo, Panel).', included: true },
+    { text: 'Full technical crew tailored to your production scale.', included: true },
+    { text: 'Multi-angle 4K cameras, Shure mics & cinema lighting on demand.', included: true },
+    { text: 'Creative direction and dedicated studio control room.', included: true },
+  ],
+  deliverablesFr: [
+    { text: 'Proposition technique et tarifaire adaptée sous 24h.', included: true },
+    { text: 'Remise des rushs ou livrables montés selon votre besoin.', included: true },
+    { text: 'Flexibilité horaire et accès privatif au studio.', included: true },
+  ],
+  deliverablesEn: [
+    { text: 'Tailored technical and pricing proposal within 24 hours.', included: true },
+    { text: 'Raw footage or fully edited deliverables based on your brief.', included: true },
+    { text: 'Flexible scheduling and private studio access.', included: true },
+  ],
+};
+
+export const STUDIO_CATALOG_SERVICES = [...STUDIO_THREE_SERVICES, STUDIO_CUSTOM_SERVICE];

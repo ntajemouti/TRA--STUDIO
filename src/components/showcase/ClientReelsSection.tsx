@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Volume2, VolumeX, ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import { Volume2, VolumeX, Play, ChevronRight } from 'lucide-react';
 import { ScrollReveal } from '../ui/ScrollReveal';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 
@@ -118,6 +118,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
   const [isTransitioning, setIsTransitioning] = useState<boolean>(true);
   const [visibleCount, setVisibleCount] = useState<number>(6);
   const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [isTouching, setIsTouching] = useState<boolean>(false);
   const [activeUnmutedId, setActiveUnmutedId] = useState<string | null>(null);
   const [pausedMap, setPausedMap] = useState<Record<string, boolean>>({});
 
@@ -209,17 +210,17 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
     });
   }, [currentIndex, visibleCount, pausedMap, isSectionInView]);
 
-  // Auto-advance carousel every 6 seconds only when section is visible
+  // Auto-advance carousel every 1 second in infinite loop when section is visible
   useEffect(() => {
-    if (!isSectionInView || isHovered) return;
+    if (!isSectionInView || isHovered || isTouching) return;
 
     const timer = setInterval(() => {
       setIsTransitioning(true);
       setCurrentIndex((prev) => prev + 1);
-    }, 6000);
+    }, 1000);
 
     return () => clearInterval(timer);
-  }, [isSectionInView, isHovered]);
+  }, [isSectionInView, isHovered, isTouching]);
 
   const handleNext = () => {
     setIsTransitioning(true);
@@ -265,6 +266,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
 
   // Mobile Touch Swipe Handlers
   const handleTouchStart = (e: React.TouchEvent) => {
+    setIsTouching(true);
     touchStartX.current = e.touches[0].clientX;
     touchEndX.current = e.touches[0].clientX;
   };
@@ -280,6 +282,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
     } else if (deltaX < -45) {
       handlePrev();
     }
+    setTimeout(() => setIsTouching(false), 1200);
   };
 
   // Toggle Mute on a specific reel
@@ -347,25 +350,6 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
-            {/* Carousel Navigation Arrows */}
-            <button
-              type="button"
-              onClick={handlePrev}
-              className="hidden md:flex absolute left-3 lg:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 dark:bg-zinc-900/95 border border-zinc-200 dark:border-zinc-700/80 text-zinc-800 dark:text-white items-center justify-center shadow-xl dark:shadow-2xl backdrop-blur-md transition-all duration-200 z-30 hover:scale-110 hover:border-[#8B0000] hover:text-[#8B0000] cursor-pointer"
-              aria-label="Reel précédent"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={handleNext}
-              className="hidden md:flex absolute right-3 lg:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 dark:bg-zinc-900/95 border border-zinc-200 dark:border-zinc-700/80 text-zinc-800 dark:text-white items-center justify-center shadow-xl dark:shadow-2xl backdrop-blur-md transition-all duration-200 z-30 hover:scale-110 hover:border-[#8B0000] hover:text-[#8B0000] cursor-pointer"
-              aria-label="Reel suivant"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-
             {/* Overflow viewport container */}
             <div
               className="overflow-hidden w-full py-4 select-none"
@@ -379,7 +363,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
                 style={{
                   width: `${(DISPLAY_REELS.length * 100) / visibleCount}%`,
                   transform: `translate3d(-${(currentIndex * 100) / DISPLAY_REELS.length}%, 0, 0)`,
-                  transition: isTransitioning ? 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
+                  transition: isTransitioning ? 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
                   willChange: 'transform',
                 }}
                 onTransitionEnd={handleTransitionEnd}

@@ -9,7 +9,7 @@ export interface ReferenceLogo {
   categoryEn: string;
   logoUrlLight: string;
   logoUrlDark: string;
-  websiteUrl: string;
+  websiteUrl?: string;
 }
 
 // 16 authentic client references from TRA Studio with direct official website links
@@ -75,7 +75,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Brand & Creative Studio',
     logoUrlLight: './images/references/ref-light-benda.png',
     logoUrlDark: './images/references/ref-dark-benda.png',
-    websiteUrl: 'https://benda.ma/',
+    websiteUrl: 'https://www.bendamoto.ma/',
   },
   {
     id: 'solamta',
@@ -84,7 +84,6 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Industrial & Energy Solutions',
     logoUrlLight: './images/references/ref-light-solamta.png',
     logoUrlDark: './images/references/ref-dark-solamta.png',
-    websiteUrl: 'https://solamta.ma/',
   },
   {
     id: 'sprite',
@@ -111,7 +110,6 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Artisan Bakery & Pastry',
     logoUrlLight: './images/references/ref-light-moissons.png',
     logoUrlDark: './images/references/ref-dark-moissons.png',
-    websiteUrl: 'https://lesmoissons.ma/',
   },
   {
     id: 'be-live',
@@ -138,7 +136,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Motorsport & Lifestyle',
     logoUrlLight: './images/references/ref-light-motard.png',
     logoUrlDark: './images/references/ref-dark-motard.png',
-    websiteUrl: 'https://motard.ma/',
+    websiteUrl: 'https://motopark.ma/',
   },
   {
     id: 'sayman',
@@ -147,7 +145,6 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Creative Production',
     logoUrlLight: './images/references/ref-light-sayman.png',
     logoUrlDark: './images/references/ref-dark-sayman.png',
-    websiteUrl: 'https://sayman.ma/',
   },
   {
     id: 'zemzami',
@@ -156,7 +153,7 @@ export const CLIENT_REFERENCES: ReferenceLogo[] = [
     categoryEn: 'Heritage Brand Since 1960',
     logoUrlLight: './images/references/ref-light-zemzami.png',
     logoUrlDark: './images/references/ref-dark-zemzami.png',
-    websiteUrl: 'https://zemzami.ma/',
+    websiteUrl: 'https://jananezemzami.ma/',
   },
 ];
 
@@ -193,6 +190,50 @@ export const ReferencesSection: React.FC = () => {
   const [isPausedRow1, setIsPausedRow1] = useState(false);
   const [isPausedRow2, setIsPausedRow2] = useState(false);
   const [activeBrand, setActiveBrand] = useState<ReferenceLogo | null>(null);
+
+  const renderBrandItem = (brand: ReferenceLogo, key: string) => {
+    const isHovered = activeBrand?.id === brand.id;
+    const logoSrc = isDark ? brand.logoUrlDark : brand.logoUrlLight;
+    const imgElement = (
+      <img
+        src={logoSrc}
+        alt={`${brand.name} logo`}
+        className={`h-11 sm:h-14 md:h-16 lg:h-18 xl:h-20 w-auto max-w-[140px] sm:max-w-[180px] md:max-w-[220px] lg:max-w-[260px] object-contain transition-all duration-300 ${
+          isHovered
+            ? 'scale-110 opacity-100 filter drop-shadow-lg'
+            : 'opacity-85 hover:opacity-100'
+        }`}
+        loading="lazy"
+      />
+    );
+
+    if (brand.websiteUrl) {
+      return (
+        <a
+          key={key}
+          href={brand.websiteUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 cursor-pointer group/logo"
+          title={`Visiter le site officiel de ${brand.name}`}
+          onMouseEnter={() => setActiveBrand(brand)}
+        >
+          {imgElement}
+        </a>
+      );
+    }
+
+    return (
+      <div
+        key={key}
+        className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 select-none group/logo"
+        title={brand.name}
+        onMouseEnter={() => setActiveBrand(brand)}
+      >
+        {imgElement}
+      </div>
+    );
+  };
 
   return (
     <section
@@ -286,35 +327,9 @@ export const ReferencesSection: React.FC = () => {
                 animationDuration: '34s',
               }}
             >
-              {MARQUEE_ROW_1.map((brand, index) => {
-                const isHovered = activeBrand?.id === brand.id;
-                const logoSrc = isDark ? brand.logoUrlDark : brand.logoUrlLight;
-
-                return (
-                  <a
-                    key={`r1-${brand.id}-${index}`}
-                    href={brand.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 cursor-pointer group/logo"
-                    title={`Visiter le site officiel de ${brand.name}`}
-                    onMouseEnter={() => setActiveBrand(brand)}
-                  >
-                    <img
-                      src={logoSrc}
-                      alt={`${brand.name} logo`}
-                      className={`h-11 sm:h-14 md:h-16 lg:h-18 xl:h-20 w-auto max-w-[140px] sm:max-w-[180px] md:max-w-[220px] lg:max-w-[260px] object-contain transition-all duration-300 ${
-                        isHovered
-                          ? 'scale-110 opacity-100 filter drop-shadow-lg'
-                          : isDark
-                            ? 'opacity-85 hover:opacity-100'
-                            : 'opacity-85 hover:opacity-100'
-                      }`}
-                      loading="lazy"
-                    />
-                  </a>
-                );
-              })}
+              {MARQUEE_ROW_1.map((brand, index) =>
+                renderBrandItem(brand, `r1-${brand.id}-${index}`)
+              )}
             </div>
           </div>
 
@@ -336,35 +351,9 @@ export const ReferencesSection: React.FC = () => {
                 animationDuration: '34s',
               }}
             >
-              {MARQUEE_ROW_2.map((brand, index) => {
-                const isHovered = activeBrand?.id === brand.id;
-                const logoSrc = isDark ? brand.logoUrlDark : brand.logoUrlLight;
-
-                return (
-                  <a
-                    key={`r2-${brand.id}-${index}`}
-                    href={brand.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 cursor-pointer group/logo"
-                    title={`Visiter le site officiel de ${brand.name}`}
-                    onMouseEnter={() => setActiveBrand(brand)}
-                  >
-                    <img
-                      src={logoSrc}
-                      alt={`${brand.name} logo`}
-                      className={`h-11 sm:h-14 md:h-16 lg:h-18 xl:h-20 w-auto max-w-[140px] sm:max-w-[180px] md:max-w-[220px] lg:max-w-[260px] object-contain transition-all duration-300 ${
-                        isHovered
-                          ? 'scale-110 opacity-100 filter drop-shadow-lg'
-                          : isDark
-                            ? 'opacity-85 hover:opacity-100'
-                            : 'opacity-85 hover:opacity-100'
-                      }`}
-                      loading="lazy"
-                    />
-                  </a>
-                );
-              })}
+              {MARQUEE_ROW_2.map((brand, index) =>
+                renderBrandItem(brand, `r2-${brand.id}-${index}`)
+              )}
             </div>
           </div>
 

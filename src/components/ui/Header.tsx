@@ -167,8 +167,8 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
         {/* RIGHT CONTROLS: THEME TOGGLE + LANGUAGE SELECTOR (FR | EN) + "JE RÉSERVE" CTA */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           
-          {/* 1. Language Switcher (FR | EN) */}
-          <div className="flex items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full p-0.5 text-xs font-semibold shadow-inner">
+          {/* 1. Language Switcher (FR | EN) — Desktop only; Tablet/Mobile inside menu */}
+          <div className="hidden xl:flex items-center bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-full p-0.5 text-xs font-semibold shadow-inner">
             <button
               type="button"
               onClick={() => setLanguage('fr')}
@@ -195,13 +195,13 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
             </button>
           </div>
 
-          {/* 2. Theme Toggle (Sun/Moon) */}
+          {/* 2. Theme Toggle (Sun/Moon) — Desktop only; Tablet/Mobile inside menu */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? t('nav', 'theme_light') : t('nav', 'theme_dark')}
             title={isDark ? t('nav', 'theme_light') : t('nav', 'theme_dark')}
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:text-studio-red dark:hover:text-studio-red hover:border-studio-red/50 transition-all duration-200 cursor-pointer shadow-sm hover:scale-105 active:scale-95"
+            className="hidden xl:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 items-center justify-center text-zinc-700 dark:text-zinc-300 hover:text-studio-red dark:hover:text-studio-red hover:border-studio-red/50 transition-all duration-200 cursor-pointer shadow-sm hover:scale-105 active:scale-95"
           >
             {isDark ? (
               <Sun className="w-4 h-4 text-amber-400 transition-transform duration-300 hover:rotate-90" />

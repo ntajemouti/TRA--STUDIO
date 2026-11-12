@@ -128,7 +128,7 @@ export const TRANSLATIONS = {
       name_label: 'Nom complet',
       name_placeholder: 'Ex: Mehdi Alaoui',
       phone_label: 'Numéro WhatsApp',
-      phone_placeholder: 'Ex: 06 60 71 99 68',
+      phone_placeholder: 'Ex: 06 63 70 64 37',
       email_label: 'Adresse e-mail (facultatif)',
       email_placeholder: 'contact@exemple.com',
       notes_label: 'Précisions / Thématique du projet',

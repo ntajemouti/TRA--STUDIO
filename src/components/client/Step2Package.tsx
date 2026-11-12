@@ -1,7 +1,7 @@
 import React from 'react';
 import { StudioPackage } from '../../types';
 import { ScrollReveal } from '../ui/ScrollReveal';
-import { Calendar, ArrowRight, Zap } from 'lucide-react';
+import { Calendar, ArrowRight, Zap, Sparkles } from 'lucide-react';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext';
 import { STUDIO_THREE_SERVICES } from '../../data/servicesCatalog';
 
@@ -23,13 +23,6 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
          ========================================================================= */}
       <ScrollReveal animation="fade-down" duration={600}>
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono tracking-widest text-zinc-600 dark:text-zinc-400 uppercase shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-studio-red animate-pulse" />
-            <span>
-              {language === 'en' ? 'OUR PRODUCTION PACKAGES' : 'NOS FORMULES DE PRODUCTION'}
-            </span>
-          </div>
-
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight text-zinc-900 dark:text-white uppercase leading-tight">
             {language === 'en' ? (
               <>Audiovisual <span className="text-studio-red">Services</span></>
@@ -41,7 +34,7 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
           <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-2xl mx-auto">
             {language === 'en'
               ? 'Select your service below and click "Book" to discover formula details, included gear, and rates.'
-              : 'Choisissez votre formule ci-dessous et cliquez sur « Je réserve » pour afficher le détail complet et réserver votre créneau.'}
+              : 'Choisissez votre prestation ci-dessous et cliquez sur « Je réserve » pour afficher le détail complet et réserver votre créneau.'}
           </p>
         </div>
       </ScrollReveal>
@@ -110,6 +103,37 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
           );
         })}
       </div>
+
+      {/* =========================================================================
+          RÉSERVATION SUR-MESURE (Custom Booking CTA -> Sends to WhatsApp)
+         ========================================================================= */}
+      <ScrollReveal animation="fade-up" delay={180} duration={600}>
+        <div className="max-w-5xl mx-auto p-6 sm:p-7 rounded-3xl bg-white/95 dark:bg-[#0c0d10]/95 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-5 text-start">
+          <div className="space-y-1">
+            <h4 className="text-lg sm:text-xl font-display font-extrabold text-zinc-900 dark:text-white flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-studio-red shrink-0" />
+              <span>
+                {language === 'en' ? 'Custom Project / Bespoke Production' : 'Réservation Sur-Mesure'}
+              </span>
+            </h4>
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal">
+              {language === 'en'
+                ? 'Need a specific studio setup, shooting photo, or custom show? Send us your project directly.'
+                : 'Un besoin spécifique, un shooting photo, une émission ou une configuration sur-mesure ?'}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onSelectService('srv-sur-mesure')}
+            className="w-full sm:w-auto shrink-0 px-6 py-3.5 rounded-2xl bg-zinc-900 hover:bg-black dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-900 font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer shadow-md active:scale-95"
+          >
+            <Calendar className="w-4 h-4 text-studio-red" />
+            <span>{language === 'en' ? 'Book Custom Session' : 'Réserver Sur-Mesure'}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      </ScrollReveal>
 
     </div>
   );

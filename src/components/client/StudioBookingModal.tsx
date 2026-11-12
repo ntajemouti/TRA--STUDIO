@@ -3,7 +3,7 @@ import { StudioPackage, StudioSettings } from '../../types';
 import { STUDIO_WHATSAPP_NUMBER, buildWhatsAppBookingUrl } from '../../config/booking';
 import { addQuote } from '../../data/storage';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext';
-import { STUDIO_THREE_SERVICES, StudioServiceItem } from '../../data/servicesCatalog';
+import { STUDIO_CATALOG_SERVICES, StudioServiceItem } from '../../data/servicesCatalog';
 import {
   X,
   Clock,
@@ -122,8 +122,8 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
   // Active Service Object
   const currentServiceItem: StudioServiceItem = useMemo(() => {
     return (
-      STUDIO_THREE_SERVICES.find((s) => s.id === selectedServiceId) ||
-      STUDIO_THREE_SERVICES[1]
+      STUDIO_CATALOG_SERVICES.find((s) => s.id === selectedServiceId) ||
+      STUDIO_CATALOG_SERVICES[1]
     );
   }, [selectedServiceId]);
 
@@ -133,29 +133,31 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
       const query = initialService.toLowerCase().trim();
 
       // 1. Exact ID match
-      let match = STUDIO_THREE_SERVICES.find((s) => s.id === initialService);
+      let match = STUDIO_CATALOG_SERVICES.find((s) => s.id === initialService);
 
       // 2. Exact Name match
       if (!match) {
-        match = STUDIO_THREE_SERVICES.find(
+        match = STUDIO_CATALOG_SERVICES.find(
           (s) => s.nameFr.toLowerCase() === query || s.nameEn.toLowerCase() === query
         );
       }
 
       // 3. High-priority keyword match to distinguish 'Podcast + Montage' from 'Podcast Tournage Brut'
       if (!match) {
-        if (query.includes('montage') && !query.includes('reel')) {
-          match = STUDIO_THREE_SERVICES.find((s) => s.id === 'srv-podcast-montage');
+        if (query.includes('sur-mesure') || query.includes('custom')) {
+          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-sur-mesure');
+        } else if (query.includes('montage') && !query.includes('reel')) {
+          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-podcast-montage');
         } else if (query.includes('brut') || query.includes('rush')) {
-          match = STUDIO_THREE_SERVICES.find((s) => s.id === 'srv-podcast-brut');
+          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-podcast-brut');
         } else if (query.includes('reel') || query.includes('tiktok') || query.includes('short')) {
-          match = STUDIO_THREE_SERVICES.find((s) => s.id === 'srv-reels-montage');
+          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-reels-montage');
         }
       }
 
       // 4. Fallback contains match
       if (!match) {
-        match = STUDIO_THREE_SERVICES.find(
+        match = STUDIO_CATALOG_SERVICES.find(
           (s) => s.nameFr.toLowerCase().includes(query) || s.nameEn.toLowerCase().includes(query)
         );
       }
@@ -196,6 +198,14 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
   // Dynamic Price Calculation
   const priceCalculation = useMemo(() => {
     if (!currentServiceItem) return null;
+
+    if (currentServiceItem.id === 'srv-sur-mesure') {
+      return {
+        rateText: language === 'en' ? 'Custom Quote' : 'Sur devis personnalisé',
+        totalText: language === 'en' ? 'Custom Quote' : 'Sur devis',
+        detailText: language === 'en' ? 'Tailored to your project' : 'Adapté à votre projet',
+      };
+    }
 
     if (currentServiceItem.id === 'srv-reels-montage') {
       if (duration.includes('4h') || duration.toLowerCase().includes('demi')) {

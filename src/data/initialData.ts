@@ -104,8 +104,8 @@ export const INITIAL_PACKAGES: StudioPackage[] = [
 export const INITIAL_SETTINGS: StudioSettings = {
   studioName: 'TRA Studio',
   tagline: 'Studio de création photo & vidéo minimaliste et premium',
-  phone: '+212 660-719968',
-  email: 'Tawfiqbennani@tra-studio.com',
+  phone: '+212 663-706437',
+  email: '',
   instagramHandle: 'tra__studio',
   instagramUrl: 'https://www.instagram.com/tra__studio?igsi=MThkb3NqdzBmODVuYQ==',
   whatsappNumber: STUDIO_WHATSAPP_NUMBER,

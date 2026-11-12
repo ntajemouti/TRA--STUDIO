@@ -21,8 +21,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onStartBooking,
 }) => {
   const { t } = useThemeLanguage();
-  const phoneCallNumber = (settings?.phone || '+212660719968').replace(/\s+/g, '');
-  const displayPhone = settings?.phone || '+212 660-719968';
+  const phoneCallNumber = (settings?.phone || '+212663706437').replace(/\s+/g, '');
+  const displayPhone = settings?.phone || '+212 663-706437';
 
   const [isMuted, setIsMuted] = useState<boolean>(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);

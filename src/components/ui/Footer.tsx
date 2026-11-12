@@ -3,15 +3,22 @@ import { StudioSettings } from '../../types';
 import { STUDIO_WHATSAPP_NUMBER } from '../../config/booking';
 import {
   MapPin,
-  MessageCircle,
-  Instagram,
   Phone,
-  Mail,
-  Navigation,
-  Clock,
+  Instagram,
   ArrowUp,
 } from 'lucide-react';
 import { useThemeLanguage } from '../../context/ThemeLanguageContext';
+
+const WhatsAppLogo: React.FC<{ className?: string }> = ({ className = 'w-7 h-7' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+  </svg>
+);
 
 interface FooterProps {
   settings?: StudioSettings;
@@ -21,11 +28,9 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ settings }) => {
   const { t, language, isDark } = useThemeLanguage();
-  const currentYear = new Date().getFullYear();
 
   const logoSrc = isDark ? './tra-logo-white.png' : './tra-logo-black.png';
 
-  // Studio Verified Details
   const studioName = settings?.studioName || 'TRA Studio';
   const waNumber = settings?.whatsappNumber || STUDIO_WHATSAPP_NUMBER;
   const cleanWaNumber = waNumber.replace(/[^0-9]/g, '');
@@ -34,254 +39,99 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
       ? 'Hello TRA Studio, I would like to inquire about your production packages and studio availability.'
       : 'Bonjour TRA Studio, je souhaite obtenir des informations sur vos prestations et disponibilités.'
   )}`;
-  const phone = settings?.phone || '+212 660-719968';
-  const email = settings?.email || 'Tawfiqbennani@tra-studio.com';
+  const phone = settings?.phone || '+212 663-706437';
   const igUrl =
     settings?.instagramUrl || 'https://www.instagram.com/tra__studio?igsi=MThkb3NqdzBmODVuYQ==';
-  const address =
-    settings?.address || 'Hay Al Alaouiyine, Boulevard Hassan II, Imm. B, 1er Étage, Témara';
   const itineraryUrl =
     'https://www.google.com/maps/dir/?api=1&destination=TRA+STUDIO,+Boulevard+Hassan+II,+Temara';
-
-  const mapEmbedSrc =
-    'https://maps.google.com/maps?q=TRA+STUDIO,+Boulevard+Hassan+II,+Temara,+Morocco&t=&z=15&ie=UTF8&iwloc=&output=embed';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    e.preventDefault();
-    if (targetId === 'hero') {
-      scrollToTop();
-      return;
-    }
-    const el = document.getElementById(targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <footer
       id="contact"
-      className="relative w-full bg-zinc-100/60 dark:bg-[#070707]/60 backdrop-blur-[2px] text-zinc-900 dark:text-zinc-100 overflow-hidden select-none transition-colors duration-250"
+      className="relative w-full bg-zinc-100/60 dark:bg-[#070707]/60 backdrop-blur-[2px] text-zinc-900 dark:text-zinc-100 overflow-hidden select-none transition-colors duration-250 border-t border-zinc-200/70 dark:border-zinc-900"
     >
-      {/* Subtle ambient lighting */}
-      <div className="absolute top-0 right-1/3 w-96 h-96 bg-studio-red/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 left-10 w-80 h-80 bg-zinc-300/10 dark:bg-zinc-800/10 rounded-full blur-[120px] pointer-events-none" />
-
-      {/* Main Footer Container */}
-      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 pt-16 pb-12 relative z-10 text-start">
+      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 py-14 sm:py-16 relative z-10">
         
-        {/* 3-COLUMN EDITORIAL LAYOUT */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 xl:gap-14 pb-14 border-b border-zinc-200 dark:border-zinc-900/90 items-start">
+        {/* SIMPLE CENTERED BRAND + LARGE CONTACT LOGOS */}
+        <div className="flex flex-col items-center text-center space-y-8 max-w-2xl mx-auto">
           
-          {/* COLUMN 1: TRA STUDIO IDENTITY & NAVIGATION */}
-          <div className="lg:col-span-4 space-y-6">
-            <a
-              href="#hero"
-              onClick={(e) => handleNavClick(e, 'hero')}
-              className="inline-block transition-opacity hover:opacity-90 cursor-pointer"
-              title={studioName}
-            >
-              <img
-                src={logoSrc}
-                alt={studioName}
-                className="h-10 sm:h-12 w-auto object-contain"
-                loading="lazy"
-              />
-            </a>
-
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-sm">
+          {/* Brand Logo & Tagline */}
+          <div className="space-y-3 flex flex-col items-center">
+            <img
+              src={logoSrc}
+              alt={studioName}
+              className="h-14 sm:h-16 w-auto object-contain"
+              loading="lazy"
+            />
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal">
               {t('footer', 'tagline')}
             </p>
-
-            {/* Quick site links */}
-            <div className="pt-2 space-y-2.5">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 font-bold block">
-                {language === 'en' ? 'Quick Links' : 'Plan du site'}
-              </span>
-              <nav aria-label="Navigation secondaire" className="flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm">
-                <a
-                  href="#hero"
-                  onClick={(e) => handleNavClick(e, 'hero')}
-                  className="text-zinc-600 hover:text-studio-red dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
-                >
-                  {t('nav', 'accueil')}
-                </a>
-                <a
-                  href="#univers"
-                  onClick={(e) => handleNavClick(e, 'univers')}
-                  className="text-zinc-600 hover:text-studio-red dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
-                >
-                  {t('nav', 'univers')}
-                </a>
-                <a
-                  href="#references"
-                  onClick={(e) => handleNavClick(e, 'references')}
-                  className="text-zinc-600 hover:text-studio-red dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
-                >
-                  {t('nav', 'references')}
-                </a>
-                <a
-                  href="#services"
-                  onClick={(e) => handleNavClick(e, 'services')}
-                  className="text-zinc-600 hover:text-studio-red dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
-                >
-                  {t('nav', 'services')}
-                </a>
-                <a
-                  href="#reels"
-                  onClick={(e) => handleNavClick(e, 'reels')}
-                  className="text-zinc-600 hover:text-studio-red dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
-                >
-                  {t('nav', 'reels')}
-                </a>
-                <a
-                  href="#experience"
-                  onClick={(e) => handleNavClick(e, 'experience')}
-                  className="text-zinc-600 hover:text-studio-red dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
-                >
-                  {t('nav', 'about')}
-                </a>
-                <a
-                  href="#faq"
-                  onClick={(e) => handleNavClick(e, 'faq')}
-                  className="text-zinc-600 hover:text-studio-red dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
-                >
-                  FAQ
-                </a>
-              </nav>
-            </div>
           </div>
 
-          {/* COLUMN 2: CONTACT & OPENING HOURS */}
-          <div className="lg:col-span-4 space-y-4">
-            <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-900 dark:text-white font-bold flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
-              <span>{t('footer', 'contact_title')}</span>
-            </h4>
+          {/* LARGE CLICKABLE CONTACT LOGOS (Instagram, WhatsApp, Phone, Location) */}
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            {/* 1. Large Instagram Logo */}
+            <a
+              href={igUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram TRA Studio"
+              title="Instagram @tra__studio"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+            >
+              <Instagram className="w-8 h-8 sm:w-9 sm:h-9" />
+            </a>
 
-            <ul className="space-y-3.5 text-sm pt-1">
-              {/* WhatsApp direct */}
-              <li>
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-zinc-700 dark:text-zinc-300 hover:text-studio-red transition-colors group cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4 text-studio-red shrink-0 group-hover:scale-110 transition-transform" />
-                  <span className="font-semibold text-zinc-900 dark:text-white group-hover:text-studio-red transition-colors">
-                    WhatsApp : +212 660-719968
-                  </span>
-                </a>
-              </li>
+            {/* 2. Large WhatsApp Logo (+212 663-706437) */}
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp TRA Studio"
+              title="WhatsApp : +212 663-706437"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white hover:bg-[#25D366] hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+            >
+              <WhatsAppLogo className="w-8 h-8 sm:w-9 sm:h-9" />
+            </a>
 
-              {/* Phone */}
-              <li>
-                <a
-                  href={`tel:${phone.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-3 text-zinc-700 dark:text-zinc-300 hover:text-studio-red transition-colors group cursor-pointer"
-                >
-                  <Phone className="w-4 h-4 text-studio-red shrink-0 group-hover:scale-110 transition-transform" />
-                  <span>{phone}</span>
-                </a>
-              </li>
+            {/* 3. Large Phone Logo (+212 663-706437) */}
+            <a
+              href={`tel:${phone.replace(/\s+/g, '')}`}
+              aria-label="Téléphone TRA Studio"
+              title={`Appeler ${phone}`}
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white hover:bg-studio-red hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+            >
+              <Phone className="w-7 h-7 sm:w-8 sm:h-8" />
+            </a>
 
-              {/* Instagram */}
-              <li>
-                <a
-                  href={igUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-zinc-700 dark:text-zinc-300 hover:text-studio-red transition-colors group cursor-pointer"
-                >
-                  <Instagram className="w-4 h-4 text-studio-red shrink-0 group-hover:scale-110 transition-transform" />
-                  <span>@tra__studio</span>
-                </a>
-              </li>
-
-              {/* Email */}
-              <li>
-                <a
-                  href={`mailto:${email}`}
-                  className="inline-flex items-center gap-3 text-zinc-700 dark:text-zinc-300 hover:text-studio-red transition-colors group cursor-pointer"
-                >
-                  <Mail className="w-4 h-4 text-studio-red shrink-0 group-hover:scale-110 transition-transform" />
-                  <span>{email}</span>
-                </a>
-              </li>
-
-              {/* Hours */}
-              <li className="pt-2 border-t border-zinc-200 dark:border-zinc-800/80">
-                <div className="inline-flex items-start gap-3 text-xs text-zinc-600 dark:text-zinc-400">
-                  <Clock className="w-4 h-4 text-studio-red shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold text-zinc-900 dark:text-white block">
-                      {t('footer', 'hours_title')}
-                    </span>
-                    <span>{t('footer', 'hours')}</span>
-                  </div>
-                </div>
-              </li>
-
-              {/* Address */}
-              <li>
-                <div className="inline-flex items-start gap-3 text-xs text-zinc-600 dark:text-zinc-400">
-                  <MapPin className="w-4 h-4 text-studio-red shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-bold text-zinc-900 dark:text-white block">
-                      {t('footer', 'address_title')}
-                    </span>
-                    <span>{address}</span>
-                  </div>
-                </div>
-              </li>
-            </ul>
+            {/* 4. Large Maps / Location Logo */}
+            <a
+              href={itineraryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Localisation TRA Studio Témara"
+              title="Voir sur Google Maps"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white hover:bg-studio-red hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+            >
+              <MapPin className="w-7 h-7 sm:w-8 sm:h-8" />
+            </a>
           </div>
 
-          {/* COLUMN 3: GOOGLE MAPS EMBED */}
-          <div className="lg:col-span-4 space-y-3">
-            <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-900 dark:text-white font-bold flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
-              <span>{language === 'en' ? 'Studio Location' : 'Localisation Studio'}</span>
-            </h4>
-
-            {/* Embedded map iframe */}
-            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-zinc-200 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 shadow-md">
-              <iframe
-                title="Google Maps Location TRA Studio Témara"
-                src={mapEmbedSrc}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen={false}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full filter contrast-[1.05]"
-              />
-            </div>
-
-            {/* Itinerary Link */}
-            <div className="pt-1">
-              <a
-                href={itineraryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-studio-red hover:underline cursor-pointer"
-              >
-                <Navigation className="w-3.5 h-3.5" />
-                <span>{t('footer', 'itinerary')}</span>
-              </a>
-            </div>
+          {/* Direct Phone Number Pill */}
+          <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+            <span>{phone}</span>
+            <span className="mx-2">•</span>
+            <span>{t('footer', 'hours')}</span>
           </div>
 
         </div>
 
         {/* BOTTOM COPYRIGHT */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="mt-12 pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <p>{t('footer', 'rights')}</p>
 
           <button
