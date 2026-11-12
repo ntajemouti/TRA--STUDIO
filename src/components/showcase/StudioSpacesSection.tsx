@@ -81,7 +81,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
               <div className="group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 hover:border-studio-red/50 shadow-xl dark:shadow-2xl transition-all duration-500">
                 <div className="relative aspect-[16/9] sm:aspect-[16/9] md:aspect-[16/8.5] w-full overflow-hidden">
                   <img
-                    src="./images/studio-spaces/tra-monitor-camera-view.jpg"
+                    src="./images/studio-spaces/tra-podcast-camera-monitor.jpg"
                     alt="Plateau podcast TRA Studio vue écran régie et caméras 4K"
                     loading="lazy"
                     className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -99,7 +99,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                 <div className="group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 hover:border-studio-red/50 shadow-xl dark:shadow-2xl transition-all duration-500">
                   <div className="relative aspect-[4/3] sm:aspect-[4/3.2] w-full overflow-hidden">
                     <img
-                      src="./images/studio-spaces/tra-podcast-interview-live.jpg"
+                      src="./images/studio-spaces/tra-podcast-interview-session.jpg"
                       alt="Session d’interview live en studio chez TRA Studio"
                       loading="lazy"
                       className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
@@ -114,7 +114,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                 <div className="group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800/80 hover:border-studio-red/50 shadow-xl dark:shadow-2xl transition-all duration-500">
                   <div className="relative aspect-[4/3] sm:aspect-[4/3.2] w-full overflow-hidden">
                     <img
-                      src="./images/studio-spaces/tra-vintage-set-decor.jpg"
+                      src="./images/studio-spaces/tra-podcast-vintage-set.jpg"
                       alt="Décor chaleureux et plateau vintage prêt à tourner chez TRA Studio"
                       loading="lazy"
                       className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
