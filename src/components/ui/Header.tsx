@@ -112,54 +112,25 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
     <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-900/90 shadow-md dark:shadow-2xl transition-colors duration-200">
       <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 h-[80px] sm:h-[88px] md:h-[96px] flex items-center justify-between gap-4">
         
-        {/* LEFT: OFFICIAL LOGO WITH CINEMA CLAP ANIMATION */}
+        {/* LEFT: OFFICIAL LOGO (Clap above 'A' opens & closes) */}
         <button
           onClick={() => scrollToSection('hero', 'accueil')}
-          className="flex items-center gap-2.5 py-2 pr-4 sm:pr-6 focus:outline-none group cursor-pointer transition-all hover:opacity-95 shrink-0"
+          className="flex items-center py-2 pr-4 sm:pr-6 focus:outline-none group cursor-pointer transition-all hover:opacity-95 shrink-0"
           title={settings?.studioName || 'TRA Agency'}
         >
-          <span
-            aria-hidden="true"
-            className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-red-700/10 dark:bg-red-600/15 border border-red-600/25 group-hover:border-red-500/60 transition-colors shrink-0"
-          >
-            <svg
-              viewBox="0 0 28 28"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-5 h-5 sm:w-5.5 sm:h-5.5 text-zinc-900 dark:text-white overflow-visible"
-            >
-              {/* Animated Top Clapper Arm */}
-              <g className="animate-cinema-clap">
-                <path
-                  d="M4 6.5L23.5 4L24.2 8.8L4.6 11.2L4 6.5Z"
-                  fill="currentColor"
-                />
-                <path d="M8.5 6L6.5 10.9" stroke="#DC2626" strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M14.5 5.2L12.5 10.1" stroke="#DC2626" strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M20.5 4.5L18.5 9.4" stroke="#DC2626" strokeWidth="1.8" strokeLinecap="round" />
-              </g>
-              {/* Clapperboard Base */}
-              <rect
-                x="4"
-                y="11"
-                width="20"
-                height="13"
-                rx="2"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                fill="currentColor"
-                fillOpacity="0.12"
-              />
-              {/* Scene / Action Stripe */}
-              <path d="M4.8 14.5H23.2" stroke="currentColor" strokeWidth="1.3" strokeOpacity="0.6" />
-              <circle cx="14" cy="19.2" r="1.6" fill="#DC2626" />
-            </svg>
+          <span className="relative inline-block transition-transform duration-200 group-hover:scale-[1.02]">
+            <img
+              src={logoSrc}
+              alt={settings?.studioName || 'TRA Agency'}
+              className="tra-clap-base h-[50px] sm:h-[58px] md:h-[64px] lg:h-[68px] w-auto object-contain block"
+            />
+            <img
+              src={logoSrc}
+              alt=""
+              aria-hidden="true"
+              className="tra-clap-arm absolute inset-0 h-full w-full object-contain pointer-events-none"
+            />
           </span>
-          <img
-            src={logoSrc}
-            alt={settings?.studioName || 'TRA Agency'}
-            className="animate-cinema-logo h-[46px] sm:h-[54px] md:h-[60px] lg:h-[64px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
-          />
         </button>
 
         {/* MIDDLE: EDITORIAL NAVIGATION */}

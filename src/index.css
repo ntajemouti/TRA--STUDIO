@@ -172,64 +172,57 @@
   scrollbar-width: none;  /* Firefox */
 }
 
-/* Cinematic Clapperboard Clap Animation */
-@keyframes cinemaClap {
-  0%, 65%, 100% {
+/* TRA Logo Clapperboard Arm Animation (Clap above the 'A') */
+@keyframes traLogoClap {
+  0%, 58%, 100% {
     transform: rotate(0deg);
   }
-  72% {
-    transform: rotate(-28deg);
+  64% {
+    transform: rotate(-4deg);
   }
-  80% {
-    transform: rotate(2deg);
+  72% {
+    transform: rotate(18.5deg);
+  }
+  78% {
+    transform: rotate(15deg);
   }
   84% {
-    transform: rotate(-10deg);
+    transform: rotate(18.5deg);
   }
-  90% {
+  92% {
     transform: rotate(0deg);
   }
 }
 
-@keyframes cinemaClapHover {
+@keyframes traLogoClapHover {
   0% {
     transform: rotate(0deg);
   }
-  30% {
-    transform: rotate(-30deg);
+  20% {
+    transform: rotate(-5deg);
   }
-  65% {
-    transform: rotate(2deg);
+  50% {
+    transform: rotate(18.5deg);
   }
-  82% {
-    transform: rotate(-8deg);
+  70% {
+    transform: rotate(12deg);
   }
   100% {
     transform: rotate(0deg);
   }
 }
 
-@keyframes cinemaLogoSettle {
-  0%, 70%, 100% {
-    transform: translateY(0) scale(1);
-  }
-  80% {
-    transform: translateY(1.5px) scale(0.985);
-  }
-  88% {
-    transform: translateY(-0.5px) scale(1.01);
-  }
+.tra-clap-base {
+  clip-path: polygon(0% 0%, 68% 0%, 68% 25%, 100% 22%, 100% 100%, 0% 100%);
 }
 
-.animate-cinema-clap {
-  transform-origin: 4px 10px;
-  animation: cinemaClap 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+.tra-clap-arm {
+  clip-path: polygon(68% 0%, 100% 0%, 100% 22%, 68% 25%);
+  transform-origin: 69.5% 22.5%;
+  animation: traLogoClap 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
 }
 
-.group:hover .animate-cinema-clap {
-  animation: cinemaClapHover 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-cinema-logo {
-  animation: cinemaLogoSettle 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+.group:hover .tra-clap-arm {
+  animation: traLogoClapHover 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
