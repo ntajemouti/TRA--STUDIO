@@ -1,14 +1,6 @@
 /**
- * =========================================================================
- * TRA STUDIO — CENTRAL BOOKING & WHATSAPP CONFIGURATION
- * =========================================================================
- * 
- * To update the official WhatsApp number for TRA Studio:
- * 1. Change the value of `STUDIO_WHATSAPP_NUMBER` below.
- * 2. FORMAT: Pure international digits ONLY (no '+', no spaces, no dashes).
- *    Example: '212663706437' for (+212 663-706437)
- * 
- * =========================================================================
+ * Central booking & WhatsApp configuration for TRA Agency.
+ * Format for STUDIO_WHATSAPP_NUMBER: international digits only (no '+', spaces, or dashes).
  */
 export const STUDIO_WHATSAPP_NUMBER = '212663706437';
 
@@ -24,9 +16,7 @@ export interface BookingFormData {
 }
 
 /**
- * Builds the official Click-to-Chat WhatsApp URL
- * Uses clean markdown bullets to prevent encoding corruption across devices.
- * Format: https://wa.me/NUMBER?text=ENCODED_MESSAGE
+ * Builds a clean, professional Click-to-Chat WhatsApp URL.
  */
 export function buildWhatsAppBookingUrl(
   data: BookingFormData,
@@ -37,82 +27,81 @@ export function buildWhatsAppBookingUrl(
 
   if (lang === 'en') {
     const lines: string[] = [
-      '*NEW BOOKING REQUEST — TRA STUDIO*',
+      'BOOKING REQUEST - TRA AGENCY',
       '',
-      `• *Full Name:* ${data.fullName.trim()}`,
-      `• *Phone / WhatsApp:* ${data.phone.trim()}`,
+      'Client Details:',
+      `Full Name: ${data.fullName.trim()}`,
+      `Phone: ${data.phone.trim()}`,
     ];
 
     if (data.email && data.email.trim()) {
-      lines.push(`• *Email Address:* ${data.email.trim()}`);
+      lines.push(`Email: ${data.email.trim()}`);
     }
 
-    lines.push(`• *Requested Package:* ${data.service}`);
+    lines.push('');
+    lines.push('Session Summary:');
+    lines.push(`Service: ${data.service}`);
 
     if (data.preferredDate && data.preferredDate.trim()) {
-      lines.push(`• *Desired Date:* ${data.preferredDate.trim()}`);
+      lines.push(`Date: ${data.preferredDate.trim()}`);
     }
 
     if (data.preferredTime && data.preferredTime.trim()) {
-      lines.push(`• *Start Time:* ${data.preferredTime.trim()}`);
+      lines.push(`Start Time: ${data.preferredTime.trim()}`);
     }
 
     if (data.duration && data.duration.trim()) {
-      lines.push(`• *Duration:* ${data.duration.trim()}`);
+      lines.push(`Duration: ${data.duration.trim()}`);
     }
 
     if (data.message && data.message.trim()) {
       lines.push('');
-      lines.push(`• *Project Details / Notes:*`);
+      lines.push('Additional Notes:');
       lines.push(data.message.trim());
     }
 
     lines.push('');
-    lines.push('___');
-    lines.push('*TRA Studio — Témara, Morocco*');
-    lines.push('_Sent via official website booking portal_');
+    lines.push('TRA Agency - Temara');
 
-    const fullText = lines.join('\n');
-    return `https://wa.me/${targetNumber}?text=${encodeURIComponent(fullText)}`;
+    return `https://wa.me/${targetNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
   }
 
-  // Default French format
   const lines: string[] = [
-    '*NOUVELLE DEMANDE DE RÉSERVATION — TRA STUDIO*',
+    'DEMANDE DE RESERVATION - TRA AGENCY',
     '',
-    `• *Nom complet :* ${data.fullName.trim()}`,
-    `• *Téléphone :* ${data.phone.trim()}`,
+    'Coordonnees du client :',
+    `Nom complet : ${data.fullName.trim()}`,
+    `Telephone : ${data.phone.trim()}`,
   ];
 
   if (data.email && data.email.trim()) {
-    lines.push(`• *Email :* ${data.email.trim()}`);
+    lines.push(`Email : ${data.email.trim()}`);
   }
 
-  lines.push(`• *Prestation :* ${data.service}`);
+  lines.push('');
+  lines.push('Details de la seance :');
+  lines.push(`Prestation : ${data.service}`);
 
   if (data.preferredDate && data.preferredDate.trim()) {
-    lines.push(`• *Date prévue :* ${data.preferredDate.trim()}`);
+    lines.push(`Date souhaitee : ${data.preferredDate.trim()}`);
   }
 
   if (data.preferredTime && data.preferredTime.trim()) {
-    lines.push(`• *Heure de début :* ${data.preferredTime.trim()}`);
+    lines.push(`Heure de debut : ${data.preferredTime.trim()}`);
   }
 
   if (data.duration && data.duration.trim()) {
-    lines.push(`• *Durée souhaitée :* ${data.duration.trim()}`);
+    lines.push(`Duree : ${data.duration.trim()}`);
   }
 
   if (data.message && data.message.trim()) {
     lines.push('');
-    lines.push(`• *Précisions / Projet :*`);
+    lines.push('Precisions sur le projet :');
     lines.push(data.message.trim());
   }
 
   lines.push('');
-  lines.push('___');
-  lines.push('*TRA Studio — Témara, Maroc*');
-  lines.push('_Demande transmise depuis le site web_');
+  lines.push('TRA Agency - Temara');
 
-  const fullText = lines.join('\n');
-  return `https://wa.me/${targetNumber}?text=${encodeURIComponent(fullText)}`;
+  return `https://wa.me/${targetNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
 }

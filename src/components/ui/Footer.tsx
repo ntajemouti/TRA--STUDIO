@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
             </p>
           </div>
 
-          {/* LARGE CLICKABLE CONTACT LOGOS (Instagram, WhatsApp, Phone, Location) */}
+          {/* LARGE CLICKABLE CONTACT LOGOS (Original brand colors on hover) */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             {/* 1. Large Instagram Logo */}
             <a
@@ -81,29 +81,29 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
               rel="noopener noreferrer"
               aria-label="Instagram TRA Studio"
               title="Instagram @tra__studio"
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
             >
               <Instagram className="w-8 h-8 sm:w-9 sm:h-9" />
             </a>
 
-            {/* 2. Large WhatsApp Logo (+212 663-706437) */}
+            {/* 2. Large WhatsApp Logo */}
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp TRA Studio"
-              title="WhatsApp : +212 663-706437"
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white hover:bg-[#25D366] hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+              title="WhatsApp"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white dark:hover:text-white hover:bg-[#25D366] dark:hover:bg-[#25D366] hover:border-transparent dark:hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
             >
               <WhatsAppLogo className="w-8 h-8 sm:w-9 sm:h-9" />
             </a>
 
-            {/* 3. Large Phone Logo (+212 663-706437) */}
+            {/* 3. Large Phone Logo */}
             <a
               href={`tel:${phone.replace(/\s+/g, '')}`}
               aria-label="Téléphone TRA Studio"
-              title={`Appeler ${phone}`}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white hover:bg-studio-red hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+              title="Appeler le studio"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white dark:hover:text-white hover:bg-[#10B981] dark:hover:bg-[#10B981] hover:border-transparent dark:hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
             >
               <Phone className="w-7 h-7 sm:w-8 sm:h-8" />
             </a>
@@ -114,17 +114,15 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Localisation TRA Studio Témara"
-              title="Voir sur Google Maps"
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white hover:bg-studio-red hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+              title="Localisation Google Maps"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white dark:hover:text-white hover:bg-[#EA4335] dark:hover:bg-[#EA4335] hover:border-transparent dark:hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
             >
               <MapPin className="w-7 h-7 sm:w-8 sm:h-8" />
             </a>
           </div>
 
-          {/* Direct Phone Number Pill */}
+          {/* Studio Hours */}
           <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-            <span>{phone}</span>
-            <span className="mx-2">•</span>
             <span>{t('footer', 'hours')}</span>
           </div>
 

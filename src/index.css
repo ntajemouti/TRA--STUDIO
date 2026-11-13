@@ -171,3 +171,65 @@
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+/* Cinematic Clapperboard Clap Animation */
+@keyframes cinemaClap {
+  0%, 65%, 100% {
+    transform: rotate(0deg);
+  }
+  72% {
+    transform: rotate(-28deg);
+  }
+  80% {
+    transform: rotate(2deg);
+  }
+  84% {
+    transform: rotate(-10deg);
+  }
+  90% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes cinemaClapHover {
+  0% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-30deg);
+  }
+  65% {
+    transform: rotate(2deg);
+  }
+  82% {
+    transform: rotate(-8deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes cinemaLogoSettle {
+  0%, 70%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  80% {
+    transform: translateY(1.5px) scale(0.985);
+  }
+  88% {
+    transform: translateY(-0.5px) scale(1.01);
+  }
+}
+
+.animate-cinema-clap {
+  transform-origin: 4px 10px;
+  animation: cinemaClap 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.group:hover .animate-cinema-clap {
+  animation: cinemaClapHover 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-cinema-logo {
+  animation: cinemaLogoSettle 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}

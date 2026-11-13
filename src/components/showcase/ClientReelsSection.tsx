@@ -210,14 +210,14 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
     });
   }, [currentIndex, visibleCount, pausedMap, isSectionInView]);
 
-  // Auto-advance carousel every 1 second in infinite loop when section is visible
+  // Auto-advance carousel every 3 seconds in infinite loop when section is visible
   useEffect(() => {
     if (!isSectionInView || isHovered || isTouching) return;
 
     const timer = setInterval(() => {
       setIsTransitioning(true);
       setCurrentIndex((prev) => prev + 1);
-    }, 1000);
+    }, 3000);
 
     return () => clearInterval(timer);
   }, [isSectionInView, isHovered, isTouching]);

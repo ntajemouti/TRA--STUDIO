@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ntajemouti.github.io/TRA--STUDIO/sitemap.xml
