@@ -130,6 +130,43 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
               aria-hidden="true"
               className="tra-logo-mic absolute inset-0 h-full w-full object-contain pointer-events-none"
             />
+            {/* Active Microphone Sound Waves around 'T' */}
+            <svg
+              viewBox="0 0 64 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="absolute left-[1%] top-[15%] w-[32%] h-[28%] text-red-600 dark:text-red-500 pointer-events-none overflow-visible"
+            >
+              <path
+                d="M14 7.5C10 11 10 17 14 20.5"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                className="tra-sound-wave-1"
+              />
+              <path
+                d="M8.5 4C3 9.5 3 18.5 8.5 24"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                className="tra-sound-wave-2"
+              />
+              <path
+                d="M50 7.5C54 11 54 17 50 20.5"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                className="tra-sound-wave-1"
+              />
+              <path
+                d="M55.5 4C61 9.5 61 18.5 55.5 24"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                className="tra-sound-wave-2"
+              />
+            </svg>
             <img
               src={logoSrc}
               alt=""

@@ -177,17 +177,44 @@
   0%, 30%, 100% {
     transform: translateY(0) scale(1);
   }
-  6% {
-    transform: translateY(-2px) scale(1.09);
+  7% {
+    transform: translateY(-1.5px) scale(1.06);
   }
-  12% {
-    transform: translateY(1px) scale(0.97);
+  15% {
+    transform: translateY(0.5px) scale(0.98);
   }
-  18% {
-    transform: translateY(-1.5px) scale(1.08);
+  23% {
+    transform: translateY(-1px) scale(1.05);
   }
-  24% {
-    transform: translateY(0.5px) scale(0.99);
+}
+
+@keyframes traSoundWave1 {
+  0%, 30%, 100% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  5%, 18% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  12%, 26% {
+    opacity: 0.25;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes traSoundWave2 {
+  0%, 3%, 30%, 100% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  9%, 22% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+  15%, 28% {
+    opacity: 0;
+    transform: scale(1.22);
   }
 }
 
@@ -244,6 +271,18 @@
   transform-origin: 17% 40%;
   animation: traMicPulse 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   will-change: transform;
+}
+
+.tra-sound-wave-1 {
+  transform-origin: center;
+  animation: traSoundWave1 5.4s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.tra-sound-wave-2 {
+  transform-origin: center;
+  animation: traSoundWave2 5.4s ease-out infinite;
+  will-change: transform, opacity;
 }
 
 .tra-logo-dot {
