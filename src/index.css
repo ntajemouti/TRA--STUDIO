@@ -172,57 +172,90 @@
   scrollbar-width: none;  /* Firefox */
 }
 
-/* TRA Logo Clapperboard Arm Animation (Clap above the 'A') */
+/* TRA Logo Sequential Studio Animation: 1. T (Mic) -> 2. R (Camera Dot) -> 3. A (Clap) */
+@keyframes traMicPulse {
+  0%, 30%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  6% {
+    transform: translateY(-2px) scale(1.09);
+  }
+  12% {
+    transform: translateY(1px) scale(0.97);
+  }
+  18% {
+    transform: translateY(-1.5px) scale(1.08);
+  }
+  24% {
+    transform: translateY(0.5px) scale(0.99);
+  }
+}
+
+@keyframes traRecDot {
+  0%, 28%, 64%, 100% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.32);
+  }
+  44% {
+    transform: scale(0.76);
+  }
+  52% {
+    transform: scale(1.24);
+  }
+  58% {
+    transform: scale(0.92);
+  }
+}
+
 @keyframes traLogoClap {
-  0%, 58%, 100% {
+  0%, 62%, 100% {
     transform: rotate(0deg);
   }
-  64% {
+  67% {
     transform: rotate(-4deg);
   }
-  72% {
+  74% {
     transform: rotate(18.5deg);
   }
-  78% {
-    transform: rotate(15deg);
+  80% {
+    transform: rotate(13deg);
   }
-  84% {
+  85% {
     transform: rotate(18.5deg);
   }
-  92% {
+  94% {
     transform: rotate(0deg);
   }
 }
 
-@keyframes traLogoClapHover {
-  0% {
-    transform: rotate(0deg);
-  }
-  20% {
-    transform: rotate(-5deg);
-  }
-  50% {
-    transform: rotate(18.5deg);
-  }
-  70% {
-    transform: rotate(12deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
+.tra-logo-base {
+  clip-path: polygon(
+    0% 0%,
+    8% 0%, 8% 12.5%, 26% 12.5%, 26% 67%, 8% 67%, 8% 12.5%, 8% 0%,
+    43% 0%, 43% 17%, 55% 17%, 55% 41%, 43% 41%, 43% 17%, 43% 0%,
+    68% 0%, 68% 25%, 100% 22%, 100% 100%, 0% 100%
+  );
 }
 
-.tra-clap-base {
-  clip-path: polygon(0% 0%, 68% 0%, 68% 25%, 100% 22%, 100% 100%, 0% 100%);
-}
-
-.tra-clap-arm {
-  clip-path: polygon(68% 0%, 100% 0%, 100% 22%, 68% 25%);
-  transform-origin: 69.5% 22.5%;
-  animation: traLogoClap 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+.tra-logo-mic {
+  clip-path: polygon(8% 12.5%, 26% 12.5%, 26% 67%, 8% 67%);
+  transform-origin: 17% 40%;
+  animation: traMicPulse 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   will-change: transform;
 }
 
-.group:hover .tra-clap-arm {
-  animation: traLogoClapHover 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.tra-logo-dot {
+  clip-path: polygon(43% 17%, 55% 17%, 55% 41%, 43% 41%);
+  transform-origin: 49% 29%;
+  animation: traRecDot 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+.tra-logo-clap {
+  clip-path: polygon(68% 0%, 100% 0%, 100% 22%, 68% 25%);
+  transform-origin: 69.5% 22.5%;
+  animation: traLogoClap 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
 }

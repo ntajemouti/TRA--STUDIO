@@ -112,7 +112,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
     <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-900/90 shadow-md dark:shadow-2xl transition-colors duration-200">
       <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 h-[80px] sm:h-[88px] md:h-[96px] flex items-center justify-between gap-4">
         
-        {/* LEFT: OFFICIAL LOGO (Clap above 'A' opens & closes) */}
+        {/* LEFT: OFFICIAL LOGO (Sequential T mic -> R camera dot -> A clap) */}
         <button
           onClick={() => scrollToSection('hero', 'accueil')}
           className="flex items-center py-2 pr-4 sm:pr-6 focus:outline-none group cursor-pointer transition-all hover:opacity-95 shrink-0"
@@ -122,13 +122,25 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
             <img
               src={logoSrc}
               alt={settings?.studioName || 'TRA Agency'}
-              className="tra-clap-base h-[50px] sm:h-[58px] md:h-[64px] lg:h-[68px] w-auto object-contain block"
+              className="tra-logo-base h-[50px] sm:h-[58px] md:h-[64px] lg:h-[68px] w-auto object-contain block"
             />
             <img
               src={logoSrc}
               alt=""
               aria-hidden="true"
-              className="tra-clap-arm absolute inset-0 h-full w-full object-contain pointer-events-none"
+              className="tra-logo-mic absolute inset-0 h-full w-full object-contain pointer-events-none"
+            />
+            <img
+              src={logoSrc}
+              alt=""
+              aria-hidden="true"
+              className="tra-logo-dot absolute inset-0 h-full w-full object-contain pointer-events-none"
+            />
+            <img
+              src={logoSrc}
+              alt=""
+              aria-hidden="true"
+              className="tra-logo-clap absolute inset-0 h-full w-full object-contain pointer-events-none"
             />
           </span>
         </button>
