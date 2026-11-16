@@ -102,7 +102,7 @@ export const INITIAL_PACKAGES: StudioPackage[] = [
 ];
 
 export const INITIAL_SETTINGS: StudioSettings = {
-  studioName: 'TRA Studio',
+  studioName: 'TRA Agency',
   tagline: 'Studio de création photo & vidéo minimaliste et premium',
   phone: '+212 663-706437',
   email: '',

@@ -31,13 +31,13 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
 
   const logoSrc = isDark ? './tra-logo-white.png' : './tra-logo-black.png';
 
-  const studioName = settings?.studioName || 'TRA Studio';
+  const studioName = settings?.studioName || 'TRA Agency';
   const waNumber = settings?.whatsappNumber || STUDIO_WHATSAPP_NUMBER;
   const cleanWaNumber = waNumber.replace(/[^0-9]/g, '');
   const waUrl = `https://wa.me/${cleanWaNumber}?text=${encodeURIComponent(
     language === 'en'
-      ? 'Hello TRA Studio, I would like to inquire about your production packages and studio availability.'
-      : 'Bonjour TRA Studio, je souhaite obtenir des informations sur vos prestations et disponibilités.'
+      ? 'Hello TRA Agency, I would like to inquire about your production packages and studio availability.'
+      : 'Bonjour TRA Agency, je souhaite obtenir des informations sur vos prestations et disponibilités.'
   )}`;
   const phone = settings?.phone || '+212 663-706437';
   const igUrl =
@@ -79,7 +79,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
               href={igUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram TRA Studio"
+              aria-label="Instagram TRA Agency"
               title="Instagram @tra__studio"
               className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
             >
@@ -91,7 +91,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="WhatsApp TRA Studio"
+              aria-label="WhatsApp TRA Agency"
               title="WhatsApp"
               className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white dark:hover:text-white hover:bg-[#25D366] dark:hover:bg-[#25D366] hover:border-transparent dark:hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
             >
@@ -101,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
             {/* 3. Large Phone Logo */}
             <a
               href={`tel:${phone.replace(/\s+/g, '')}`}
-              aria-label="Téléphone TRA Studio"
+              aria-label="Téléphone TRA Agency"
               title="Appeler le studio"
               className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white dark:hover:text-white hover:bg-[#10B981] dark:hover:bg-[#10B981] hover:border-transparent dark:hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
             >
@@ -113,7 +113,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
               href={itineraryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Localisation TRA Studio Témara"
+              aria-label="Localisation TRA Agency Témara"
               title="Localisation Google Maps"
               className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:text-white dark:hover:text-white hover:bg-[#EA4335] dark:hover:bg-[#EA4335] hover:border-transparent dark:hover:border-transparent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
             >
