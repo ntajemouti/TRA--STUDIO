@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Groupe El Joumani — Présentation</title>
+<script>
+  // Opens the phone version on small or touch screens, the PC version otherwise.
+  (function () {
+    var small = window.matchMedia('(max-width: 900px)').matches;
+    var touchTablet = window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 768;
+    location.replace((small || touchTablet ? 'mobile' : 'pc') + location.search + location.hash);
+  })();
+</script>
+<style>html,body{margin:0;height:100%;background:#0c0a08;color:#9c9387;font-family:system-ui,sans-serif}body{display:flex;align-items:center;justify-content:center}a{color:#e7b96a}</style>
+</head>
+<body>
+<noscript><p><a href="pc">Version PC</a> · <a href="mobile">Version mobile</a></p></noscript>
+</body>
+</html>
