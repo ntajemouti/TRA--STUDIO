@@ -57,7 +57,7 @@ function MainAppContent() {
       {/* 1. Header Navigation */}
       <Header
         settings={settings}
-        onStartBooking={() => handleOpenBooking()}
+        onStartBooking={() => handleScrollTo('services')}
       />
 
       {/* Main Public Website Sections */}
@@ -66,7 +66,7 @@ function MainAppContent() {
         <div id="hero" className="w-full">
           <HeroSection
             settings={settings}
-            onStartBooking={() => handleOpenBooking()}
+            onStartBooking={() => handleScrollTo('services')}
             onExploreStudios={() => handleScrollTo('univers')}
           />
         </div>
@@ -115,7 +115,7 @@ function MainAppContent() {
 
           {/* 8. Frequently Asked Questions */}
           <div id="faq" className="scroll-mt-20">
-            <FaqSection onStartBooking={() => handleOpenBooking()} />
+            <FaqSection onStartBooking={() => handleScrollTo('services')} />
           </div>
 
         </div>
@@ -125,7 +125,7 @@ function MainAppContent() {
       <Footer
         settings={settings}
         onSelectService={(serviceName) => handleOpenBooking(serviceName)}
-        onStartBooking={() => handleOpenBooking()}
+        onStartBooking={() => handleScrollTo('services')}
       />
 
       {/* 10. Direct Frontend-Only Booking Modal (Connected to WhatsApp) */}

@@ -24,8 +24,9 @@ export default {
         }
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        bebas: ['"Bebas Neue"', 'sans-serif'],
+        display: ['"Bebas Neue"', '"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        sans: ['Inter', '"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       letterSpacing: {
         tighter: '0em',

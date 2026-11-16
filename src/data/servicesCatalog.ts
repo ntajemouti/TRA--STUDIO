@@ -318,3 +318,70 @@ export const AGENCY_PILLARS: StudioServiceItem[] = [
 export const STUDIO_THREE_SERVICES = AGENCY_PILLARS.slice(0, 3);
 export const STUDIO_CUSTOM_SERVICE = AGENCY_PILLARS[3];
 export const STUDIO_CATALOG_SERVICES = AGENCY_PILLARS;
+
+export interface SelectedServicePayload {
+  pillarId: string;
+  pillarNumber: string;
+  pillarNameFr: string;
+  pillarNameEn: string;
+  subServiceId: string;
+  subServiceNameFr: string;
+  subServiceNameEn: string;
+  subServiceDescFr: string;
+  subServiceDescEn: string;
+  tags?: string[];
+}
+
+export function findServiceSelection(subServiceIdOrName: string): SelectedServicePayload | null {
+  if (!subServiceIdOrName) return null;
+  const q = subServiceIdOrName.toLowerCase().trim();
+
+  // Match sub-service ID or name
+  for (const pillar of AGENCY_PILLARS) {
+    for (const sub of pillar.subServices) {
+      if (
+        sub.id.toLowerCase() === q ||
+        sub.nameFr.toLowerCase() === q ||
+        sub.nameEn.toLowerCase() === q ||
+        q.includes(sub.nameFr.toLowerCase()) ||
+        q.includes(sub.nameEn.toLowerCase())
+      ) {
+        return {
+          pillarId: pillar.id,
+          pillarNumber: pillar.number,
+          pillarNameFr: pillar.nameFr,
+          pillarNameEn: pillar.nameEn,
+          subServiceId: sub.id,
+          subServiceNameFr: sub.nameFr,
+          subServiceNameEn: sub.nameEn,
+          subServiceDescFr: sub.descFr,
+          subServiceDescEn: sub.descEn,
+          tags: sub.tags,
+        };
+      }
+    }
+    // Match pillar ID or name fallback
+    if (
+      pillar.id.toLowerCase() === q ||
+      pillar.nameFr.toLowerCase() === q ||
+      pillar.nameEn.toLowerCase() === q ||
+      q.includes(pillar.nameFr.toLowerCase()) ||
+      q.includes(pillar.nameEn.toLowerCase())
+    ) {
+      const defaultSub = pillar.subServices[0];
+      return {
+        pillarId: pillar.id,
+        pillarNumber: pillar.number,
+        pillarNameFr: pillar.nameFr,
+        pillarNameEn: pillar.nameEn,
+        subServiceId: defaultSub.id,
+        subServiceNameFr: defaultSub.nameFr,
+        subServiceNameEn: defaultSub.nameEn,
+        subServiceDescFr: defaultSub.descFr,
+        subServiceDescEn: defaultSub.descEn,
+        tags: defaultSub.tags,
+      };
+    }
+  }
+  return null;
+}
