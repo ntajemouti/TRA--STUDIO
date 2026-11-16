@@ -21,12 +21,12 @@ const FAQS: FaqItem[] = [
   {
     id: 'faq-1',
     number: '01',
-    questionFr: 'Quels types de prestations propose TRA Studio ?',
+    questionFr: 'Quels types de prestations propose TRA Agency ?',
     answerFr:
-      "Nous accompagnons créateurs, entreprises et marques à travers plusieurs expertises : l'enregistrement de podcasts multicaméras 4K (avec micros broadcast Shure), la production de formats courts verticaux pour les réseaux sociaux (Reels, TikTok, Shorts), les interviews de fond, ainsi que les shootings photo et vidéo sur notre cyclorama blanc. Selon vos objectifs, vous pouvez opter pour une formule avec rushs bruts remis immédiatement, ou pour une prise en charge complète avec montage, étalonnage et mastering sonore.",
-    questionEn: 'What types of production services does TRA Studio offer?',
+      "Nous accompagnons créateurs, entreprises et marques à travers plusieurs expertises : la production audiovisuelle multicaméras 4K (spots, capsules de marque, interviews), la création et le montage de formats courts verticaux pour les réseaux sociaux (Reels, TikTok, Shorts), les stratégies de marketing digital (campagnes Ads et croissance), ainsi que les shootings photo sur notre cyclorama blanc. Selon vos objectifs, vous pouvez opter pour une formule avec rushs bruts remis immédiatement, ou pour une prise en charge complète avec montage, étalonnage et mastering.",
+    questionEn: 'What types of production services does TRA Agency offer?',
     answerEn:
-      'We support creators, brands, and agencies across multiple production tiers: multi-camera 4K podcast recording (powered by Shure SM7B broadcast microphones), high-impact short-form vertical video production (Reels, TikTok, Shorts), executive interviews, and photoshoots on our seamless white cyclorama. Depending on your goals, you can choose raw footage delivery immediately after shooting, or full post-production with editing, color grading, and audio mastering.',
+      'We support creators, brands, and agencies across multiple services: multi-camera 4K video production (commercials, brand stories, executive interviews), high-impact short-form vertical video (Reels, TikTok, Shorts), digital marketing campaigns and growth strategies, as well as editorial photoshoots on our seamless white cyclorama. Depending on your goals, you can choose raw footage handover or full turnkey production with editing, color grading, and sound mastering.',
   },
   {
     id: 'faq-2',

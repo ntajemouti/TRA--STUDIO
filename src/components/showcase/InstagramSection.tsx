@@ -23,7 +23,7 @@ const INSTAGRAM_POSTS: InstagramPost[] = [
     type: 'video',
     image: '/instagram/tra-insta-1.jpg',
     videoUrl: '/instagram/tra-reel-1.mp4',
-    alt: 'TRA Studio x Podcast 3adi',
+    alt: 'TRA Studio x Émission 3adi',
     postUrl: 'https://www.instagram.com/podcast3adi/reel/DeKYJPlB10S/',
   },
   {
@@ -62,7 +62,7 @@ const INSTAGRAM_POSTS: InstagramPost[] = [
     type: 'video',
     image: '/instagram/tra-insta-6.jpg',
     videoUrl: '/instagram/tra-reel-6.mp4',
-    alt: 'TRA Studio interview et talk-show podcast',
+    alt: 'TRA Studio interview et émission vidéo',
     postUrl: 'https://www.instagram.com/tra__studio/reel/DZ487JUgykl/',
   },
   {

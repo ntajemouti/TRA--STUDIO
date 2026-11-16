@@ -491,7 +491,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
                   Envie de tourner vos propres Reels ou Vidéos ?
                 </h4>
                 <p className="text-xs sm:text-sm text-zinc-400">
-                  Nos plateaux équipés à Témara sont prêts pour vos interviews, podcasts et formats courts.
+                  Nos plateaux équipés à Témara sont prêts pour vos interviews, créations de marque et formats courts.
                 </p>
               </div>
 

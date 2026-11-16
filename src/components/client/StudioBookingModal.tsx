@@ -91,8 +91,8 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
   // Modal Step: 'catalog' (Toutes les prestations) -> 'details' (Détails & tarif) -> 'form' (Infos & RDV) -> 'success'
   const [modalStep, setModalStep] = useState<'catalog' | 'details' | 'form' | 'success'>('catalog');
 
-  // Selected Service ID (default to Podcast + Montage)
-  const [selectedServiceId, setSelectedServiceId] = useState<string>('srv-podcast-montage');
+  // Selected Service ID (default to Production Audiovisuelle)
+  const [selectedServiceId, setSelectedServiceId] = useState<string>('srv-production-audiovisuelle');
 
   // Form Fields
   const [duration, setDuration] = useState<string>('2 heures');
@@ -142,16 +142,16 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
         );
       }
 
-      // 3. High-priority keyword match to distinguish 'Podcast + Montage' from 'Podcast Tournage Brut'
+      // 3. Keyword match for agency services
       if (!match) {
-        if (query.includes('sur-mesure') || query.includes('custom')) {
+        if (query.includes('sur-mesure') || query.includes('custom') || query.includes('360')) {
           match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-sur-mesure');
-        } else if (query.includes('montage') && !query.includes('reel')) {
-          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-podcast-montage');
-        } else if (query.includes('brut') || query.includes('rush')) {
-          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-podcast-brut');
-        } else if (query.includes('reel') || query.includes('tiktok') || query.includes('short')) {
-          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-reels-montage');
+        } else if (query.includes('market') || query.includes('strat') || query.includes('ads')) {
+          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-marketing-digital');
+        } else if (query.includes('reel') || query.includes('tiktok') || query.includes('short') || query.includes('social')) {
+          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-social-media-reels');
+        } else {
+          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-production-audiovisuelle');
         }
       }
 
@@ -196,63 +196,16 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
     }
   }, [isOpen, initialService]);
 
-  // Dynamic Price Calculation
+  // Dynamic Price Calculation (No public prices - tailored quotes)
   const priceCalculation = useMemo(() => {
     if (!currentServiceItem) return null;
 
-    if (currentServiceItem.id === 'srv-sur-mesure') {
-      return {
-        rateText: language === 'en' ? 'Custom Quote' : 'Sur devis personnalisé',
-        totalText: language === 'en' ? 'Custom Quote' : 'Sur devis',
-        detailText: language === 'en' ? 'Tailored to your project' : 'Adapté à votre projet',
-      };
-    }
-
-    if (currentServiceItem.id === 'srv-reels-montage') {
-      if (duration.includes('4h') || duration.toLowerCase().includes('demi')) {
-        return {
-          rateText: '1 900 DH / session',
-          totalText: '3 500 DH',
-          detailText: language === 'en' ? 'Half-day pack (up to 20 reels)' : 'Pack demi-journée (jusqu’à 20 reels)',
-        };
-      }
-      if (duration.includes('8h') || duration.toLowerCase().includes('journée')) {
-        return {
-          rateText: '1 900 DH / session',
-          totalText: '6 500 DH',
-          detailText: language === 'en' ? 'Full day pack (intensive production)' : 'Pack journée complète (production intensive)',
-        };
-      }
-      return {
-        rateText: '1 900 DH / session',
-        totalText: '1 900 DH',
-        detailText: language === 'en' ? 'Standard 2h session (up to 10 reels)' : 'Séance standard 2h (jusqu’à 10 reels)',
-      };
-    }
-
-    // Hourly rate services
-    const base = currentServiceItem.basePrice;
-    let hours = 2;
-    if (duration.includes('1h') || duration.includes('1 heure') || duration.includes('1 hour')) hours = 1;
-    else if (duration.includes('2h') || duration.includes('2 heures') || duration.includes('2 hours')) hours = 2;
-    else if (duration.includes('3h') || duration.includes('3 heures') || duration.includes('3 hours')) hours = 3;
-    else if (duration.includes('4h') || duration.toLowerCase().includes('demi')) hours = 4;
-    else if (duration.includes('8h') || duration.toLowerCase().includes('journée')) hours = 8;
-    else if (duration.toLowerCase().includes('sur-mesure') || duration.toLowerCase().includes('custom')) {
-      return {
-        rateText: `${base.toLocaleString('fr-FR')} DH / heure`,
-        totalText: language === 'en' ? 'Custom Quote' : 'Sur devis',
-        detailText: language === 'en' ? 'Calculated on duration' : 'Calculé selon durée',
-      };
-    }
-
-    const total = base * hours;
     return {
-      rateText: `${base.toLocaleString('fr-FR')} DH / heure`,
-      totalText: `${total.toLocaleString('fr-FR')} DH`,
-      detailText: `${hours}h × ${base.toLocaleString('fr-FR')} DH/h`,
+      rateText: language === 'en' ? 'Custom Quote' : 'Sur devis',
+      totalText: language === 'en' ? 'On Quote' : 'Sur devis',
+      detailText: language === 'en' ? 'Tailored to your project' : 'Adapté à votre projet',
     };
-  }, [currentServiceItem, duration, language]);
+  }, [currentServiceItem, language]);
 
   // Calendar Helpers
   const calendarDays = useMemo(() => {
@@ -364,15 +317,9 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
       const serviceName = language === 'en' ? currentServiceItem.nameEn : currentServiceItem.nameFr;
       const dateStr = selectedDate ? selectedDate.toISOString().split('T')[0] : '';
       
-      const priceSummary = priceCalculation
-        ? `${priceCalculation.totalText} (${priceCalculation.detailText})`
-        : '';
-
       const fullMessage = [
         `Prestation : ${serviceName}`,
-        `Formule : ${priceCalculation?.rateText || currentServiceItem.priceTypeFr}`,
         `Durée prévue : ${duration}`,
-        priceSummary ? `Tarif estimé : ${priceSummary}` : '',
         `Date souhaitée : ${formattedSelectedDate}`,
         `Heure : ${selectedTime}`,
         message.trim() ? `Message client : ${message.trim()}` : '',
@@ -387,7 +334,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
           projectType: serviceName,
           desiredDate: dateStr,
           peopleCount: 2,
-          budgetRange: priceCalculation?.totalText || 'À définir',
+          budgetRange: 'Sur devis',
           description: fullMessage,
           services: [serviceName],
         });
@@ -397,7 +344,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
 
       // Build WhatsApp URL
       const targetNumber = settings?.whatsappNumber || STUDIO_WHATSAPP_NUMBER;
-      const combinedServiceDesc = `${serviceName} [${duration}] — ${priceCalculation?.totalText || ''}`;
+      const combinedServiceDesc = `${serviceName} [${duration}]`;
 
       const waUrl = buildWhatsAppBookingUrl(
         {
@@ -408,10 +355,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
           preferredDate: formattedSelectedDate,
           preferredTime: selectedTime,
           duration: duration,
-          message: [
-            priceSummary ? `• Tarif estimé : ${priceSummary}` : '',
-            message.trim() ? `• Précisions : ${message.trim()}` : '',
-          ].filter(Boolean).join('\n') || undefined,
+          message: message.trim() ? `• Précisions : ${message.trim()}` : undefined,
         },
         targetNumber,
         language
@@ -549,7 +493,6 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                 {STUDIO_CATALOG_SERVICES.map((srv) => {
                   const srvName = language === 'en' ? srv.nameEn : srv.nameFr;
                   const srvTagline = language === 'en' ? srv.taglineEn : srv.taglineFr;
-                  const srvPrice = language === 'en' ? srv.priceTypeEn : srv.priceTypeFr;
                   const srvBadge = language === 'en' ? srv.badgeEn : srv.badgeFr;
 
                   return (
@@ -577,10 +520,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between gap-2">
-                        <span className="text-xs sm:text-sm font-extrabold font-mono text-studio-red">
-                          {srvPrice}
-                        </span>
+                      <div className="pt-3 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-end gap-2">
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-white group-hover:text-studio-red transition-colors">
                           <span>{language === 'en' ? 'View Formula' : 'Voir la formule'}</span>
                           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -630,7 +570,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                 </div>
               </div>
               
-              {/* Formula & Price Highlight Card */}
+              {/* Formula Highlight Card */}
               <div className="p-6 rounded-2xl bg-zinc-50 dark:bg-[#121318] border border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-studio-red">
@@ -642,16 +582,6 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal">
                     {language === 'en' ? currentServiceItem.taglineEn : currentServiceItem.taglineFr}
                   </p>
-                </div>
-
-                {/* Price Display */}
-                <div className="sm:text-end shrink-0 p-3 sm:p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-                  <span className="text-[10px] font-mono uppercase text-zinc-500 block">
-                    {language === 'en' ? 'Package Rate' : 'Tarif de la formule'}
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-extrabold font-mono text-studio-red">
-                    {language === 'en' ? currentServiceItem.priceTypeEn : currentServiceItem.priceTypeFr}
-                  </span>
                 </div>
               </div>
 
@@ -751,7 +681,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                 <span>{language === 'en' ? 'Back to formula details' : '← Revoir le détail de la formule'}</span>
               </button>
 
-              {/* Selected Formula & Dynamic Price Summary Pill */}
+              {/* Selected Formula & Duration Summary Pill */}
               <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#121318] border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div>
                   <span className="text-[10px] font-mono text-zinc-500 uppercase block">
@@ -761,20 +691,6 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                     {activeServiceName} • <span className="text-studio-red">{duration}</span>
                   </span>
                 </div>
-
-                {priceCalculation && (
-                  <div className="sm:text-end">
-                    <span className="text-[10px] font-mono text-zinc-500 uppercase block">
-                      {language === 'en' ? 'Estimated Total' : 'Total estimé'}
-                    </span>
-                    <span className="font-extrabold font-mono text-studio-red text-base">
-                      {priceCalculation.totalText}
-                    </span>
-                    <span className="text-[10px] font-mono text-zinc-400 block">
-                      {priceCalculation.detailText}
-                    </span>
-                  </div>
-                )}
               </div>
 
               {/* 1. Durée de la séance */}
@@ -1067,8 +983,8 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                     <span className="text-zinc-900 dark:text-white font-semibold">{activeServiceName}</span>
                   </div>
                   <div>
-                    <span className="text-zinc-400 font-mono text-[10px] block">Durée & Tarif :</span>
-                    <span className="text-studio-red font-semibold">{duration} • {priceCalculation?.totalText}</span>
+                    <span className="text-zinc-400 font-mono text-[10px] block">Durée :</span>
+                    <span className="text-studio-red font-semibold">{duration}</span>
                   </div>
                   <div>
                     <span className="text-zinc-400 font-mono text-[10px] block">Date :</span>

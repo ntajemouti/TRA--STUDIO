@@ -25,15 +25,15 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight text-zinc-900 dark:text-white uppercase leading-tight">
             {language === 'en' ? (
-              <>Audiovisual <span className="text-studio-red">Services</span></>
+              <>Audiovisual & Digital <span className="text-studio-red">Services</span></>
             ) : (
-              <>Nos Prestations <span className="text-studio-red">Audiovisuelles</span></>
+              <>Prestations Audiovisuelles & <span className="text-studio-red">Digitales</span></>
             )}
           </h2>
 
           <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed max-w-2xl mx-auto">
             {language === 'en'
-              ? 'Select your service below and click "Book" to discover formula details, included gear, and rates.'
+              ? 'Select your service below and click "Book" to discover formula details, included gear, and reserve your session.'
               : 'Choisissez votre prestation ci-dessous et cliquez sur « Je réserve » pour afficher le détail complet et réserver votre créneau.'}
           </p>
         </div>

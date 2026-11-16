@@ -207,7 +207,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                 >
                   <img
                     src="./images/studio-spaces/tra-podcast-camera-monitor.jpg"
-                    alt="Plateau podcast TRA Studio vue écran régie et caméras 4K"
+                    alt="Plateau tournage TRA Studio vue écran régie et caméras 4K"
                     loading="lazy"
                     className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"
                   />
