@@ -1,13 +1,13 @@
 // Serves the static site from Cloudflare assets and adds HTTP Range support
 // for videos (Safari/iOS will not play <video> without 206 responses).
-// Only /videos/*, /reels/* and /presentation/* run this code (see run_worker_first in wrangler.jsonc).
+// Only /videos/*, /reels/* and /proposition-commerciale/* run this code (see run_worker_first in wrangler.jsonc).
 
 import SIZES from './sizes.json';
 
 export default {
   async fetch(request, env) {
     let res = await env.ASSETS.fetch(request);
-    if (new URL(request.url).pathname.startsWith('/presentation/')) {
+    if (new URL(request.url).pathname.startsWith('/proposition-commerciale/')) {
       res = new Response(res.body, res);
       res.headers.set('X-Robots-Tag', 'noindex, nofollow');
     }
