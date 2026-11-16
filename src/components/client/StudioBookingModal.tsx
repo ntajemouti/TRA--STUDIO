@@ -88,8 +88,8 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
   const [isRendered, setIsRendered] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  // Modal Step: 'details' (Step 1: Formula details & price/h) -> 'form' (Step 2: Info & Date/Time) -> 'success'
-  const [modalStep, setModalStep] = useState<'details' | 'form' | 'success'>('details');
+  // Modal Step: 'catalog' (Toutes les prestations) -> 'details' (Détails & tarif) -> 'form' (Infos & RDV) -> 'success'
+  const [modalStep, setModalStep] = useState<'catalog' | 'details' | 'form' | 'success'>('catalog');
 
   // Selected Service ID (default to Podcast + Montage)
   const [selectedServiceId, setSelectedServiceId] = useState<string>('srv-podcast-montage');
@@ -172,7 +172,8 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
   useEffect(() => {
     if (isOpen) {
       setIsRendered(true);
-      setModalStep('details'); // Always start by showing the formula details & price/h
+      // Si initialService est spécifié, on va direct aux détails ; sinon on affiche toutes les prestations de TRA Agency
+      setModalStep(initialService ? 'details' : 'catalog');
       setErrors({});
 
       const timer = setTimeout(() => {
@@ -193,7 +194,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
       }, 300);
       return () => clearTimeout(timer);
     }
-  }, [isOpen]);
+  }, [isOpen, initialService]);
 
   // Dynamic Price Calculation
   const priceCalculation = useMemo(() => {
@@ -490,11 +491,13 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[10px] font-mono tracking-widest text-zinc-600 dark:text-zinc-400 uppercase shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-studio-red animate-pulse" />
               <span>
-                {modalStep === 'details'
-                  ? (language === 'en' ? 'TRA STUDIO • STEP 1/2' : 'TRA STUDIO • ÉTAPE 1/2 : LA FORMULE')
-                  : (modalStep === 'form'
-                    ? (language === 'en' ? 'TRA STUDIO • STEP 2/2' : 'TRA STUDIO • ÉTAPE 2/2 : RÉSERVATION')
-                    : 'TRA STUDIO • CONFIRMATION')}
+                {modalStep === 'catalog'
+                  ? (language === 'en' ? 'TRA AGENCY • ALL SERVICES' : 'TRA AGENCY • TOUTES NOS PRESTATIONS')
+                  : (modalStep === 'details'
+                    ? (language === 'en' ? 'TRA AGENCY • PACKAGE DETAILS' : 'TRA AGENCY • DÉTAILS DE LA FORMULE')
+                    : (modalStep === 'form'
+                      ? (language === 'en' ? 'TRA AGENCY • RESERVATION' : 'TRA AGENCY • PLANIFICATION')
+                      : 'TRA AGENCY • CONFIRMATION'))}
               </span>
             </div>
 
@@ -502,7 +505,13 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
               id="booking-modal-title"
               className="text-xl sm:text-2xl font-display font-extrabold text-zinc-900 dark:text-white uppercase tracking-tight"
             >
-              {modalStep === 'details' ? activeServiceName : (modalStep === 'form' ? (language === 'en' ? 'Schedule Your Session' : 'Planifiez votre séance') : (language === 'en' ? 'Booking Sent' : 'Demande transmise'))}
+              {modalStep === 'catalog'
+                ? (language === 'en' ? 'Our Services & Packages' : 'Choisissez votre prestation')
+                : (modalStep === 'details'
+                  ? activeServiceName
+                  : (modalStep === 'form'
+                    ? (language === 'en' ? 'Schedule Your Session' : 'Planifiez votre séance')
+                    : (language === 'en' ? 'Booking Sent' : 'Demande transmise')))}
             </h2>
           </div>
 
@@ -523,10 +532,103 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
         <div className="p-6 sm:p-8 space-y-6 flex-1 text-start">
 
           {/* -----------------------------------------------------------------------
+              STEP 0: TOUTES LES PRESTATIONS DE TRA AGENCY (Catalogue complet)
+             ----------------------------------------------------------------------- */}
+          {modalStep === 'catalog' && (
+            <div className="space-y-6 animate-in fade-in duration-300">
+              <div className="space-y-1">
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+                  {language === 'en'
+                    ? 'Explore all audiovisual and creative services offered by TRA Agency. Select any formula below to view full details, included gear, and reserve your date:'
+                    : 'Découvrez l’ensemble des prestations audiovisuelles et digitales de TRA Agency. Sélectionnez la formule de votre choix pour voir le détail des équipements, des livrables et réserver :'}
+                </p>
+              </div>
+
+              {/* 4 Services Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {STUDIO_CATALOG_SERVICES.map((srv) => {
+                  const srvName = language === 'en' ? srv.nameEn : srv.nameFr;
+                  const srvTagline = language === 'en' ? srv.taglineEn : srv.taglineFr;
+                  const srvPrice = language === 'en' ? srv.priceTypeEn : srv.priceTypeFr;
+                  const srvBadge = language === 'en' ? srv.badgeEn : srv.badgeFr;
+
+                  return (
+                    <button
+                      key={srv.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedServiceId(srv.id);
+                        setModalStep('details');
+                      }}
+                      className="group p-5 sm:p-6 rounded-2xl border text-start transition-all duration-200 cursor-pointer flex flex-col justify-between gap-4 bg-zinc-50 dark:bg-[#121318] border-zinc-200 dark:border-zinc-800 hover:border-studio-red/70 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/40 hover:-translate-y-1 hover:shadow-xl shadow-sm relative"
+                    >
+                      {srvBadge && (
+                        <span className="inline-block text-[10px] font-mono font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-studio-red/15 text-studio-red border border-studio-red/30 w-fit">
+                          {srvBadge}
+                        </span>
+                      )}
+
+                      <div className="space-y-1.5 flex-1">
+                        <h4 className="text-base sm:text-lg font-display font-extrabold text-zinc-900 dark:text-white group-hover:text-studio-red transition-colors">
+                          {srvName}
+                        </h4>
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed">
+                          {srvTagline}
+                        </p>
+                      </div>
+
+                      <div className="pt-3 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between gap-2">
+                        <span className="text-xs sm:text-sm font-extrabold font-mono text-studio-red">
+                          {srvPrice}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-white group-hover:text-studio-red transition-colors">
+                          <span>{language === 'en' ? 'View Formula' : 'Voir la formule'}</span>
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* -----------------------------------------------------------------------
               STEP 1: DETAILS DE LA FORMULE ET DU TARIF PAR HEURE
              ----------------------------------------------------------------------- */}
           {modalStep === 'details' && (
             <div className="space-y-6 animate-in fade-in duration-300">
+
+              {/* Navigation & Quick Switcher for ALL 4 services */}
+              <div className="space-y-3">
+                <button
+                  type="button"
+                  onClick={() => setModalStep('catalog')}
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-500 hover:text-studio-red transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>{language === 'en' ? '← View all services of TRA Agency' : '← Voir toutes les prestations de TRA Agency'}</span>
+                </button>
+
+                {/* Quick tabs across all services */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono">
+                  {STUDIO_CATALOG_SERVICES.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setSelectedServiceId(s.id)}
+                      className={`px-2.5 py-1.5 rounded-lg font-bold transition-all text-center truncate cursor-pointer ${
+                        selectedServiceId === s.id
+                          ? 'bg-studio-red text-white shadow-sm'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                      }`}
+                      title={language === 'en' ? s.nameEn : s.nameFr}
+                    >
+                      {language === 'en' ? s.nameEn : s.nameFr}
+                    </button>
+                  ))}
+                </div>
+              </div>
               
               {/* Formula & Price Highlight Card */}
               <div className="p-6 rounded-2xl bg-zinc-50 dark:bg-[#121318] border border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

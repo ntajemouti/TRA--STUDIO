@@ -36,7 +36,7 @@ export const TRANSLATIONS = {
       title_line1: 'VOTRE PROCHAINE',
       title_line2: 'GRANDE IDÉE PREND VIE ICI.',
       subtitle: "Agence de production, communication et marketing digital, nous disposons d'un studio audiovisuel d'exception à Témara. Plateaux insonorisés, captation multicam 4K et stratégies créatives sur-mesure pour propulser votre image de marque.",
-      cta_book: 'Réserver une séance',
+      cta_book: 'Réserver une réservation',
       cta_call: 'Appeler le studio',
       badge_hours: 'Disponibilités Lun - Sam • 10h à 18h',
       badge_quality: 'Caméras 4K & Son Broadcast',
