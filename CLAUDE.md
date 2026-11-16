@@ -15,8 +15,8 @@
 ## Hosting (Cloudflare Workers, free plan)
 - Live at **https://tra-agency.ma** (and www). The custom domain was attached in the Cloudflare dashboard, not in `wrangler.jsonc`.
 - Worker name: `tra-studio` (`wrangler.jsonc`). Static assets from `dist/`.
-- Deploy: `.github/workflows/deploy-cloudflare.yml` runs on push to `main` **and** to `claude/cloudflare-hosting`, using repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Check the run with the GitHub MCP tools (`actions_list` / `get_job_logs`), then verify the live URL.
-- **Current state:** the live code is on branch `claude/cloudflare-hosting`; `main` still has the old GitHub Pages version and has not been merged yet. Work on `claude/cloudflare-hosting` until the owner approves merging into `main`.
+- Deploy: `.github/workflows/deploy-cloudflare.yml` runs on every push to `main`, using repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Check the run with the GitHub MCP tools (`actions_list` / `get_job_logs`), then verify the live URL.
+- `main` is the live branch. Make changes on a new branch, verify locally, open a pull request into `main`, and ask the owner to merge it (merging deploys).
 - Cloudflare limit: **every file must be under 25 MiB** (the workflow fails otherwise). Compress videos with ffmpeg (H.264, `-crf 23`, `-movflags +faststart`, cap with `-maxrate` if needed).
 - `worker/index.js` runs only for `/videos/*`, `/reels/*` and `/proposition-commerciale/*` (`run_worker_first`). It answers HTTP Range requests with 206 (Safari/iPhone will not play `<video>` otherwise) using `worker/sizes.json`, generated at build by `worker/make-sizes.mjs` (all `.mp4/.webm/.mov/.m4v` in `dist/`). It also adds `X-Robots-Tag: noindex, nofollow` under `/proposition-commerciale/`.
 - `public/_redirects`: old `/presentation/el-joumani` → `/proposition-commerciale/el-joumani` (301).
@@ -29,5 +29,5 @@
    - referenced media at the same relative paths (e.g. `videos/`).
 3. Videos: provide an **.mp4 (H.264)** for every video (iPhone), plus `.webm` if the HTML lists a webm `<source>` (a missing webm would get the SPA fallback page). Keep each file under 25 MiB.
 4. Do not link it from the main site; it stays unindexed via the header above.
-5. `npm run build`, test with `npx wrangler@4 dev` (curl a Range request → 206; Playwright on desktop and `devices['iPhone 13']`, check videos reach `readyState` 4 and no 4xx), commit, push to `claude/cloudflare-hosting`, wait for the workflow, verify on `https://tra-agency.ma/proposition-commerciale/<client-slug>`, then give the owner the link.
+5. `npm run build`, test with `npx wrangler@4 dev` (curl a Range request → 206; Playwright on desktop and `devices['iPhone 13']`, check videos reach `readyState` 4 and no 4xx), commit, push a branch, open a pull request into `main`, ask the owner to merge it, wait for the workflow, verify on `https://tra-agency.ma/proposition-commerciale/<client-slug>`, then give the owner the link.
 - Existing: `https://tra-agency.ma/proposition-commerciale/el-joumani` (Groupe El Joumani, PC + mobile, 4 videos).
