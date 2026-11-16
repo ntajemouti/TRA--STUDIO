@@ -38,3 +38,7 @@ serve.cjs
 public/reels/tra-reel-13.mp4
 public/reels/tra-reel-14.mp4
 public/reels/tra-reel-15.mp4
+
+# Generated at build time
+worker/sizes.json
+.wrangler

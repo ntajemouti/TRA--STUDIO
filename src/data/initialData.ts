@@ -134,5 +134,3 @@ export const INITIAL_SETTINGS: StudioSettings = {
 export const INITIAL_BOOKINGS: Booking[] = [];
 export const INITIAL_QUOTES: QuoteRequest[] = [];
 
-// Strong default master password for admin
-export const DEFAULT_ADMIN_PASSWORD = 'TRA@Studio#Master2026!';

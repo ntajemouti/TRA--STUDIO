@@ -1,0 +1,17 @@
+{
+  // TRA Studio: static site served by its own Cloudflare Worker.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tra-studio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Video requests (Range support) and private presentations (noindex) go through the Worker; everything else is served directly.
+    "run_worker_first": ["/videos/*", "/reels/*", "/proposition-commerciale/*"]
+  },
+  // Temporary test address until the custom domain is connected, then set to false.
+  "workers_dev": true,
+  "preview_urls": false
+}
