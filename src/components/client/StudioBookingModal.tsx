@@ -91,8 +91,8 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
   // Modal Step: 'catalog' (Toutes les prestations) -> 'details' (Détails & tarif) -> 'form' (Infos & RDV) -> 'success'
   const [modalStep, setModalStep] = useState<'catalog' | 'details' | 'form' | 'success'>('catalog');
 
-  // Selected Service ID (default to Production Audiovisuelle)
-  const [selectedServiceId, setSelectedServiceId] = useState<string>('srv-production-audiovisuelle');
+  // Selected Service ID (default to first pillar: Digital Marketing & Social Media)
+  const [selectedServiceId, setSelectedServiceId] = useState<string>('srv-digital-marketing');
 
   // Form Fields
   const [duration, setDuration] = useState<string>('2 heures');
@@ -123,7 +123,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
   const currentServiceItem: StudioServiceItem = useMemo(() => {
     return (
       STUDIO_CATALOG_SERVICES.find((s) => s.id === selectedServiceId) ||
-      STUDIO_CATALOG_SERVICES[1]
+      STUDIO_CATALOG_SERVICES[0]
     );
   }, [selectedServiceId]);
 
@@ -142,16 +142,16 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
         );
       }
 
-      // 3. Keyword match for agency services
+      // 3. Keyword match for the 4 agency pillars
       if (!match) {
-        if (query.includes('sur-mesure') || query.includes('custom') || query.includes('360')) {
-          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-sur-mesure');
-        } else if (query.includes('market') || query.includes('strat') || query.includes('ads')) {
-          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-marketing-digital');
-        } else if (query.includes('reel') || query.includes('tiktok') || query.includes('short') || query.includes('social')) {
-          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-social-media-reels');
+        if (query.includes('podcast') || query.includes('studio') || query.includes('multicam') || query.includes('locat')) {
+          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-podcast-studio');
+        } else if (query.includes('web') || query.includes('graphic') || query.includes('design') || query.includes('branding') || query.includes('motion')) {
+          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-web-graphic-design');
+        } else if (query.includes('market') || query.includes('social') || query.includes('media') || query.includes('ads')) {
+          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-digital-marketing');
         } else {
-          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-production-audiovisuelle');
+          match = STUDIO_CATALOG_SERVICES.find((s) => s.id === 'srv-audiovisual-production');
         }
       }
 
@@ -584,6 +584,39 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   </p>
                 </div>
               </div>
+
+              {/* Sub-Services Details for this Pillar */}
+              {currentServiceItem.subServices && currentServiceItem.subServices.length > 0 && (
+                <div className="space-y-3">
+                  <h4 className="text-xs font-mono uppercase tracking-wider font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
+                    <span>
+                      {language === 'en'
+                        ? `Included Sub-Services (${currentServiceItem.subServices.length}) :`
+                        : `Prestations & Sous-Services inclus (${currentServiceItem.subServices.length}) :`}
+                    </span>
+                  </h4>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {currentServiceItem.subServices.map((sub) => (
+                      <div
+                        key={sub.id}
+                        className="p-3.5 rounded-xl bg-zinc-100/70 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800/80 space-y-1"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-studio-red shrink-0" />
+                          <span className="font-bold text-xs text-zinc-900 dark:text-white">
+                            {language === 'en' ? sub.nameEn : sub.nameFr}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-snug">
+                          {language === 'en' ? sub.descEn : sub.descFr}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Formula Inclusions: Équipements & Livrables */}
               <div className="space-y-5">

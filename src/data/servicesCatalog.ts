@@ -1,169 +1,320 @@
+export interface SubServiceItem {
+  id: string;
+  nameFr: string;
+  nameEn: string;
+  descFr: string;
+  descEn: string;
+  tags?: string[];
+}
+
 export interface StudioServiceItem {
   id: string;
+  number: string;
   nameFr: string;
   nameEn: string;
   taglineFr: string;
   taglineEn: string;
-  basePrice?: number;
-  priceTypeFr?: string;
-  priceTypeEn?: string;
+  categoryFr: string;
+  categoryEn: string;
   badgeFr?: string;
   badgeEn?: string;
   popular?: boolean;
+  accent: 'blue' | 'emerald' | 'red' | 'amber';
+  subServices: SubServiceItem[];
   equipmentFr: { text: string; included: boolean }[];
   equipmentEn: { text: string; included: boolean }[];
   deliverablesFr: { text: string; included: boolean }[];
   deliverablesEn: { text: string; included: boolean }[];
 }
 
-export const STUDIO_THREE_SERVICES: StudioServiceItem[] = [
+export const AGENCY_PILLARS: StudioServiceItem[] = [
+  // 1. DIGITAL MARKETING & SOCIAL MEDIA
   {
-    id: 'srv-production-audiovisuelle',
-    nameFr: 'Production Audiovisuelle',
-    nameEn: 'Audiovisual Production',
-    taglineFr: 'Tournage multicaméra 4K, vidéos corporate, spots publicitaires, interviews et storytelling de marque.',
-    taglineEn: 'Multi-camera 4K filming, corporate videos, commercials, interviews, and brand storytelling.',
-    badgeFr: '⚡ Recommandé',
-    badgeEn: '⚡ Recommended',
-    popular: true,
-    equipmentFr: [
-      { text: 'Plateau studio insonorisé et équipé (Salon corporate, Minimaliste ou Cyclo blanc).', included: true },
-      { text: 'Équipe technique complète : réalisateur, cadreurs et ingénieur du son.', included: true },
-      { text: 'Dispositif 3 caméras 4K grand capteur et micros broadcast.', included: true },
-      { text: 'Éclairage cinéma professionnel calibré (projecteurs LED, softboxes et régie lumière).', included: true },
-      { text: 'Direction artistique et cadrage personnalisé.', included: true },
-    ],
-    equipmentEn: [
-      { text: 'Acoustically treated studio set of your choice (Corporate Lounge, Minimalist, or White Cyclo).', included: true },
-      { text: 'Full technical crew: director, camera operators, and sound engineer.', included: true },
-      { text: '3 multi-angle 4K cinema cameras & broadcast microphones.', included: true },
-      { text: 'Calibrated cinema lighting setup (LED panels, softboxes, and lighting control).', included: true },
-      { text: 'Tailored art direction and camera framing.', included: true },
-    ],
-    deliverablesFr: [
-      { text: 'Remise des rushs bruts 4K ou master vidéo monté selon vos besoins.', included: true },
-      { text: 'Montage vidéo professionnel avec étalonnage cinéma et mixage audio.', included: true },
-      { text: 'Habillage graphique, titrage et intégration de votre charte de marque.', included: true },
-      { text: 'Tours de révision complets jusqu’à validation finale.', included: true },
-      { text: 'Sauvegarde sécurisée de vos projets sur serveur cloud.', included: true },
-    ],
-    deliverablesEn: [
-      { text: 'Delivery of raw 4K footage or fully edited master video.', included: true },
-      { text: 'Professional video editing with cinema color grading and audio mix.', included: true },
-      { text: 'Motion graphics, titles, and brand identity integration.', included: true },
-      { text: 'Complete revision rounds until final approval.', included: true },
-      { text: 'Secure cloud project backup.', included: true },
-    ],
-  },
-  {
-    id: 'srv-social-media-reels',
-    nameFr: 'Social Media & Reels',
-    nameEn: 'Social Media & Reels',
-    taglineFr: 'Production intensive et montage de formats courts verticaux (9:16) optimisés pour Instagram, TikTok et YouTube Shorts.',
-    taglineEn: 'High-impact short-form vertical video production (9:16) tailored for Instagram, TikTok, and YouTube Shorts.',
-    badgeFr: 'Formats Verticaux (9:16)',
-    badgeEn: 'Vertical Formats (9:16)',
-    popular: false,
-    equipmentFr: [
-      { text: 'Plateau studio tout équipé avec décors immersifs et fonds interchangeables.', included: true },
-      { text: 'Cadreur et réalisateur dédiés aux formats réseaux sociaux dynamiques.', included: true },
-      { text: 'Caméras 4K configurées en vertical et micros HF broadcast sans fil.', included: true },
-      { text: 'Prompteur professionnel disponible pour fluidifier votre prise de parole.', included: true },
-      { text: 'Monteur vidéo spécialisé dans les codes des algorithmes actuels.', included: true },
-    ],
-    equipmentEn: [
-      { text: 'Fully equipped studio set with immersive backgrounds and interchangeable decors.', included: true },
-      { text: 'Dedicated camera operator and director focused on dynamic social formats.', included: true },
-      { text: '4K cameras rigged vertically & broadcast wireless lavalier mics.', included: true },
-      { text: 'Professional teleprompter available for seamless delivery.', included: true },
-      { text: 'Video editor specialized in current viral social media algorithms.', included: true },
-    ],
-    deliverablesFr: [
-      { text: 'Pack de vidéos courtes montées avec sous-titres animés et sound design percutant.', included: true },
-      { text: 'Accroches captivantes (hooks) testées pour maximiser le taux de rétention.', included: true },
-      { text: 'Formats optimisés prêts à poster (Reels, TikTok, Shorts).', included: true },
-      { text: 'Remise des fichiers bruts audio et vidéo.', included: true },
-      { text: 'Tours de révision inclus.', included: true },
-    ],
-    deliverablesEn: [
-      { text: 'Batch of short-form vertical videos edited with animated captions and sound design.', included: true },
-      { text: 'High-converting hooks crafted to maximize watch time and retention.', included: true },
-      { text: 'Ready-to-post optimized files (Reels, TikTok, Shorts).', included: true },
-      { text: 'Immediate raw audio and video files handover.', included: true },
-      { text: 'Revision rounds included.', included: true },
-    ],
-  },
-  {
-    id: 'srv-marketing-digital',
-    nameFr: 'Marketing Digital & Stratégie',
-    nameEn: 'Digital Marketing & Strategy',
-    taglineFr: 'Gestion de campagnes publicitaires (Meta & Google Ads), stratégie de contenu et accélération de notoriété.',
-    taglineEn: 'Paid ads management (Meta & Google Ads), content strategy, and brand growth acceleration.',
-    badgeFr: 'Acquisition & Croissance',
+    id: 'srv-digital-marketing',
+    number: '01',
+    nameFr: 'Digital Marketing & Social Media',
+    nameEn: 'Digital Marketing & Social Media',
+    categoryFr: 'Stratégie & Acquisition',
+    categoryEn: 'Strategy & Acquisition',
+    taglineFr: 'Stratégies d’acquisition data-driven, campagnes publicitaires à fort ROI et gestion dynamique de vos réseaux sociaux.',
+    taglineEn: 'Data-driven acquisition strategies, high-ROI advertising campaigns, and dynamic social media growth.',
+    badgeFr: 'Acquisition & Notoriété',
     badgeEn: 'Acquisition & Growth',
     popular: false,
+    accent: 'blue',
+    subServices: [
+      {
+        id: 'sub-digital-marketing',
+        nameFr: 'Digital Marketing',
+        nameEn: 'Digital Marketing',
+        descFr: 'Campagnes publicitaires ciblées (Meta, Google, TikTok Ads), tunnels d’acquisition, référencement SEO/SEA, audit et optimisation de votre retour sur investissement.',
+        descEn: 'Targeted advertising campaigns (Meta, Google, TikTok Ads), conversion funnels, SEO/SEA, audits, and ROI optimization.',
+        tags: ['Meta Ads', 'Google Ads', 'SEO/SEA', 'Analytics', 'Funnel CRO'],
+      },
+      {
+        id: 'sub-social-media',
+        nameFr: 'Social Media Management',
+        nameEn: 'Social Media Management',
+        descFr: 'Gestion stratégique de vos comptes, calendrier éditorial mensuel, création de contenus engageants (carrousels, stories, posts) et animation de communauté.',
+        descEn: 'Strategic account management, monthly editorial calendars, high-engagement content creation (carousels, stories, posts), and community management.',
+        tags: ['Instagram', 'LinkedIn', 'TikTok', 'Copywriting', 'Planning éditorial'],
+      },
+    ],
     equipmentFr: [
-      { text: 'Audit approfondi de votre positionnement, concurrence et audience cible.', included: true },
-      { text: 'Élaboration de votre stratégie de contenu et calendrier éditorial mensuel.', included: true },
-      { text: 'Création de visuels publicitaires, bannières et rédaction persuasive (copywriting).', included: true },
-      { text: 'Configuration technique des pixels de conversion et régies publicitaires.', included: true },
-      { text: 'Consultant marketing digital dédié à votre compte.', included: true },
+      { text: 'Audit approfondi de votre écosystème digital et analyse concurrentielle.', included: true },
+      { text: 'Mise en place des pixels de conversion et tracking analytique avancé.', included: true },
+      { text: 'Calendrier éditorial mensuel et validation en amont de chaque publication.', included: true },
+      { text: 'Création de visuels publicitaires et rédaction persuasive (copywriting).', included: true },
+      { text: 'Stratège marketing et community manager dédiés à votre compte.', included: true },
     ],
     equipmentEn: [
-      { text: 'In-depth audit of your brand positioning, competitors, and target audience.', included: true },
-      { text: 'Strategic content roadmap and monthly editorial calendar.', included: true },
-      { text: 'Ad creative production, banners, and high-converting copywriting.', included: true },
-      { text: 'Technical setup of tracking pixels and ad manager campaigns.', included: true },
-      { text: 'Dedicated digital marketing strategist assigned to your brand.', included: true },
+      { text: 'In-depth audit of your digital ecosystem and competitor analysis.', included: true },
+      { text: 'Setup of conversion tracking pixels and advanced analytics.', included: true },
+      { text: 'Monthly editorial calendar with pre-publication approval workflows.', included: true },
+      { text: 'Creative ad production and high-converting copywriting.', included: true },
+      { text: 'Dedicated digital strategist and community manager.', included: true },
     ],
     deliverablesFr: [
-      { text: 'Campagnes publicitaires optimisées pour l’acquisition de leads et de clients.', included: true },
-      { text: 'Stratégie de diffusion multicanale (Instagram, Facebook, TikTok, LinkedIn, Google).', included: true },
-      { text: 'Tableau de bord analytique et reporting mensuel des performances.', included: true },
-      { text: 'Réunions stratégiques de cadrage et d’optimisation continue.', included: true },
-      { text: 'Accompagnement réactif et conseil stratégique permanent.', included: true },
+      { text: 'Campagnes publicitaires optimisées pour l’acquisition de prospects et clients qualifiés.', included: true },
+      { text: 'Tableau de bord interactif et reporting mensuel détaillé des performances (ROI, CPA, ROAS).', included: true },
+      { text: 'Animation active de votre communauté et modération des interactions.', included: true },
+      { text: 'Points stratégiques bi-mensuels d’alignement et d’optimisation continue.', included: true },
     ],
     deliverablesEn: [
       { text: 'Optimized advertising campaigns driving qualified leads and conversions.', included: true },
-      { text: 'Multi-channel distribution strategy (Instagram, Facebook, TikTok, LinkedIn, Google).', included: true },
-      { text: 'Real-time analytics dashboard and monthly performance reporting.', included: true },
-      { text: 'Regular strategic alignment and campaign optimization meetings.', included: true },
-      { text: 'Proactive guidance and ongoing strategic consulting.', included: true },
+      { text: 'Interactive reporting dashboard with monthly ROI, CPA, and ROAS performance analytics.', included: true },
+      { text: 'Active community engagement and prompt interaction moderation.', included: true },
+      { text: 'Bi-monthly strategic syncs for iterative campaign refinement.', included: true },
+    ],
+  },
+
+  // 2. WEB & GRAPHIC DESIGN
+  {
+    id: 'srv-web-graphic-design',
+    number: '02',
+    nameFr: 'Web & Graphic Design',
+    nameEn: 'Web & Graphic Design',
+    categoryFr: 'Design & Identité',
+    categoryEn: 'Design & Identity',
+    taglineFr: 'Conception de sites web sur-mesure ultra-rapides, identités visuelles remarquables et animations visuelles saisissantes.',
+    taglineEn: 'Custom high-speed website design, distinctive brand visual identities, and striking motion graphics.',
+    badgeFr: 'Design d’Excellence',
+    badgeEn: 'Design Excellence',
+    popular: false,
+    accent: 'emerald',
+    subServices: [
+      {
+        id: 'sub-web-design',
+        nameFr: 'Web Design & Development',
+        nameEn: 'Web Design & Development',
+        descFr: 'Création de sites vitrines haut de gamme, boutiques e-commerce et applications web sur-mesure, pensées mobile-first avec une expérience UI/UX fluide.',
+        descEn: 'Design and engineering of bespoke showcase sites, e-commerce stores, and custom web apps with responsive, mobile-first UI/UX.',
+        tags: ['UI/UX Design', 'Next.js / React', 'E-Commerce', 'Responsive', 'Performance'],
+      },
+      {
+        id: 'sub-graphic-branding',
+        nameFr: 'Graphic Design & Branding',
+        nameEn: 'Graphic Design & Branding',
+        descFr: 'Identité visuelle de marque complète : logos iconiques, chartes graphiques, typographies, palettes de couleurs et déclinaisons print & digitales.',
+        descEn: 'Comprehensive brand identity: iconic logos, complete brand guidelines, typography systems, color palettes, and print/digital assets.',
+        tags: ['Logo Design', 'Charte Graphique', 'Brand Guidelines', 'Packaging', 'Vectoriel'],
+      },
+      {
+        id: 'sub-motion-design',
+        nameFr: 'Motion Design',
+        nameEn: 'Motion Design',
+        descFr: 'Animations graphiques 2D/3D captivantes, animations de logos, typographies cinétiques et habillages visuels dynamiques pour vos vidéos et pubs.',
+        descEn: 'Engaging 2D/3D motion graphics, animated logo reveals, kinetic typography, and high-impact visual packaging for video campaigns.',
+        tags: ['Animation 2D/3D', 'Logo Reveal', 'Kinetic Type', 'After Effects', 'Habillage'],
+      },
+    ],
+    equipmentFr: [
+      { text: 'Direction artistique senior dédiée à votre projet.', included: true },
+      { text: 'Maquettage complet sous Figma avec prototypes interactifs testables.', included: true },
+      { text: 'Développement moderne répondant aux meilleurs standards de vitesse et SEO.', included: true },
+      { text: 'Fichiers sources vectoriels complets livrés sans restriction (SVG, AI, PDF, Figma).', included: true },
+    ],
+    equipmentEn: [
+      { text: 'Senior art director assigned to your project.', included: true },
+      { text: 'Full Figma prototyping with interactive testing workflows.', included: true },
+      { text: 'Modern front-end engineering adhering to peak performance and SEO standards.', included: true },
+      { text: 'Full vector source assets delivered without restrictions (SVG, AI, PDF, Figma).', included: true },
+    ],
+    deliverablesFr: [
+      { text: 'Site web clé en main déployé, sécurisé et optimisé pour le référencement naturel (SEO).', included: true },
+      { text: 'Brand Book complet avec toutes les règles d’utilisation de votre identité de marque.', included: true },
+      { text: 'Packs d’assets motion design prêts à l’emploi pour vos campagnes publicitaires.', included: true },
+      { text: 'Formation à la prise en main de votre interface et accompagnement technique.', included: true },
+    ],
+    deliverablesEn: [
+      { text: 'Turnkey website deployed, secured, and optimized for search engine ranking (SEO).', included: true },
+      { text: 'Comprehensive Brand Book defining all identity usage guidelines.', included: true },
+      { text: 'Ready-to-use motion design packs for promotional campaigns.', included: true },
+      { text: 'CMS training session and dedicated technical onboarding.', included: true },
+    ],
+  },
+
+  // 3. AUDIOVISUAL PRODUCTION
+  {
+    id: 'srv-audiovisual-production',
+    number: '03',
+    nameFr: 'Audiovisual Production',
+    nameEn: 'Audiovisual Production',
+    categoryFr: 'Production Cinéma',
+    categoryEn: 'Cinema Production',
+    taglineFr: 'Production vidéo cinématographique, films publicitaires, contenus corporate, photographie et direction artistique.',
+    taglineEn: 'Cinematic video production, commercial films, corporate brand stories, photography, and art direction.',
+    badgeFr: '⚡ Pôle d’Excellence',
+    badgeEn: '⚡ Flagship Pillar',
+    popular: true,
+    accent: 'red',
+    subServices: [
+      {
+        id: 'sub-video-production',
+        nameFr: 'Video Production',
+        nameEn: 'Video Production',
+        descFr: 'Tournages professionnels multicaméras 4K en studio ou sur le terrain, captation vidéo avec optiques cinéma, son broadcast et stabilisation.',
+        descEn: 'Professional 4K multi-camera studio and on-location shoots with cinema lenses, broadcast sound, and motorized stabilization.',
+        tags: ['Tournage 4K', 'Multicam', 'Optiques Cinéma', 'Son Broadcast', 'Lumière LED'],
+      },
+      {
+        id: 'sub-commercial-films',
+        nameFr: 'Commercial Films',
+        nameEn: 'Commercial Films',
+        descFr: 'Spots publicitaires créatifs conçus pour les réseaux sociaux, le web et la TV, avec une narration rythmée pour maximiser l’impact de marque.',
+        descEn: 'Creative commercial ads built for social, web, and broadcast, crafted with snappy narrative pacing to trigger immediate brand action.',
+        tags: ['Spots Publicitaires', 'High-Impact', 'Conversion Ads', 'Formats Web & TV'],
+      },
+      {
+        id: 'sub-corporate-films',
+        nameFr: 'Corporate Films',
+        nameEn: 'Corporate Films',
+        descFr: 'Films d’entreprise, vidéos institutionnelles, interviews de dirigeants, valorisation de la marque employeur et couverture d’événements.',
+        descEn: 'Corporate films, institutional documentaries, leadership interviews, employer branding, and major event coverage.',
+        tags: ['Vidéos Institutionnelles', 'Interviews Dirigeants', 'Brand Story', 'Marque Employeur'],
+      },
+      {
+        id: 'sub-photography',
+        nameFr: 'Photography',
+        nameEn: 'Photography',
+        descFr: 'Shootings photo professionnels : portraits corporate de dirigeants, packshots produits haut de gamme sur cyclorama et photographie événementielle.',
+        descEn: 'Professional photoshoots: executive corporate portraits, high-end cyclorama product packshots, and event photography.',
+        tags: ['Portraits Corporate', 'Packshots Produits', 'Shooting Cyclo', 'Retouche HD'],
+      },
+      {
+        id: 'sub-art-direction',
+        nameFr: 'Art Direction & Storytelling',
+        nameEn: 'Art Direction & Storytelling',
+        descFr: 'Direction artistique complète, conception scénaristique, moodboards esthétiques, découpage technique et direction d’acteurs / intervenants.',
+        descEn: 'Full creative art direction, scriptwriting, aesthetic moodboards, technical shotlists, and talent / speaker direction.',
+        tags: ['Scénarisation', 'Moodboards', 'Découpage Technique', 'Direction d’Acteurs'],
+      },
+    ],
+    equipmentFr: [
+      { text: 'Parc caméras 4K cinéma grand capteur avec optiques professionnelles.', included: true },
+      { text: 'Équipe technique complète : réalisateur, chef cadreurs, ingénieur du son et éclairagiste.', included: true },
+      { text: 'Régie lumière cinéma calibrée (panneaux LED RGB, projecteurs de découpe, softboxes).', included: true },
+      { text: 'Dispositif de prise de son broadcast (micros cravates HF, perches, préamplis studio).', included: true },
+      { text: 'Plateau studio insonorisé et accès cyclo blanc infini.', included: true },
+    ],
+    equipmentEn: [
+      { text: 'Large-sensor 4K cinema cameras with professional cine prime lenses.', included: true },
+      { text: 'Complete technical crew: director, cinematographers, sound engineer, and gaffer.', included: true },
+      { text: 'Calibrated cinema lighting grid (RGB LED panels, spotlight shaping, diffusion softboxes).', included: true },
+      { text: 'Broadcast audio recording package (wireless lavaliers, boom mics, studio preamps).', included: true },
+      { text: 'Acoustically isolated studio set and infinite white cyclorama access.', included: true },
+    ],
+    deliverablesFr: [
+      { text: 'Montage vidéo professionnel avec découpage dynamique, étalonnage cinéma et mixage audio.', included: true },
+      { text: 'Exports multiformats adaptés à tous les canaux (16:9 4K cinéma, 9:16 vertical Reels/TikTok, 1:1, 4:5).', included: true },
+      { text: 'Remise des rushs bruts complets ou masters montés selon vos besoins.', included: true },
+      { text: 'Tours de révision inclus jusqu’à validation finale.', included: true },
+    ],
+    deliverablesEn: [
+      { text: 'Professional video edit with dynamic pacing, cinema color grading, and audio mastering.', included: true },
+      { text: 'Multi-format exports tailored for all distribution channels (16:9 4K, 9:16 Reels/TikTok, 1:1, 4:5).', included: true },
+      { text: 'Full handover of raw footage or final color-graded masters.', included: true },
+      { text: 'Complete revision rounds included until final sign-off.', included: true },
+    ],
+  },
+
+  // 4. PODCAST & STUDIO (En dernière position!)
+  {
+    id: 'srv-podcast-studio',
+    number: '04',
+    nameFr: 'Podcast & Studio',
+    nameEn: 'Podcast & Studio',
+    categoryFr: 'Studio & Broadcast',
+    categoryEn: 'Studio & Broadcast',
+    taglineFr: 'Studio audiovisuel insonorisé tout équipé à Témara pour enregistrer vos podcasts, talk-shows et émissions multicaméras 4K.',
+    taglineEn: 'Fully equipped, acoustically treated studio in Témara for your podcasts, talk shows, and 4K multicam recordings.',
+    badgeFr: 'Plateau Tout Équipé',
+    badgeEn: 'Turnkey Studio',
+    popular: false,
+    accent: 'amber',
+    subServices: [
+      {
+        id: 'sub-podcast-production',
+        nameFr: 'Podcast Production',
+        nameEn: 'Podcast Production',
+        descFr: 'Production intégrale d’émissions de podcast : préparation éditoriale, accompagnement à la prise de parole, animation et conduite d’interviews professionnelles.',
+        descEn: 'Full turnkey podcast production: editorial structuring, speaking coaching, hosting support, and professional interview guidance.',
+        tags: ['Émissions Clés en Main', 'Conducteur Éditorial', 'Coaching Voix', 'Direction Invitée'],
+      },
+      {
+        id: 'sub-multicam-recording',
+        nameFr: 'Multicam Recording',
+        nameEn: 'Multicam Recording',
+        descFr: 'Enregistrement vidéo simultané multi-angles jusqu’à 4 caméras 4K, micros broadcast de référence Shure SM7B, régie multicam en direct et écrans de contrôle.',
+        descEn: 'Simultaneous multi-angle 4K recording with up to 4 cameras, reference Shure SM7B broadcast microphones, live switching control room, and monitoring screens.',
+        tags: ['3-4 Caméras 4K', 'Shure SM7B', 'Régie Multicam', 'Écrans Contrôle'],
+      },
+      {
+        id: 'sub-audio-video-editing',
+        nameFr: 'Audio & Video Editing',
+        nameEn: 'Audio & Video Editing',
+        descFr: 'Montage complet de vos épisodes, nettoyage des bruits parasites et des hésitations, mastering audio broadcast, titrage et découpage en extraits courts verticaux.',
+        descEn: 'Comprehensive episode editing, audio denoise & vocal mastering, pacing cleanup, dynamic titling, and short vertical teaser cutdowns (Reels/Shorts).',
+        tags: ['Mastering Sonore', 'Nettoyage Voix', 'Montage Épisodes', 'Extraits Reels/Shorts'],
+      },
+      {
+        id: 'sub-studio-rental',
+        nameFr: 'Studio Rental',
+        nameEn: 'Studio Rental',
+        descFr: 'Location et privatisation de notre studio insonorisé avec décors modulables (salon corporate chic, minimaliste, cyclorama), régie technique et loge maquillage.',
+        descEn: 'Private rental of our soundproof studio with interchangeable sets (chic corporate lounge, minimalist, cyclorama), control booth, and makeup suite.',
+        tags: ['Privatisation Studio', 'Plateau Insonorisé', 'Décors Modulables', 'Loge & Régie'],
+      },
+    ],
+    equipmentFr: [
+      { text: 'Plateau studio insonorisé avec traitement acoustique professionnel.', included: true },
+      { text: 'Dispositif jusqu’à 4 caméras 4K grand capteur et micros broadcast Shure SM7B.', included: true },
+      { text: 'Opérateur de régie et technicien son présent pendant toute la session.', included: true },
+      { text: 'Éclairage cinéma calibré avec régie de variation d’intensité et d’ambiance.', included: true },
+      { text: 'Espace loge, vestiaire et logistique pour accueillir vos invités en toute sérénité.', included: true },
+    ],
+    equipmentEn: [
+      { text: 'Acoustically treated soundproof studio room.', included: true },
+      { text: 'Up to 4 cinema-grade 4K cameras and industry-standard Shure SM7B broadcast mics.', included: true },
+      { text: 'Dedicated studio technician and sound operator on-site throughout your session.', included: true },
+      { text: 'Calibrated cinema lighting with dimming controls and ambient styling.', included: true },
+      { text: 'Comfortable guest lounge, vanity suite, and hospitality amenities.', included: true },
+    ],
+    deliverablesFr: [
+      { text: 'Remise immédiate des fichiers audio multipistes isolés (WAV 24-bit) et vidéos brutes 4K.', included: true },
+      { text: 'Option de montage complet de l’épisode avec habillage visuel et mastering audio.', included: true },
+      { text: 'Déclinaison de clips verticaux (Reels / TikTok / Shorts) avec sous-titres animés.', included: true },
+      { text: 'Sauvegarde sécurisée des rushs sur serveur cloud.', included: true },
+    ],
+    deliverablesEn: [
+      { text: 'Immediate handover of isolated multi-track audio (24-bit WAV) and raw 4K video files.', included: true },
+      { text: 'Optional full episode editing with graphic package and broadcast audio mastering.', included: true },
+      { text: 'Vertical teaser clip cutdowns (Reels / TikTok / Shorts) with dynamic captions.', included: true },
+      { text: 'Secure cloud project backup.', included: true },
     ],
   },
 ];
 
-export const STUDIO_CUSTOM_SERVICE: StudioServiceItem = {
-  id: 'srv-sur-mesure',
-  nameFr: 'Projet Sur-Mesure',
-  nameEn: 'Bespoke Production',
-  taglineFr: 'Un projet spécifique, une campagne 360°, un shooting photo cyclorama ou une production complète sur-mesure.',
-  taglineEn: 'A specific campaign, 360° creative project, cyclorama photoshoot, or custom brand production.',
-  badgeFr: 'Sur-Mesure 360°',
-  badgeEn: 'Custom 360°',
-  popular: false,
-  equipmentFr: [
-    { text: 'Plateau configuré selon votre cahier des charges (Corporate, Cyclo blanc, Table ronde).', included: true },
-    { text: 'Équipe technique et créative complète mobilisée selon vos besoins.', included: true },
-    { text: 'Dispositif caméras 4K, drones, micros et éclairages cinéma sur demande.', included: true },
-    { text: 'Studio privatisé avec accès régie et espace loge / maquillage.', included: true },
-  ],
-  equipmentEn: [
-    { text: 'Studio set configured to your exact brief (Corporate, White Cyclo, Round Table).', included: true },
-    { text: 'Full technical and creative team mobilized for your project.', included: true },
-    { text: '4K camera packages, aerial drones, broadcast audio & cinema lighting on demand.', included: true },
-    { text: 'Private studio access including control room and makeup lounge.', included: true },
-  ],
-  deliverablesFr: [
-    { text: 'Proposition technique, créative et devis sur-mesure sous 24h.', included: true },
-    { text: 'Prise en charge intégrale de la pré-production à la livraison finale.', included: true },
-    { text: 'Flexibilité horaire et accompagnement sur-mesure.', included: true },
-  ],
-  deliverablesEn: [
-    { text: 'Tailored technical proposal and bespoke quote within 24 hours.', included: true },
-    { text: 'End-to-end management from concept to final delivery.', included: true },
-    { text: 'Flexible scheduling and personalized production support.', included: true },
-  ],
-};
-
-export const STUDIO_CATALOG_SERVICES = [...STUDIO_THREE_SERVICES, STUDIO_CUSTOM_SERVICE];
+export const STUDIO_THREE_SERVICES = AGENCY_PILLARS.slice(0, 3);
+export const STUDIO_CUSTOM_SERVICE = AGENCY_PILLARS[3];
+export const STUDIO_CATALOG_SERVICES = AGENCY_PILLARS;
