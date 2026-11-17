@@ -207,22 +207,6 @@ export const ReferencesSection: React.FC = () => {
       />
     );
 
-    if (brand.websiteUrl) {
-      return (
-        <a
-          key={key}
-          href={brand.websiteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-shrink-0 flex items-center justify-center py-2 px-3 transition-transform duration-300 cursor-pointer group/logo"
-          title={`Visiter le site officiel de ${brand.name}`}
-          onMouseEnter={() => setActiveBrand(brand)}
-        >
-          {imgElement}
-        </a>
-      );
-    }
-
     return (
       <div
         key={key}

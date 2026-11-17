@@ -21,7 +21,7 @@ export const TRANSLATIONS = {
       accueil: 'Accueil',
       univers: "L'Univers",
       references: 'Références',
-      services: 'Nos 4 Pôles',
+      services: 'Services',
       reels: 'Reels',
       about: 'À propos',
       contact: 'Contact',
@@ -32,7 +32,7 @@ export const TRANSLATIONS = {
       lang_en: 'English',
     },
     hero: {
-      eyebrow: 'DIGITAL MARKETING // WEB & DESIGN // PRODUCTION AUDIOVISUELLE // PODCAST & STUDIO',
+      eyebrow: 'AGENCE CRÉATIVE // PRODUCTION & DIGITAL',
       title_line1: 'VOTRE PROCHAINE',
       title_line2: 'GRANDE IDÉE PREND VIE ICI.',
       subtitle: "Agence de production, communication et marketing digital, nous disposons d'un studio audiovisuel d'exception à Témara. Plateaux insonorisés, captation multicam 4K et stratégies créatives sur-mesure pour propulser votre image de marque.",
@@ -46,9 +46,9 @@ export const TRANSLATIONS = {
     },
     spaces: {
       eyebrow: "L'UNIVERS TRA AGENCY",
-      title_part1: 'Un espace.',
+      title_part1: 'Un espace, un studio.',
       title_part2: 'Mille possibilités.',
-      description: "À Témara, TRA Agency met à votre disposition des décors immersifs et insonorisés, spécialement conçus pour vos interviews de fond, capsules vidéo et formats courts pour les réseaux sociaux. Un plateau prêt à tourner avec micros broadcast, caméras 4K grand capteur et éclairages cinéma calibrés.",
+      description: "À Témara, TRA Agency allie la puissance d'un studio audiovisuel 4K à l'expertise d'une agence créative : tournages multicaméras, brand content, podcasts et stratégies de marketing digital pour sublimer votre marque.",
       cta: 'Découvrir nos prestations',
     },
     references: {
@@ -143,7 +143,7 @@ export const TRANSLATIONS = {
       accueil: 'Home',
       univers: 'The Space',
       references: 'Clients',
-      services: 'Our 4 Pillars',
+      services: 'Services',
       reels: 'Reels',
       about: 'About',
       contact: 'Contact',
@@ -154,7 +154,7 @@ export const TRANSLATIONS = {
       lang_en: 'English',
     },
     hero: {
-      eyebrow: 'DIGITAL MARKETING // WEB & DESIGN // AUDIOVISUAL PRODUCTION // PODCAST & STUDIO',
+      eyebrow: 'CREATIVE AGENCY // PRODUCTION & DIGITAL',
       title_line1: 'WHERE BOLD IDEAS',
       title_line2: 'COME TO LIFE.',
       subtitle: 'A full-service production, communication, and digital marketing agency with a state-of-the-art audiovisual studio in Témara. Acoustically treated sets, 4K multicam recording, and tailored creative strategies to elevate your brand.',
@@ -168,9 +168,9 @@ export const TRANSLATIONS = {
     },
     spaces: {
       eyebrow: 'THE TRA AGENCY EXPERIENCE',
-      title_part1: 'One Space.',
-      title_part2: 'Endless Possibilities.',
-      description: 'Based in Témara, TRA Agency provides fully equipped, acoustically treated studio sets crafted for brand interviews, video campaigns, and high-impact social media content. A turnkey creative space featuring broadcast microphones, 4K cinema cameras, and calibrated studio lighting.',
+      title_part1: 'One space, one studio.',
+      title_part2: 'Endless possibilities.',
+      description: 'Based in Témara, TRA Agency combines the power of a 4K production studio with full-service creative agency expertise: multicam filming, brand content, podcasts, and digital marketing strategies to elevate your brand.',
       cta: 'Explore Services',
     },
     references: {
