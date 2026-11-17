@@ -599,10 +599,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   return (
                     <div key={pillar.id} className="space-y-3">
                       <div className="flex items-center gap-2 pb-1 border-b border-zinc-800">
-                        <span className="font-mono text-xs font-bold text-studio-red">
-                          PÔLE {pillar.number}
-                        </span>
-                        <span className="text-zinc-600">//</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-studio-red" />
                         <h4 className="font-display font-bold text-sm uppercase tracking-wider text-white">
                           {pillarName}
                         </h4>

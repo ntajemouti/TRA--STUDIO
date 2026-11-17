@@ -107,12 +107,8 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-studio-red/25 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                 </div>
 
-                {/* 2. CARD TOP: INDEX & TITLE */}
-                <div className="relative z-10 space-y-2">
-                  <span className="font-mono text-[11px] sm:text-xs font-bold tracking-[0.25em] text-white/50 group-hover:text-studio-red transition-colors duration-300 uppercase">
-                    PÔLE {pillar.number}
-                  </span>
-
+                {/* 2. CARD TOP: TITLE */}
+                <div className="relative z-10">
                   <h3 className="text-lg sm:text-xl xl:text-2xl font-display font-extrabold text-white tracking-wide uppercase leading-tight group-hover:text-white transition-colors duration-300 drop-shadow-md">
                     {serviceName}
                   </h3>
