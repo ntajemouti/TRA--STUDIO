@@ -510,10 +510,10 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
               <button
                 type="button"
                 onClick={() => setModalStep('category')}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-studio-red transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-studio-red transition-colors cursor-pointer group"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>{language === 'en' ? '← Back to services list' : '← Revoir la liste des prestations'}</span>
+                <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
+                <span>{language === 'en' ? 'Back to services list' : 'Revoir la liste des prestations'}</span>
               </button>
 
               {/* VIP SELECTED SERVICE SUMMARY CARD (Auto-Populated & Changeable) */}
