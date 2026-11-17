@@ -572,7 +572,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
               {/* Header Description & Count */}
               <div className="p-4 sm:p-5 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <span className="text-xs font-mono uppercase tracking-wider text-studio-red font-bold">
+                  <span className="text-xs font-mono uppercase tracking-wider text-red-400 font-bold">
                     {language === 'en' ? 'Bespoke Multi-Service' : 'Sélection Multi-Services'}
                   </span>
                   <p className="text-xs text-zinc-300">
@@ -582,7 +582,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                   </p>
                 </div>
 
-                <div className="px-3.5 py-1.5 rounded-xl bg-studio-red/20 border border-studio-red/40 text-studio-red text-xs font-mono font-bold self-start sm:self-center">
+                <div className="px-3.5 py-1.5 rounded-xl bg-studio-red text-white text-xs font-mono font-bold self-start sm:self-center shadow-md shadow-studio-red/30">
                   {selectedServiceIds.length} {language === 'en' ? 'selected' : 'sélectionnée(s)'}
                 </div>
               </div>
@@ -709,7 +709,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
               <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-zinc-900 via-[#141419] to-zinc-900 border border-studio-red/50 shadow-xl space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-studio-red/20 text-studio-red border border-studio-red/40">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-studio-red text-white border border-studio-red shadow-sm">
                       {selectedServiceIds.length > 1
                         ? (language === 'en' ? 'Bespoke Project' : 'Projet Sur-Mesure')
                         : pillarTitle}
