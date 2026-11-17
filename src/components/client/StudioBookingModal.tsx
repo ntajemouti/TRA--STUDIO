@@ -418,13 +418,10 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
         
         {/* Sticky Header */}
         <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 sm:py-5 border-b border-zinc-800/80 bg-[#0c0d11]/95 backdrop-blur-md">
-          <div className="space-y-0.5 text-start">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-studio-red font-bold">
-              TRA AGENCY • TÉMARA
-            </span>
-            <h2 id="booking-modal-title" className="font-bebas text-2xl sm:text-3xl tracking-wide text-white">
+          <div className="text-start">
+            <h2 id="booking-modal-title" className="font-display font-extrabold text-2xl sm:text-3xl tracking-wide text-white uppercase">
               {modalStep === 'category'
-                ? `PÔLE ${activePillar.number} // ${pillarTitle}`
+                ? pillarTitle
                 : modalStep === 'form'
                 ? (language === 'en' ? 'Complete Your Reservation' : 'Finaliser Votre Réservation')
                 : (language === 'en' ? 'Reservation Sent' : 'Réservation Enregistrée')}
@@ -445,81 +442,11 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
         <div className="p-6 sm:p-7 space-y-6">
 
           {/* =====================================================================
-              STEP 1: PAGE QUI AFFICHE GA3 LES SERVICES DE CE TYPE
-              ("PAGE LI FIHA GA3 LES SERVICE DYAL DAK NOU3")
+              STEP 1: LISTE ÉPURÉE DES PRESTATIONS DE CE PÔLE
              ===================================================================== */}
           {modalStep === 'category' && (
-            <div className="space-y-6 animate-in fade-in duration-300 text-start">
+            <div className="space-y-4 animate-in fade-in duration-300 text-start">
               
-              {/* Category Quick Switcher Tabs across the 4 Pillars */}
-              <div className="flex items-center justify-start sm:justify-between flex-wrap gap-2 p-1.5 rounded-2xl bg-zinc-900/90 border border-zinc-800">
-                {AGENCY_PILLARS.map((p) => {
-                  const isActive = p.id === activePillarId;
-                  const shortName = (language === 'en' ? p.nameEn : p.nameFr).split('&')[0].trim();
-                  return (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => setActivePillarId(p.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold uppercase transition-all cursor-pointer flex items-center gap-1.5 ${
-                        isActive
-                          ? 'bg-studio-red text-white shadow-md shadow-studio-red/30'
-                          : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
-                      }`}
-                    >
-                      <span className="opacity-75">{p.number}.</span>
-                      <span>{shortName}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Category Header Banner */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-studio-red">
-                      Pôle {activePillar.number} • {language === 'en' ? activePillar.categoryEn : activePillar.categoryFr}
-                    </span>
-                    {activePillar.badgeFr && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase bg-white/5 border border-white/10 text-zinc-300">
-                        {language === 'en' ? activePillar.badgeEn : activePillar.badgeFr}
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="font-bebas text-2xl sm:text-3xl text-white tracking-wide">
-                    {pillarTitle}
-                  </h3>
-
-                  <p className="font-sans text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-xl">
-                    {pillarTagline}
-                  </p>
-                </div>
-
-                <div className="w-12 h-12 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-white shrink-0">
-                  {isMarketing && <TrendingUp className="w-6 h-6 text-sky-400" />}
-                  {isDesign && <Palette className="w-6 h-6 text-emerald-400" />}
-                  {isAudiovisual && <Film className="w-6 h-6 text-studio-red" />}
-                  {isPodcast && <Mic2 className="w-6 h-6 text-amber-400" />}
-                </div>
-              </div>
-
-              {/* Sub-Services List Header */}
-              <div className="flex items-center justify-between pt-2">
-                <h4 className="text-xs font-mono uppercase tracking-wider font-bold text-white flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-studio-red" />
-                  <span>
-                    {language === 'en'
-                      ? `All Services in this Category (${activePillar.subServices.length}) :`
-                      : `Toutes les prestations de ce pôle (${activePillar.subServices.length}) :`}
-                  </span>
-                </h4>
-                <span className="text-[11px] font-mono text-zinc-500">
-                  {language === 'en' ? 'Select a service to book' : 'Choisissez une prestation'}
-                </span>
-              </div>
-
               {/* Grid of ALL sub-services for this category */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {activePillar.subServices.map((sub) => {
@@ -586,7 +513,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                 className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-studio-red transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>{language === 'en' ? '← Back to services list' : '← Revoir la liste des prestations de ce pôle'}</span>
+                <span>{language === 'en' ? '← Back to services list' : '← Revoir la liste des prestations'}</span>
               </button>
 
               {/* VIP SELECTED SERVICE SUMMARY CARD (Auto-Populated & Changeable) */}
@@ -594,7 +521,7 @@ export const StudioBookingModal: React.FC<StudioBookingModalProps> = ({
                 <div className="space-y-1.5 relative z-10">
                   <div className="flex items-center flex-wrap gap-2">
                     <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-studio-red/20 text-studio-red border border-studio-red/40">
-                      Pôle {activePillar.number} • {pillarTitle}
+                      {pillarTitle}
                     </span>
                     <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1 font-bold">
                       <Check className="w-3 h-3 stroke-[3]" />
