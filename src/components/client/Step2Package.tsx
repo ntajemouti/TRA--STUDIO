@@ -10,12 +10,12 @@ interface Step2PackageProps {
   onSelectService: (serviceIdentifier: string) => void;
 }
 
-// Curated high-aesthetic Pinterest/Editorial background photos
+// 4 Bespoke, Pinterest-grade 1:1 luxury editorial photos tailored to each pole
 const PILLAR_BG_IMAGES: Record<string, string> = {
-  'srv-digital-marketing': './images/poles/digital-marketing.jpg',
-  'srv-web-graphic-design': './images/poles/web-design.jpg',
-  'srv-audiovisual-production': './images/poles/audiovisual.jpg',
-  'srv-podcast-studio': './images/poles/podcast-studio.jpg',
+  'srv-digital-marketing': './images/poles/gen-marketing.jpg',
+  'srv-web-graphic-design': './images/poles/gen-webdesign.jpg',
+  'srv-audiovisual-production': './images/poles/gen-audiovisual.jpg',
+  'srv-podcast-studio': './images/poles/gen-podcast.jpg',
 };
 
 export const Step2Package: React.FC<Step2PackageProps> = ({
@@ -48,7 +48,7 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
       </ScrollReveal>
 
       {/* =========================================================================
-          LES 4 PÔLES: FORMAT CARRÉ (ASPECT-SQUARE), PHOTOS HAUTE QUALITÉ & PARAGRAPHE COURT
+          LES 4 PÔLES: FORMAT CARRÉ (ASPECT-SQUARE), PHOTOS SUR-MESURE & PARAGRAPHE COURT
           1. DIGITAL MARKETING & SOCIAL MEDIA
           2. WEB & GRAPHIC DESIGN
           3. AUDIOVISUAL PRODUCTION
@@ -98,10 +98,10 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
                     src={bgImage}
                     alt={serviceName}
                     loading="lazy"
-                    className="w-full h-full object-cover object-center filter brightness-[0.65] contrast-[1.12] scale-100 group-hover:scale-110 transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.12] scale-100 group-hover:scale-110 transition-transform duration-700 ease-out"
                   />
                   {/* Dark gradient overlay for crystal clear contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 via-50% to-black/35 group-hover:via-black/60 transition-colors duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 via-50% to-black/35 group-hover:via-black/60 transition-colors duration-500" />
                   {/* Subtle red ambient glow on hover */}
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-studio-red/25 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                 </div>
