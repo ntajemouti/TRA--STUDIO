@@ -16,52 +16,87 @@ export const CustomCursor: React.FC = () => {
   const ringPos = useRef({ x: -100, y: -100 });
   const animFrameId = useRef<number | null>(null);
 
+  const isVisibleRef = useRef(false);
+  const isHoveredRef = useRef(false);
+  const hoverTextRef = useRef<string | null>(null);
+
   useEffect(() => {
     // Only enable on desktop with fine pointer (mouse)
     const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
     if (isTouchDevice) return;
 
+    let isMoving = false;
+    let stopTimer: number | null = null;
+
+    const checkInteractive = (target: HTMLElement | null) => {
+      if (!target) return;
+      const interactive = target.closest('button, a, input, select, textarea, [role="button"], .cursor-pointer, video, .tilt-card');
+      const nextHovered = !!interactive;
+      let nextText: string | null = null;
+
+      if (interactive) {
+        if (target.closest('video, .reel-card-item')) {
+          nextText = 'PLAY';
+        } else if (target.closest('.tilt-card, [data-cursor-view]')) {
+          nextText = 'VIEW';
+        }
+      }
+
+      if (nextHovered !== isHoveredRef.current) {
+        isHoveredRef.current = nextHovered;
+        setIsHovered(nextHovered);
+      }
+      if (nextText !== hoverTextRef.current) {
+        hoverTextRef.current = nextText;
+        setHoverText(nextText);
+      }
+    };
+
     const onMouseMove = (e: MouseEvent) => {
       mousePos.current.x = e.clientX;
       mousePos.current.y = e.clientY;
 
-      if (!isVisible) setIsVisible(true);
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true;
+        setIsVisible(true);
+      }
 
       // Instantly position the small center dot for zero perceived latency
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       }
 
-      // Check what element is under the cursor
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
+      // Check hover target
+      checkInteractive(e.target as HTMLElement | null);
 
-      const interactive = target.closest('button, a, input, select, textarea, [role="button"], .cursor-pointer, video, .tilt-card');
-      if (interactive) {
-        setIsHovered(true);
-        if (target.closest('video, .reel-card-item')) {
-          setHoverText('PLAY');
-        } else if (target.closest('.tilt-card, [data-cursor-view]')) {
-          setHoverText('VIEW');
-        } else {
-          setHoverText(null);
-        }
-      } else {
-        setIsHovered(false);
-        setHoverText(null);
+      // Trigger fluid render loop
+      if (!isMoving) {
+        isMoving = true;
+        render();
       }
+
+      if (stopTimer) clearTimeout(stopTimer);
+      stopTimer = setTimeout(() => {
+        // Will settle in render loop
+      }, 150);
     };
 
     const onMouseDown = () => setIsClicked(true);
     const onMouseUp = () => setIsClicked(false);
 
     const onMouseLeave = () => {
+      isVisibleRef.current = false;
       setIsVisible(false);
+      isHoveredRef.current = false;
       setIsHovered(false);
+      hoverTextRef.current = null;
       setHoverText(null);
     };
 
-    const onMouseEnter = () => setIsVisible(true);
+    const onMouseEnter = () => {
+      isVisibleRef.current = true;
+      setIsVisible(true);
+    };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
     window.addEventListener('mousedown', onMouseDown);
@@ -71,28 +106,35 @@ export const CustomCursor: React.FC = () => {
 
     // Smooth Lerp loop for the trailing outer ring / reticle
     const render = () => {
-      // Lerp speed: 0.2 gives snappy yet ultra-smooth fluid trailing
-      ringPos.current.x += (mousePos.current.x - ringPos.current.x) * 0.22;
-      ringPos.current.y += (mousePos.current.y - ringPos.current.y) * 0.22;
+      const dx = mousePos.current.x - ringPos.current.x;
+      const dy = mousePos.current.y - ringPos.current.y;
+
+      ringPos.current.x += dx * 0.25;
+      ringPos.current.y += dy * 0.25;
 
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0)`;
       }
 
-      animFrameId.current = requestAnimationFrame(render);
+      // Keep animating if still catching up
+      if (Math.abs(dx) > 0.15 || Math.abs(dy) > 0.15) {
+        animFrameId.current = requestAnimationFrame(render);
+      } else {
+        isMoving = false;
+        animFrameId.current = null;
+      }
     };
-
-    animFrameId.current = requestAnimationFrame(render);
 
     return () => {
       if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
+      if (stopTimer) clearTimeout(stopTimer);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mouseup', onMouseUp);
       document.removeEventListener('mouseleave', onMouseLeave);
       document.removeEventListener('mouseenter', onMouseEnter);
     };
-  }, [isVisible]);
+  }, []);
 
   // If touch screen, render nothing
   if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {

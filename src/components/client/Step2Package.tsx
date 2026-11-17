@@ -98,6 +98,7 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
                     src={bgImage}
                     alt={serviceName}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.12] scale-100 group-hover:scale-110 transition-transform duration-700 ease-out"
                   />
                   {/* Dark gradient overlay for crystal clear contrast */}
@@ -159,10 +160,10 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
 
           <button
             type="button"
-            onClick={() => onSelectService('srv-audiovisual-production')}
+            onClick={() => onSelectService('sur-mesure')}
             className="w-full sm:w-auto shrink-0 px-6 py-3.5 rounded-2xl bg-zinc-900 hover:bg-studio-red text-white dark:bg-white dark:text-zinc-900 dark:hover:bg-studio-red dark:hover:text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer shadow-md active:scale-95"
           >
-            <span>{language === 'en' ? 'Custom Quote' : 'Échanger sur votre projet'}</span>
+            <span>{language === 'en' ? 'Build Bespoke Project' : 'Créer mon projet sur-mesure'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

@@ -8,15 +8,19 @@ export interface BookingFormData {
   fullName: string;
   phone: string;
   email?: string;
-  service: string;
+  service?: string;
+  services?: string[];
   preferredDate?: string;
   preferredTime?: string;
   duration?: string;
+  projectIdea?: string;
   message?: string;
+  additionalNotes?: string;
 }
 
 /**
- * Builds a clean, professional Click-to-Chat WhatsApp URL.
+ * Builds a clean, prestigious, and highly professional Click-to-Chat WhatsApp URL.
+ * Formatted with clear sections, visual separators, and bullet points.
  */
 export function buildWhatsAppBookingUrl(
   data: BookingFormData,
@@ -25,83 +29,111 @@ export function buildWhatsAppBookingUrl(
 ): string {
   const targetNumber = (customNumber || STUDIO_WHATSAPP_NUMBER).replace(/[^0-9]/g, '');
 
+  // Extract selected services list
+  const servicesList: string[] = [];
+  if (data.services && data.services.length > 0) {
+    servicesList.push(...data.services);
+  } else if (data.service && data.service.trim()) {
+    servicesList.push(data.service.trim());
+  }
+
+  const projectText = (data.projectIdea || data.message || '').trim();
+  const notesText = (data.additionalNotes || '').trim();
+
   if (lang === 'en') {
     const lines: string[] = [
-      'BOOKING REQUEST - TRA AGENCY',
+      '✨ *NEW PROJECT INQUIRY — TRA AGENCY*',
+      '━━━━━━━━━━━━━━━━━━━━━━━━━━',
       '',
-      'Client Details:',
-      `Full Name: ${data.fullName.trim()}`,
-      `Phone: ${data.phone.trim()}`,
+      '👤 *CLIENT INFORMATION*',
+      `• *Full Name:* ${data.fullName.trim()}`,
+      `• *Phone / WhatsApp:* ${data.phone.trim()}`,
     ];
 
     if (data.email && data.email.trim()) {
-      lines.push(`Email: ${data.email.trim()}`);
+      lines.push(`• *Email:* ${data.email.trim()}`);
     }
 
     lines.push('');
-    lines.push('Session Summary:');
-    lines.push(`Service: ${data.service}`);
+    if (servicesList.length > 1) {
+      lines.push(`🎯 *REQUESTED SERVICES (Bespoke Project - ${servicesList.length} items)*`);
+      servicesList.forEach((s) => lines.push(`• ${s}`));
+    } else if (servicesList.length === 1) {
+      lines.push('🎯 *REQUESTED SERVICE*');
+      lines.push(`• ${servicesList[0]}`);
+    }
+
+    if (projectText) {
+      lines.push('');
+      lines.push('💡 *PROJECT VISION & BRIEF*');
+      lines.push(`« ${projectText} »`);
+    }
 
     if (data.preferredDate && data.preferredDate.trim()) {
-      lines.push(`Date: ${data.preferredDate.trim()}`);
-    }
-
-    if (data.preferredTime && data.preferredTime.trim()) {
-      lines.push(`Start Time: ${data.preferredTime.trim()}`);
-    }
-
-    if (data.duration && data.duration.trim()) {
-      lines.push(`Duration: ${data.duration.trim()}`);
-    }
-
-    if (data.message && data.message.trim()) {
       lines.push('');
-      lines.push('Additional Notes:');
-      lines.push(data.message.trim());
+      lines.push('📅 *DESIRED TIMELINE*');
+      const timeStr = data.preferredTime && data.preferredTime.trim() ? ` at ${data.preferredTime.trim()}` : '';
+      lines.push(`• ${data.preferredDate.trim()}${timeStr}`);
+    }
+
+    if (notesText) {
+      lines.push('');
+      lines.push('📝 *ADDITIONAL SPECIFICATIONS*');
+      lines.push(`• ${notesText}`);
     }
 
     lines.push('');
-    lines.push('TRA Agency - Temara');
+    lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    lines.push('📍 _Sent via TRA Agency Official Website_');
 
     return `https://wa.me/${targetNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
   }
 
+  // French (Default)
   const lines: string[] = [
-    'DEMANDE DE RESERVATION - TRA AGENCY',
+    '✨ *NOUVELLE DEMANDE DE PROJET — TRA AGENCY*',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━',
     '',
-    'Coordonnees du client :',
-    `Nom complet : ${data.fullName.trim()}`,
-    `Telephone : ${data.phone.trim()}`,
+    '👤 *INFORMATIONS CLIENT*',
+    `• *Nom complet :* ${data.fullName.trim()}`,
+    `• *Téléphone / WhatsApp :* ${data.phone.trim()}`,
   ];
 
   if (data.email && data.email.trim()) {
-    lines.push(`Email : ${data.email.trim()}`);
+    lines.push(`• *Email :* ${data.email.trim()}`);
   }
 
   lines.push('');
-  lines.push('Details de la seance :');
-  lines.push(`Prestation : ${data.service}`);
+  if (servicesList.length > 1) {
+    lines.push(`🎯 *PRESTATIONS SÉLECTIONNÉES (Projet Sur-Mesure - ${servicesList.length} expertises)*`);
+    servicesList.forEach((s) => lines.push(`• ${s}`));
+  } else if (servicesList.length === 1) {
+    lines.push('🎯 *PRESTATION SOUHAITÉE*');
+    lines.push(`• ${servicesList[0]}`);
+  }
+
+  if (projectText) {
+    lines.push('');
+    lines.push('💡 *IDÉE DU PROJET & OBJECTIFS*');
+    lines.push(`« ${projectText} »`);
+  }
 
   if (data.preferredDate && data.preferredDate.trim()) {
-    lines.push(`Date souhaitee : ${data.preferredDate.trim()}`);
-  }
-
-  if (data.preferredTime && data.preferredTime.trim()) {
-    lines.push(`Heure de debut : ${data.preferredTime.trim()}`);
-  }
-
-  if (data.duration && data.duration.trim()) {
-    lines.push(`Duree : ${data.duration.trim()}`);
-  }
-
-  if (data.message && data.message.trim()) {
     lines.push('');
-    lines.push('Precisions sur le projet :');
-    lines.push(data.message.trim());
+    lines.push('📅 *DATE / PÉRIODE ENVISAGÉE*');
+    const timeStr = data.preferredTime && data.preferredTime.trim() ? ` (Créneau : ${data.preferredTime.trim()})` : '';
+    lines.push(`• ${data.preferredDate.trim()}${timeStr}`);
+  }
+
+  if (notesText) {
+    lines.push('');
+    lines.push('📝 *DÉTAILS ADDITIONNELS*');
+    lines.push(`• ${notesText}`);
   }
 
   lines.push('');
-  lines.push('TRA Agency - Temara');
+  lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━');
+  lines.push('📍 _Message transmis via le site officiel tra-agency.com_');
 
   return `https://wa.me/${targetNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
 }

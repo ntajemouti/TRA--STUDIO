@@ -42,16 +42,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           HERO BACKGROUND: AUTHENTIC 4K STUDIO VIDEO (0320)
          ========================================================================= */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-[#0A0A0A]">
-        {/* Ambient blurred backdrop for mobile vertical aspect ratios */}
-        <video
-          src={HERO_VIDEO}
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-          className="md:hidden absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-110 pointer-events-none"
-        />
-
         {/* Primary 4K Video Loop */}
         <video
           ref={videoRef}
@@ -60,8 +50,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           muted={isMuted}
           loop
           playsInline
-          preload="auto"
-          className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.04]"
+          preload="metadata"
+          className="w-full h-full object-cover object-center"
         />
 
         {/* Desktop Gradient Overlay - subtle left vignette for readability, middle & right 100% open */}

@@ -75,10 +75,10 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
         transitionDuration: `${duration}ms`,
         transitionDelay: `${delay}ms`,
       }}
-      className={`transition-all ease-[cubic-bezier(0.16,1,0.3,1)] transform-gpu will-change-transform ${
+      className={`transition-[opacity,transform] ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isVisible
-          ? 'opacity-100 translate-y-0 translate-x-0 scale-100 filter-none'
-          : `${getInitialStyle()} filter blur-[1px]`
+          ? 'opacity-100 translate-y-0 translate-x-0 scale-100'
+          : getInitialStyle()
       } ${className}`}
     >
       {children}
