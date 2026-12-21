@@ -1,28 +1,42 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 export const ScrollProgressBar: React.FC = () => {
-  const [scrollPercentage, setScrollPercentage] = useState(0);
+  const barRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number | null = null;
+
+    const update = () => {
+      rafId = null;
+      const bar = barRef.current;
+      if (!bar) return;
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      if (scrollHeight > 0) {
-        const pct = Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100));
-        setScrollPercentage(pct);
+      const scrollHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const ratio = scrollHeight > 0 ? Math.min(1, Math.max(0, scrollTop / scrollHeight)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(update);
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    update();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
     <div className="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-transparent pointer-events-none">
       <div
-        className="h-full bg-gradient-to-r from-studio-red via-studio-redHover to-studio-red shadow-[0_0_14px_rgba(139,0,0,0.9)] transition-all duration-150 ease-out"
-        style={{ width: `${scrollPercentage}%` }}
+        ref={barRef}
+        className="h-full w-full origin-left bg-gradient-to-r from-studio-red via-studio-redHover to-studio-red shadow-[0_0_12px_rgba(139,0,0,0.85)] will-change-transform"
+        style={{ transform: 'scaleX(0)' }}
       />
     </div>
   );

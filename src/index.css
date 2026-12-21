@@ -298,3 +298,12 @@
   animation: traLogoClap 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   will-change: transform;
 }
+
+/* Faster crisp logo sequence specifically inside the intro preloader (navbar keeps 5.4s untouched) */
+.tra-preloader-stage .tra-logo-mic,
+.tra-preloader-stage .tra-sound-wave-1,
+.tra-preloader-stage .tra-sound-wave-2,
+.tra-preloader-stage .tra-logo-dot,
+.tra-preloader-stage .tra-logo-clap {
+  animation-duration: 2.6s;
+}

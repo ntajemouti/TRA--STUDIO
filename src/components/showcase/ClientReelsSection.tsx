@@ -197,8 +197,8 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
       const vid = videoRefs.current[idx];
       if (!vid) return;
 
-      const isNear = idx >= currentIndex - 1 && idx <= currentIndex + visibleCount;
-      if (isNear) {
+      const isVisible = idx >= currentIndex && idx < currentIndex + visibleCount;
+      if (isVisible) {
         if (!pausedMap[item.id] && vid.paused) {
           vid.play().catch(() => {});
         }
@@ -318,8 +318,13 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
       id="reels"
       className="pt-14 pb-8 sm:pt-20 sm:pb-10 bg-transparent text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden transition-colors duration-250"
     >
-      {/* Ambient background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-gradient-to-r from-studio-red/10 via-studio-red/15 to-studio-red/10 rounded-full blur-[160px] pointer-events-none" />
+      {/* Ambient background glow (GPU-free radial gradient) */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at center, rgba(139, 0, 0, 0.14) 0%, transparent 70%)',
+        }}
+      />
 
       <div className="w-full max-w-[1920px] mx-auto space-y-8 sm:space-y-10 relative z-10">
         
@@ -372,7 +377,8 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
                   const isMuted = activeUnmutedId !== item.id;
                   const isPaused = !!pausedMap[item.id];
                   const isCurrentActive = idx === currentIndex;
-                  const shouldRenderVideo = isSectionInView && idx >= currentIndex - 1 && idx <= currentIndex + visibleCount;
+                  const shouldRenderVideo = isSectionInView && idx >= currentIndex && idx < currentIndex + visibleCount;
+                  const videoSrc = item.posterUrl ? item.videoUrl : `${item.videoUrl}#t=0.05`;
 
                   return (
                     <div
@@ -395,7 +401,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
                             ref={(el) => {
                               videoRefs.current[idx] = el;
                             }}
-                            src={item.videoUrl}
+                            src={videoSrc}
                             poster={item.posterUrl}
                             autoPlay
                             muted={isMuted}

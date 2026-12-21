@@ -64,8 +64,11 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
             <img
               src={logoSrc}
               alt={studioName}
+              width={639}
+              height={325}
               className="h-14 sm:h-16 w-auto object-contain"
               loading="lazy"
+              decoding="async"
             />
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal">
               {t('footer', 'tagline')}

@@ -99,9 +99,12 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onStartBooking }) => {
       id="faq"
       className="py-16 sm:py-24 lg:py-28 bg-transparent text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden transition-colors duration-250"
     >
-      {/* Ambient background glow */}
+      {/* Ambient background glow (GPU-free radial gradient) */}
       <div
-        className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[600px] h-[500px] bg-studio-red/5 rounded-full blur-[170px] pointer-events-none"
+        className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[600px] h-[500px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at center, rgba(139, 0, 0, 0.08) 0%, transparent 70%)',
+        }}
         aria-hidden="true"
       />
 

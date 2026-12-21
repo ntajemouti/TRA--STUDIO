@@ -118,9 +118,12 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
       id="univers"
       className="relative w-full py-10 sm:py-14 lg:py-16 bg-transparent text-zinc-900 dark:text-zinc-100 overflow-hidden scroll-mt-20 select-none transition-colors duration-250"
     >
-      {/* Subtle deep red ambient glow */}
+      {/* Subtle deep red ambient glow (GPU-free radial gradient) */}
       <div
-        className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[600px] h-[350px] bg-studio-red/8 rounded-full blur-[160px] pointer-events-none"
+        className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[600px] h-[350px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at center, rgba(139, 0, 0, 0.1) 0%, transparent 70%)',
+        }}
         aria-hidden="true"
       />
 
@@ -209,6 +212,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                     src="/images/studio-spaces/tra-podcast-camera-monitor.jpg"
                     alt="Plateau tournage TRA Studio vue écran régie et caméras 4K"
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
@@ -232,6 +236,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                       src="/images/studio-spaces/tra-podcast-interview-session.jpg"
                       alt="Session d’interview live en studio chez TRA Studio"
                       loading="lazy"
+                    decoding="async"
                       className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
@@ -252,6 +257,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                       src="/images/studio-spaces/tra-podcast-vintage-set.jpg"
                       alt="Décor chaleureux et plateau vintage prêt à tourner chez TRA Studio"
                       loading="lazy"
+                    decoding="async"
                       className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>

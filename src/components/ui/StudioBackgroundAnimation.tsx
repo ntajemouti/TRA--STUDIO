@@ -27,11 +27,20 @@ interface AmbientOrb {
   phase: number;
 }
 
-export const StudioBackgroundAnimation: React.FC = () => {
+interface StudioBackgroundAnimationProps {
+  paused?: boolean;
+}
+
+export const StudioBackgroundAnimation: React.FC<StudioBackgroundAnimationProps> = ({
+  paused = false,
+}) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const { isDark } = useThemeLanguage();
 
   useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -39,9 +48,9 @@ export const StudioBackgroundAnimation: React.FC = () => {
     if (!ctx) return;
 
     let animationFrameId: number;
+    let resizeTimer: number | null = null;
     let width = 0;
     let height = 0;
-    let dpr = 1;
 
     // Mouse coordinates for interactive reaction
     let mouseX = -9999;
@@ -49,22 +58,27 @@ export const StudioBackgroundAnimation: React.FC = () => {
     let targetMouseX = -9999;
     let targetMouseY = -9999;
 
+    // Cap DPR to 1 for ambient background canvas (cuts GPU fill-rate by 75% on Retina screens)
     const updateSize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
+      canvas.width = width;
+      canvas.height = height;
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+    };
+
+    const handleResize = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(updateSize, 150);
     };
 
     updateSize();
 
     const isMobile = width < 768;
-    const SHAPE_COUNT = isMobile ? 10 : 20;
-    const MOTE_COUNT = isMobile ? 18 : 36;
+    const SHAPE_COUNT = isMobile ? 6 : 12;
+    const MOTE_COUNT = isMobile ? 8 : 16;
 
     // 1. Large Ambient Floating Studio Light Orbs
     const orbs: AmbientOrb[] = [
@@ -185,9 +199,11 @@ export const StudioBackgroundAnimation: React.FC = () => {
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
-    window.addEventListener('resize', updateSize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
     let lastTime = performance.now();
+    let lastFrameTime = 0;
+    const FRAME_INTERVAL = 1000 / 30; // Smooth 30fps cap for ambient background
     let globalTime = 0;
 
     // Drawing Helpers
@@ -413,7 +429,7 @@ export const StudioBackgroundAnimation: React.FC = () => {
       c.restore();
     };
 
-    // Flowing Waveform Ribbon (Oscilloscope DAW Audio Stream)
+    // Flowing Waveform Ribbon (Oscilloscope DAW Audio Stream — zero CPU shadowBlur)
     const drawFlowingWaveform = (
       c: CanvasRenderingContext2D,
       yBase: number,
@@ -421,19 +437,14 @@ export const StudioBackgroundAnimation: React.FC = () => {
       frequency: number,
       speed: number,
       color: string,
-      lineWidth: number,
-      glowColor?: string
+      lineWidth: number
     ) => {
       c.save();
       c.strokeStyle = color;
       c.lineWidth = lineWidth;
-      if (glowColor) {
-        c.shadowColor = glowColor;
-        c.shadowBlur = 8;
-      }
       c.beginPath();
 
-      const step = 6;
+      const step = 10;
       for (let x = 0; x <= width; x += step) {
         const wave1 = Math.sin(x * frequency + globalTime * speed);
         const wave2 = Math.sin(x * (frequency * 2.2) - globalTime * (speed * 0.8)) * 0.5;
@@ -455,8 +466,12 @@ export const StudioBackgroundAnimation: React.FC = () => {
       c.restore();
     };
 
-    // Main animation loop
+    // Main animation loop (throttled to 30fps for zero main-thread stutter)
     const render = (currentTime: number) => {
+      animationFrameId = requestAnimationFrame(render);
+      if (currentTime - lastFrameTime < FRAME_INTERVAL) return;
+      lastFrameTime = currentTime;
+
       const dt = Math.min((currentTime - lastTime) / 1000, 0.1);
       lastTime = currentTime;
       globalTime += dt;
@@ -489,8 +504,6 @@ export const StudioBackgroundAnimation: React.FC = () => {
       const waveZinc = isDark
         ? 'rgba(220, 225, 240, 0.16)'
         : 'rgba(80, 95, 120, 0.12)';
-      const waveRedGlow = isDark ? 'rgba(220, 38, 38, 0.45)' : undefined;
-
       // 2. Draw Moving Audio Waveforms Across Canvas Width
       // Wave 1: Studio Red Wave
       drawFlowingWaveform(
@@ -500,8 +513,7 @@ export const StudioBackgroundAnimation: React.FC = () => {
         0.0026,
         0.85,
         waveRed,
-        1.8,
-        waveRedGlow
+        1.8
       );
       // Wave 2: Studio Silver / Zinc Audio Wave
       drawFlowingWaveform(
@@ -581,7 +593,6 @@ export const StudioBackgroundAnimation: React.FC = () => {
       }
 
       ctx.globalAlpha = 1;
-      animationFrameId = requestAnimationFrame(render);
     };
 
     const handleVisibilityChange = () => {
@@ -598,12 +609,13 @@ export const StudioBackgroundAnimation: React.FC = () => {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      if (resizeTimer) window.clearTimeout(resizeTimer);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
-      window.removeEventListener('resize', updateSize);
+      window.removeEventListener('resize', handleResize);
     };
-  }, [isDark]);
+  }, [isDark, paused]);
 
   return (
     <canvas
