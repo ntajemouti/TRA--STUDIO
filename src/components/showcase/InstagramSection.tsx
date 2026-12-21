@@ -84,8 +84,8 @@ const INSTAGRAM_POSTS: InstagramPost[] = [
 ];
 
 export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) => {
-  const { t } = useThemeLanguage();
-  const instagramUrl = settings?.instagramUrl || 'https://www.instagram.com/tra__studio?igsi=MThkb3NqdzBmODVuYQ==';
+  const { t, language } = useThemeLanguage();
+  const instagramUrl = settings?.instagramUrl || 'https://www.instagram.com/tra__studio/';
   const handle = settings?.instagramHandle || 'tra__studio';
 
   const sectionRef = React.useRef<HTMLElement | null>(null);
@@ -102,10 +102,6 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
     observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
-
-  const handlePostClick = (targetUrl?: string) => {
-    window.open(targetUrl || instagramUrl, '_blank', 'noopener,noreferrer');
-  };
 
   return (
     <section
@@ -146,15 +142,17 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5 w-full">
           {INSTAGRAM_POSTS.map((post, idx) => (
             <ScrollReveal key={post.id} animation="fade-up" delay={idx * 50}>
-              <div
-                onClick={() => handlePostClick(post.postUrl)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') handlePostClick(post.postUrl);
-                }}
-                className="group relative aspect-square w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-zinc-900 border border-zinc-800/90 hover:border-white/50 shadow-xl hover:shadow-2xl hover:shadow-studio-red/20 transition-all duration-300 cursor-pointer"
-                title="Voir cette publication sur Instagram (@tra__studio)"
+              <a
+                href={post.postUrl || instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={post.alt}
+                className="group block relative aspect-square w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-zinc-900 border border-zinc-800/90 hover:border-white/50 shadow-xl hover:shadow-2xl hover:shadow-studio-red/20 transition-all duration-300 cursor-pointer"
+                title={
+                  language === 'en'
+                    ? `View this post on Instagram (@${handle})`
+                    : `Voir cette publication sur Instagram (@${handle})`
+                }
               >
                 {/* Visual Media: Playing muted video for Reels OR static photo for image posts */}
                 {post.type === 'video' && post.videoUrl ? (
@@ -194,7 +192,7 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
                     <Instagram className="w-8 h-8 sm:w-10 sm:h-10 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] stroke-[1.8]" />
                   </div>
                 </div>
-              </div>
+              </a>
             </ScrollReveal>
           ))}
         </div>
@@ -211,7 +209,9 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
               className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl bg-studio-red hover:bg-studio-redHover text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-studio-red/30 active:scale-95 transition-all cursor-pointer"
             >
               <Instagram className="w-4 h-4" />
-              <span>Suivre @{handle} sur Instagram</span>
+              <span>
+                {language === 'en' ? `Follow @${handle} on Instagram` : `Suivre @${handle} sur Instagram`}
+              </span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>

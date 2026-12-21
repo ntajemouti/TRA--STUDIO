@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ntajemouti.github.io/TRA--STUDIO/sitemap.xml
+Sitemap: https://tra-agency.ma/sitemap.xml

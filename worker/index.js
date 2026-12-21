@@ -1,6 +1,6 @@
 // Serves the static site from Cloudflare assets and adds HTTP Range support
 // for videos (Safari/iOS will not play <video> without 206 responses).
-// Only /videos/*, /reels/* and /proposition-commerciale/* run this code (see run_worker_first in wrangler.jsonc).
+// Only /videos/*, /reels/*, /instagram/* and /proposition-commerciale/* run this code (see run_worker_first in wrangler.jsonc).
 
 import SIZES from './sizes.json';
 

@@ -29,7 +29,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ settings }) => {
   const { t, language, isDark } = useThemeLanguage();
 
-  const logoSrc = isDark ? './tra-logo-white.png' : './tra-logo-black.png';
+  const logoSrc = isDark ? '/tra-logo-white.png' : '/tra-logo-black.png';
 
   const studioName = settings?.studioName || 'TRA Agency';
   const waNumber = settings?.whatsappNumber || STUDIO_WHATSAPP_NUMBER;
@@ -41,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
   )}`;
   const phone = settings?.phone || '+212 663-706437';
   const igUrl =
-    settings?.instagramUrl || 'https://www.instagram.com/tra__studio?igsi=MThkb3NqdzBmODVuYQ==';
+    settings?.instagramUrl || 'https://www.instagram.com/tra__studio/';
   const itineraryUrl =
     'https://www.google.com/maps/dir/?api=1&destination=TRA+STUDIO,+Boulevard+Hassan+II,+Temara';
 

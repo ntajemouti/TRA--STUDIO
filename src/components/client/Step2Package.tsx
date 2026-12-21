@@ -12,10 +12,10 @@ interface Step2PackageProps {
 
 // 4 Bespoke, Pinterest-grade 1:1 luxury editorial photos tailored to each pole
 const PILLAR_BG_IMAGES: Record<string, string> = {
-  'srv-digital-marketing': './images/poles/gen-marketing.jpg',
-  'srv-web-graphic-design': './images/poles/gen-webdesign.jpg',
-  'srv-audiovisual-production': './images/poles/gen-audiovisual.jpg',
-  'srv-podcast-studio': './images/poles/gen-podcast.jpg',
+  'srv-digital-marketing': '/images/poles/gen-marketing.jpg',
+  'srv-web-graphic-design': '/images/poles/gen-webdesign.jpg',
+  'srv-audiovisual-production': '/images/poles/gen-audiovisual.jpg',
+  'srv-podcast-studio': '/images/poles/gen-podcast.jpg',
 };
 
 export const Step2Package: React.FC<Step2PackageProps> = ({
@@ -57,7 +57,7 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 w-full max-w-7xl mx-auto items-stretch text-start">
         {AGENCY_PILLARS.map((pillar, idx) => {
           const serviceName = language === 'en' ? pillar.nameEn : pillar.nameFr;
-          const bgImage = PILLAR_BG_IMAGES[pillar.id] || './images/studio-hero-bg.jpg';
+          const bgImage = PILLAR_BG_IMAGES[pillar.id] || '/images/studio-hero-bg.jpg';
 
           // Light, concise, punchy presentation copy (khfifa)
           const shortDescFr =
@@ -141,12 +141,12 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
       <ScrollReveal animation="fade-up" delay={150} duration={600}>
         <div className="max-w-7xl mx-auto p-6 sm:p-7 rounded-3xl bg-white/95 dark:bg-[#0c0d10]/95 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-5 text-start">
           <div className="space-y-1">
-            <h4 className="text-lg sm:text-xl font-display font-extrabold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-lg sm:text-xl font-display font-extrabold text-zinc-900 dark:text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-studio-red shrink-0" />
               <span>
                 {language === 'en' ? 'Bespoke Multi-Disciplinary Projects' : 'Projet Global Sur-Mesure'}
               </span>
-            </h4>
+            </h3>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal">
               {language === 'en'
                 ? 'Looking to combine brand strategy, 4K video filming, and studio recordings for your brand?'

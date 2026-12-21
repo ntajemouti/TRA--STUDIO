@@ -13,80 +13,80 @@ export interface ClientReelItem {
 const CLIENT_REELS: ClientReelItem[] = [
   {
     id: 'reel-1',
-    videoUrl: './reels/reel-1.mp4',
-    posterUrl: './reels/reel-1-poster.jpg',
+    videoUrl: '/reels/reel-1.mp4',
+    posterUrl: '/reels/reel-1-poster.jpg',
   },
   {
     id: 'tra-reel-06',
-    videoUrl: './reels/tra-reel-06.mp4',
+    videoUrl: '/reels/tra-reel-06.mp4',
   },
   {
     id: 'reel-2',
-    videoUrl: './reels/reel-2.mp4',
-    posterUrl: './reels/reel-2-poster.jpg',
+    videoUrl: '/reels/reel-2.mp4',
+    posterUrl: '/reels/reel-2-poster.jpg',
   },
   {
     id: 'tra-reel-03',
-    videoUrl: './reels/tra-reel-03.mp4',
+    videoUrl: '/reels/tra-reel-03.mp4',
   },
   {
     id: 'reel-3',
-    videoUrl: './reels/reel-3.mp4',
-    posterUrl: './reels/reel-3-poster.jpg',
+    videoUrl: '/reels/reel-3.mp4',
+    posterUrl: '/reels/reel-3-poster.jpg',
   },
   {
     id: 'tra-reel-08',
-    videoUrl: './reels/tra-reel-08.mp4',
+    videoUrl: '/reels/tra-reel-08.mp4',
   },
   {
     id: 'reel-4',
-    videoUrl: './reels/reel-4.mp4',
-    posterUrl: './reels/reel-4-poster.jpg',
+    videoUrl: '/reels/reel-4.mp4',
+    posterUrl: '/reels/reel-4-poster.jpg',
   },
   {
     id: 'tra-reel-01',
-    videoUrl: './reels/tra-reel-01.mp4',
+    videoUrl: '/reels/tra-reel-01.mp4',
   },
   {
     id: 'reel-5',
-    videoUrl: './reels/reel-5.mp4',
-    posterUrl: './reels/reel-5-poster.jpg',
+    videoUrl: '/reels/reel-5.mp4',
+    posterUrl: '/reels/reel-5-poster.jpg',
   },
   {
     id: 'tra-reel-07',
-    videoUrl: './reels/tra-reel-07.mp4',
+    videoUrl: '/reels/tra-reel-07.mp4',
   },
   {
     id: 'reel-6',
-    videoUrl: './reels/reel-6.mp4',
-    posterUrl: './reels/reel-6-poster.jpg',
+    videoUrl: '/reels/reel-6.mp4',
+    posterUrl: '/reels/reel-6-poster.jpg',
   },
   {
     id: 'tra-reel-04',
-    videoUrl: './reels/tra-reel-04.mp4',
+    videoUrl: '/reels/tra-reel-04.mp4',
   },
   {
     id: 'reel-7',
-    videoUrl: './reels/reel-7.mp4',
-    posterUrl: './reels/reel-7-poster.jpg',
+    videoUrl: '/reels/reel-7.mp4',
+    posterUrl: '/reels/reel-7-poster.jpg',
   },
   {
     id: 'tra-reel-02',
-    videoUrl: './reels/tra-reel-02.mp4',
+    videoUrl: '/reels/tra-reel-02.mp4',
   },
   {
     id: 'reel-8',
-    videoUrl: './reels/reel-8.mp4',
-    posterUrl: './reels/reel-8-poster.jpg',
+    videoUrl: '/reels/reel-8.mp4',
+    posterUrl: '/reels/reel-8-poster.jpg',
   },
   {
     id: 'tra-reel-05',
-    videoUrl: './reels/tra-reel-05.mp4',
+    videoUrl: '/reels/tra-reel-05.mp4',
   },
   {
     id: 'reel-9',
-    videoUrl: './reels/reel-9.mp4',
-    posterUrl: './reels/reel-9-poster.jpg',
+    videoUrl: '/reels/reel-9.mp4',
+    posterUrl: '/reels/reel-9-poster.jpg',
   },
 ];
 
@@ -310,7 +310,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
     }
   };
 
-  const { t } = useThemeLanguage();
+  const { t, language } = useThemeLanguage();
 
   return (
     <section
@@ -409,7 +409,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
                             {item.posterUrl ? (
                               <img
                                 src={item.posterUrl}
-                                alt="TRA Studio Reel"
+                                alt={`TRA Agency — Réalisation vidéo Reel ${item.originalIndex + 1}`}
                                 className="w-full h-full object-cover"
                                 loading="lazy"
                                 decoding="async"
@@ -432,6 +432,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
                                 ? 'bg-[#8B0000] text-white border-[#8B0000] shadow-md shadow-[#8B0000]/40 scale-105'
                                 : 'bg-black/60 text-white/90 border-white/20 hover:bg-black/80 hover:text-white'
                             }`}
+                            aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
                             title={isMuted ? 'Activer le son' : 'Couper le son'}
                           >
                             {!isMuted ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
@@ -475,7 +476,11 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
 
             {/* Hint for mobile */}
             <div className="sm:hidden flex items-center justify-center gap-2 mt-2 text-zinc-500 text-[11px] font-medium">
-              <span>Reel {activeOriginalIndex + 1} sur {TOTAL_ORIGINAL} • Boucle continue toutes les 6s</span>
+              <span>
+                {language === 'en'
+                  ? `Reel ${activeOriginalIndex + 1} of ${TOTAL_ORIGINAL} • Auto-advance every 3s`
+                  : `Reel ${activeOriginalIndex + 1} sur ${TOTAL_ORIGINAL} • Défilement toutes les 3s`}
+              </span>
             </div>
           </div>
         </ScrollReveal>
@@ -487,11 +492,15 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
           <div className="pt-2 px-4 max-w-4xl mx-auto">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 backdrop-blur-sm">
               <div className="text-center sm:text-left space-y-1">
-                <h4 className="text-base font-bold text-white">
-                  Envie de tourner vos propres Reels ou Vidéos ?
-                </h4>
+                <h3 className="text-base font-bold text-white">
+                  {language === 'en'
+                    ? 'Ready to shoot your own Reels or Videos?'
+                    : 'Envie de tourner vos propres Reels ou Vidéos ?'}
+                </h3>
                 <p className="text-xs sm:text-sm text-zinc-400">
-                  Nos plateaux équipés à Témara sont prêts pour vos interviews, créations de marque et formats courts.
+                  {language === 'en'
+                    ? 'Our equipped studio sets in Témara are ready for your interviews, brand content, and short-form reels.'
+                    : 'Nos plateaux équipés à Témara sont prêts pour vos interviews, créations de marque et formats courts.'}
                 </p>
               </div>
 
@@ -507,7 +516,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
                 }}
                 className="flex-shrink-0 px-6 py-3.5 rounded-full bg-[#8B0000] hover:bg-[#A00000] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg shadow-[#8B0000]/30 transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98] border border-[#A00000]/40"
               >
-                <span>Réserver mon créneau</span>
+                <span>{language === 'en' ? 'Book my slot' : 'Réserver mon créneau'}</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
