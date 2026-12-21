@@ -206,7 +206,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                   }`}
                 >
                   <img
-                    src="./images/studio-spaces/tra-podcast-camera-monitor.jpg"
+                    src="/images/studio-spaces/tra-podcast-camera-monitor.jpg"
                     alt="Plateau tournage TRA Studio vue écran régie et caméras 4K"
                     loading="lazy"
                     className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"
@@ -229,7 +229,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                     }`}
                   >
                     <img
-                      src="./images/studio-spaces/tra-podcast-interview-session.jpg"
+                      src="/images/studio-spaces/tra-podcast-interview-session.jpg"
                       alt="Session d’interview live en studio chez TRA Studio"
                       loading="lazy"
                       className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"
@@ -249,7 +249,7 @@ export const StudioSpacesSection: React.FC<StudioSpacesSectionProps> = ({
                     }`}
                   >
                     <img
-                      src="./images/studio-spaces/tra-podcast-vintage-set.jpg"
+                      src="/images/studio-spaces/tra-podcast-vintage-set.jpg"
                       alt="Décor chaleureux et plateau vintage prêt à tourner chez TRA Studio"
                       loading="lazy"
                       className="w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"

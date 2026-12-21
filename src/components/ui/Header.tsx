@@ -43,7 +43,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
 
   // Logo source: Pure White in Dark mode, Pure Black in Light mode!
-  const logoSrc = isDark ? './tra-logo-white.png' : './tra-logo-black.png';
+  const logoSrc = isDark ? '/tra-logo-white.png' : '/tra-logo-black.png';
 
   // Track active section on scroll
   useEffect(() => {
@@ -106,7 +106,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
 
   const waNumber = settings?.whatsappNumber || STUDIO_WHATSAPP_NUMBER;
   const waUrl = `https://wa.me/${waNumber.replace(/[^0-9]/g, '')}`;
-  const igUrl = settings?.instagramUrl || 'https://www.instagram.com/tra__studio';
+  const igUrl = settings?.instagramUrl || 'https://www.instagram.com/tra__studio/';
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-black/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-900/90 shadow-md dark:shadow-2xl transition-colors duration-200">
@@ -194,11 +194,14 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
             const label = t('nav', item.labelKey);
 
             return (
-              <button
+              <a
                 key={item.id}
-                type="button"
+                href={`#${item.targetId}`}
                 onMouseEnter={() => setHoveredNav(item.id)}
-                onClick={() => scrollToSection(item.targetId, item.id)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.targetId, item.id);
+                }}
                 className="relative py-2.5 px-1 transition-colors duration-200 cursor-pointer group select-none whitespace-nowrap"
               >
                 <span
@@ -216,7 +219,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
                     isHighlighted ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
                   }`}
                 />
-              </button>
+              </a>
             );
           })}
         </nav>

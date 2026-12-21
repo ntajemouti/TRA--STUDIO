@@ -14,13 +14,14 @@ interface HeroSectionProps {
   onExploreStudios?: () => void;
 }
 
-const HERO_VIDEO = './videos/0320_sans_lyrics.mp4';
+const HERO_VIDEO = '/videos/0320_sans_lyrics.mp4';
+const HERO_POSTER = '/images/studio-spaces/tra-podcast-camera-monitor.jpg';
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   settings,
   onStartBooking,
 }) => {
-  const { t } = useThemeLanguage();
+  const { t, language } = useThemeLanguage();
   const phoneCallNumber = (settings?.phone || '+212663706437').replace(/\s+/g, '');
   const displayPhone = settings?.phone || '+212 663-706437';
 
@@ -46,6 +47,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <video
           ref={videoRef}
           src={HERO_VIDEO}
+          poster={HERO_POSTER}
           autoPlay
           muted={isMuted}
           loop
@@ -142,12 +144,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {!isMuted ? (
             <>
               <Volume2 className="w-4 h-4 text-white animate-pulse" />
-              <span className="text-xs font-semibold tracking-wide">Son activé</span>
+              <span className="text-xs font-semibold tracking-wide">
+                {language === 'en' ? 'Sound on' : 'Son activé'}
+              </span>
             </>
           ) : (
             <>
               <VolumeX className="w-4 h-4 text-zinc-300 group-hover:text-white" />
-              <span className="text-xs font-medium tracking-wide text-zinc-300 group-hover:text-white">Son désactivé</span>
+              <span className="text-xs font-medium tracking-wide text-zinc-300 group-hover:text-white">
+                {language === 'en' ? 'Sound off' : 'Son désactivé'}
+              </span>
             </>
           )}
         </button>

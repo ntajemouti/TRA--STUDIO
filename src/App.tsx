@@ -95,26 +95,24 @@ function MainAppContent() {
           </section>
 
           {/* 5. Client Reels & Authentic TRA Videos */}
-          <div id="reels" className="scroll-mt-20">
+          <div>
             <ClientReelsSection
-              onStartBooking={() => handleOpenBooking('SOCIAL MEDIA CONTENT (Formats Verticaux 9:16)')}
+              onStartBooking={() => handleOpenBooking('srv-audiovisual-production')}
             />
           </div>
 
           {/* 6. Instagram Feed 8 Posts */}
-          <div id="instagram" className="scroll-mt-20">
+          <div>
             <InstagramSection settings={settings} />
           </div>
 
           {/* 7. Studio Experience */}
           <div id="a-propos" className="scroll-mt-20">
-            <div id="experience">
-              <ExperienceSection />
-            </div>
+            <ExperienceSection />
           </div>
 
           {/* 8. Frequently Asked Questions */}
-          <div id="faq" className="scroll-mt-20">
+          <div>
             <FaqSection onStartBooking={() => handleScrollTo('services')} />
           </div>
 

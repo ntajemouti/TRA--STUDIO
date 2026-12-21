@@ -109,7 +109,7 @@ export const INITIAL_SETTINGS: StudioSettings = {
   phone: '+212 663-706437',
   email: '',
   instagramHandle: 'tra__studio',
-  instagramUrl: 'https://www.instagram.com/tra__studio?igsi=MThkb3NqdzBmODVuYQ==',
+  instagramUrl: 'https://www.instagram.com/tra__studio/',
   whatsappNumber: STUDIO_WHATSAPP_NUMBER,
   availableTimeSlots: [
     '10:00',

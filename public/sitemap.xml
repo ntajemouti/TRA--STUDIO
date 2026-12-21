@@ -1,8 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://ntajemouti.github.io/TRA--STUDIO/</loc>
+    <loc>https://tra-agency.ma/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://tra-agency.ma/og-image.png</image:loc>
+      <image:title>TRA Agency — Production Audiovisuelle, Studio 4K &amp; Marketing Digital à Témara, Maroc</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://tra-agency.ma/images/studio-spaces/tra-podcast-camera-monitor.jpg</image:loc>
+      <image:title>Plateau tournage 4K et régie multicaméra — TRA Agency Témara</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://tra-agency.ma/images/studio-spaces/tra-podcast-interview-session.jpg</image:loc>
+      <image:title>Studio podcast et interview live — TRA Agency Témara</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://tra-agency.ma/images/studio-spaces/tra-podcast-vintage-set.jpg</image:loc>
+      <image:title>Décor studio vintage et modulable — TRA Agency Témara</image:title>
+    </image:image>
   </url>
 </urlset>

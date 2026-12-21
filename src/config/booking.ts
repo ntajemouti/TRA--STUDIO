@@ -84,7 +84,7 @@ export function buildWhatsAppBookingUrl(
 
     lines.push('');
     lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    lines.push('📍 _Sent via TRA Agency Official Website_');
+    lines.push('📍 _Sent via TRA Agency Official Website (tra-agency.ma)_');
 
     return `https://wa.me/${targetNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
   }
@@ -133,7 +133,7 @@ export function buildWhatsAppBookingUrl(
 
   lines.push('');
   lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━');
-  lines.push('📍 _Message transmis via le site officiel tra-agency.com_');
+  lines.push('📍 _Message transmis via le site officiel tra-agency.ma_');
 
   return `https://wa.me/${targetNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
