@@ -127,7 +127,7 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
           {/* Direct SEO Service Page Links */}
           <nav
             aria-label={language === 'en' ? 'Services' : 'Nos expertises'}
-            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-zinc-600 dark:text-zinc-400"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-zinc-600 dark:text-zinc-400"
           >
             <a
               href="/studio-podcast-temara-rabat/"
@@ -137,10 +137,24 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
             </a>
             <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">•</span>
             <a
+              href="/location-studio-tournage-temara-rabat/"
+              className="hover:text-studio-red transition-colors"
+            >
+              {language === 'en' ? 'Studio & Cyclorama Rental' : 'Location Studio & Cyclorama'}
+            </a>
+            <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">•</span>
+            <a
               href="/production-audiovisuelle-temara-rabat/"
               className="hover:text-studio-red transition-colors"
             >
               {language === 'en' ? '4K Audiovisual Production' : 'Production Audiovisuelle 4K'}
+            </a>
+            <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">•</span>
+            <a
+              href="/creation-reels-tiktok-maroc/"
+              className="hover:text-studio-red transition-colors"
+            >
+              {language === 'en' ? 'Reels & TikTok Studio' : 'Création Reels & TikTok'}
             </a>
             <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">•</span>
             <a
@@ -158,9 +172,10 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
             </a>
           </nav>
 
-          {/* Studio Hours */}
-          <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-            <span>{t('footer', 'hours')}</span>
+          {/* Verified Local Address & Hours */}
+          <div className="space-y-1 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+            <p>{t('footer', 'address')}</p>
+            <p>{t('footer', 'hours')}</p>
           </div>
 
         </div>

@@ -16,7 +16,6 @@ interface HeroSectionProps {
 }
 
 const HERO_VIDEO = '/videos/0320_sans_lyrics.mp4';
-const HERO_POSTER = '/images/studio-spaces/tra-podcast-camera-monitor.jpg';
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   settings,
@@ -39,10 +38,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }
   };
 
-  // Notify immediately if video is already cached/buffered on mount
+  // Notify immediately if video is already cached/buffered on mount and ensure playback starts
   useEffect(() => {
     const vid = videoRef.current;
-    if (vid && vid.readyState >= 2) {
+    if (!vid) return;
+    vid.muted = true;
+    vid.play().catch(() => {});
+    if (vid.readyState >= 2) {
       notifyVideoReady();
     }
   }, []);
@@ -85,18 +87,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           HERO BACKGROUND: AUTHENTIC 4K STUDIO VIDEO (0320)
          ========================================================================= */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-[#0A0A0A]">
-        {/* Primary 4K Video Loop */}
+        {/* Primary 4K Video Loop (no static photo poster so the video always shines cleanly) */}
         <video
           ref={videoRef}
           src={HERO_VIDEO}
-          poster={HERO_POSTER}
           autoPlay
           muted={isMuted}
           loop
           playsInline
           preload="auto"
           onLoadedData={notifyVideoReady}
-          onCanPlay={notifyVideoReady}
+          onCanPlay={() => {
+            notifyVideoReady();
+            if (videoRef.current && videoRef.current.paused) {
+              videoRef.current.play().catch(() => {});
+            }
+          }}
           onError={notifyVideoReady}
           className="w-full h-full object-cover object-center"
         />
