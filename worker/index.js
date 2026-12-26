@@ -36,14 +36,18 @@ export default {
     headers.set('Accept-Ranges', 'bytes');
     headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
     headers.set('Content-Length', String(end - start + 1));
+    if (!headers.get('Cache-Control')) {
+      headers.set('Cache-Control', 'public, max-age=2592000');
+    }
+    headers.set('X-Content-Type-Options', 'nosniff');
     return new Response(slice(res.body, start, end + 1), { status: 206, headers });
   },
 };
 
 function withAcceptRanges(res) {
-  if (res.headers.get('Accept-Ranges')) return res;
   const r = new Response(res.body, res);
-  r.headers.set('Accept-Ranges', 'bytes');
+  if (!r.headers.get('Accept-Ranges')) r.headers.set('Accept-Ranges', 'bytes');
+  if (!r.headers.get('X-Content-Type-Options')) r.headers.set('X-Content-Type-Options', 'nosniff');
   return r;
 }
 

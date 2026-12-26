@@ -97,7 +97,6 @@ export const Step2Package: React.FC<Step2PackageProps> = ({
                   <img
                     src={bgImage}
                     alt={serviceName}
-                    loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-[1.12] scale-100 group-hover:scale-110 transition-transform duration-700 ease-out"
                   />

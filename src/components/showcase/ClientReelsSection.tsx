@@ -19,6 +19,7 @@ const CLIENT_REELS: ClientReelItem[] = [
   {
     id: 'tra-reel-06',
     videoUrl: '/reels/tra-reel-06.mp4',
+    posterUrl: '/reels/tra-reel-06-poster.jpg',
   },
   {
     id: 'reel-2',
@@ -28,6 +29,7 @@ const CLIENT_REELS: ClientReelItem[] = [
   {
     id: 'tra-reel-03',
     videoUrl: '/reels/tra-reel-03.mp4',
+    posterUrl: '/reels/tra-reel-03-poster.jpg',
   },
   {
     id: 'reel-3',
@@ -37,6 +39,7 @@ const CLIENT_REELS: ClientReelItem[] = [
   {
     id: 'tra-reel-08',
     videoUrl: '/reels/tra-reel-08.mp4',
+    posterUrl: '/reels/tra-reel-08-poster.jpg',
   },
   {
     id: 'reel-4',
@@ -46,6 +49,7 @@ const CLIENT_REELS: ClientReelItem[] = [
   {
     id: 'tra-reel-01',
     videoUrl: '/reels/tra-reel-01.mp4',
+    posterUrl: '/reels/tra-reel-01-poster.jpg',
   },
   {
     id: 'reel-5',
@@ -55,6 +59,7 @@ const CLIENT_REELS: ClientReelItem[] = [
   {
     id: 'tra-reel-07',
     videoUrl: '/reels/tra-reel-07.mp4',
+    posterUrl: '/reels/tra-reel-07-poster.jpg',
   },
   {
     id: 'reel-6',
@@ -64,6 +69,7 @@ const CLIENT_REELS: ClientReelItem[] = [
   {
     id: 'tra-reel-04',
     videoUrl: '/reels/tra-reel-04.mp4',
+    posterUrl: '/reels/tra-reel-04-poster.jpg',
   },
   {
     id: 'reel-7',
@@ -73,6 +79,7 @@ const CLIENT_REELS: ClientReelItem[] = [
   {
     id: 'tra-reel-02',
     videoUrl: '/reels/tra-reel-02.mp4',
+    posterUrl: '/reels/tra-reel-02-poster.jpg',
   },
   {
     id: 'reel-8',
@@ -82,6 +89,7 @@ const CLIENT_REELS: ClientReelItem[] = [
   {
     id: 'tra-reel-05',
     videoUrl: '/reels/tra-reel-05.mp4',
+    posterUrl: '/reels/tra-reel-05-poster.jpg',
   },
   {
     id: 'reel-9',
@@ -136,7 +144,7 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
       ([entry]) => {
         setIsSectionInView(entry.isIntersecting);
       },
-      { threshold: 0.05, rootMargin: '250px' }
+      { threshold: 0.01, rootMargin: '500px 0px' }
     );
     observer.observe(sectionRef.current);
     return () => observer.disconnect();

@@ -14,9 +14,9 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   animation = 'fade-up',
   delay = 0,
-  duration = 700,
+  duration = 450,
   className = '',
-  threshold = 0.1,
+  threshold = 0.01,
   once = true,
 }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -42,7 +42,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
       },
       {
         threshold,
-        rootMargin: '0px 0px -40px 0px',
+        rootMargin: '120px 0px 120px 0px',
       }
     );
 
@@ -53,15 +53,15 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   const getInitialStyle = () => {
     switch (animation) {
       case 'fade-up':
-        return 'opacity-0 translate-y-10 sm:translate-y-14 scale-[0.98]';
+        return 'opacity-0 translate-y-5 sm:translate-y-7';
       case 'fade-down':
-        return 'opacity-0 -translate-y-10 sm:-translate-y-14 scale-[0.98]';
+        return 'opacity-0 -translate-y-5 sm:-translate-y-7';
       case 'fade-left':
-        return 'opacity-0 translate-x-10 sm:translate-x-14';
+        return 'opacity-0 translate-x-6 sm:translate-x-8';
       case 'fade-right':
-        return 'opacity-0 -translate-x-10 sm:-translate-x-14';
+        return 'opacity-0 -translate-x-6 sm:-translate-x-8';
       case 'zoom-in':
-        return 'opacity-0 scale-90';
+        return 'opacity-0 scale-95';
       case 'fade-in':
       default:
         return 'opacity-0';
@@ -72,8 +72,8 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     <div
       ref={elementRef}
       style={{
-        transitionDuration: `${duration}ms`,
-        transitionDelay: `${delay}ms`,
+        transitionDuration: `${Math.min(duration, 450)}ms`,
+        transitionDelay: `${Math.min(delay, 120)}ms`,
       }}
       className={`transition-[opacity,transform] ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isVisible

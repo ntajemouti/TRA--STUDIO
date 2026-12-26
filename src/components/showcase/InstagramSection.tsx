@@ -98,7 +98,7 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
       ([entry]) => {
         setIsInView(entry.isIntersecting);
       },
-      { threshold: 0.05, rootMargin: '250px' }
+      { threshold: 0.01, rootMargin: '500px 0px' }
     );
     observer.observe(sectionRef.current);
     return () => observer.disconnect();
@@ -165,7 +165,6 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
                   src={post.image}
                   alt={post.alt}
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                  loading="lazy"
                   decoding="async"
                 />
 
