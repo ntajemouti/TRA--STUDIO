@@ -32,7 +32,7 @@ export const TRANSLATIONS = {
       lang_en: 'English',
     },
     hero: {
-      eyebrow: 'AGENCE CRÉATIVE // PRODUCTION & DIGITAL',
+      eyebrow: 'STUDIO AUDIOVISUEL 4K • PODCAST • MARKETING DIGITAL — TÉMARA & RABAT',
       title_line1: 'VOTRE PROCHAINE',
       title_line2: 'GRANDE IDÉE PREND VIE ICI.',
       subtitle: "Agence de production, communication et marketing digital, nous disposons d'un studio audiovisuel d'exception à Témara. Plateaux insonorisés, captation multicam 4K et stratégies créatives sur-mesure pour propulser votre image de marque.",
@@ -154,7 +154,7 @@ export const TRANSLATIONS = {
       lang_en: 'English',
     },
     hero: {
-      eyebrow: 'CREATIVE AGENCY // PRODUCTION & DIGITAL',
+      eyebrow: '4K AUDIOVISUAL & PODCAST STUDIO • DIGITAL MARKETING — TÉMARA & RABAT',
       title_line1: 'WHERE BOLD IDEAS',
       title_line2: 'COME TO LIFE.',
       subtitle: 'A full-service production, communication, and digital marketing agency with a state-of-the-art audiovisual studio in Témara. Acoustically treated sets, 4K multicam recording, and tailored creative strategies to elevate your brand.',

@@ -197,8 +197,8 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
       const vid = videoRefs.current[idx];
       if (!vid) return;
 
-      const isVisible = idx >= currentIndex && idx < currentIndex + visibleCount;
-      if (isVisible) {
+      const isNear = idx >= currentIndex - 1 && idx <= currentIndex + visibleCount;
+      if (isNear) {
         if (!pausedMap[item.id] && vid.paused) {
           vid.play().catch(() => {});
         }
@@ -377,8 +377,8 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
                   const isMuted = activeUnmutedId !== item.id;
                   const isPaused = !!pausedMap[item.id];
                   const isCurrentActive = idx === currentIndex;
-                  const shouldRenderVideo = isSectionInView && idx >= currentIndex && idx < currentIndex + visibleCount;
-                  const videoSrc = item.posterUrl ? item.videoUrl : `${item.videoUrl}#t=0.05`;
+                  const isVisibleSlot = idx >= currentIndex && idx < currentIndex + visibleCount;
+                  const shouldRenderVideo = isSectionInView && idx >= currentIndex - 1 && idx <= currentIndex + visibleCount;
 
                   return (
                     <div
@@ -401,13 +401,19 @@ export const ClientReelsSection: React.FC<ClientReelsSectionProps> = ({ onStartB
                             ref={(el) => {
                               videoRefs.current[idx] = el;
                             }}
-                            src={videoSrc}
+                            src={item.videoUrl}
                             poster={item.posterUrl}
                             autoPlay
                             muted={isMuted}
                             loop
                             playsInline
-                            preload="metadata"
+                            preload={isVisibleSlot ? 'auto' : 'metadata'}
+                            onCanPlay={(e) => {
+                              const v = e.currentTarget;
+                              if (!pausedMap[item.id] && v.paused) {
+                                v.play().catch(() => {});
+                              }
+                            }}
                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none"
                           />
                         ) : (

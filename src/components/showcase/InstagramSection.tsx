@@ -169,7 +169,7 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
                   decoding="async"
                 />
 
-                {/* Smooth muted video overlay fades in only once actually playing */}
+                {/* Smooth muted video overlay fades in immediately as soon as frames are ready */}
                 {post.type === 'video' && post.videoUrl && isInView && (
                   <video
                     src={post.videoUrl}
@@ -178,11 +178,15 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
                     muted
                     loop
                     playsInline
-                    preload="metadata"
+                    preload="auto"
+                    onLoadedData={(e) => {
+                      setPlayingMap((prev) => (prev[post.id] ? prev : { ...prev, [post.id]: true }));
+                      if (e.currentTarget.paused) e.currentTarget.play().catch(() => {});
+                    }}
                     onPlaying={() =>
                       setPlayingMap((prev) => (prev[post.id] ? prev : { ...prev, [post.id]: true }))
                     }
-                    className={`absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none ${
+                    className={`absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-all duration-300 ease-out pointer-events-none ${
                       playingMap[post.id] ? 'opacity-100' : 'opacity-0'
                     }`}
                   />
