@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { StudioSettings } from '../../types';
 import {
   ArrowRight,
@@ -12,6 +12,7 @@ interface HeroSectionProps {
   settings: StudioSettings;
   onStartBooking: () => void;
   onExploreStudios?: () => void;
+  onVideoReady?: () => void;
 }
 
 const HERO_VIDEO = '/videos/0320_sans_lyrics.mp4';
@@ -20,13 +21,51 @@ const HERO_POSTER = '/images/studio-spaces/tra-podcast-camera-monitor.jpg';
 export const HeroSection: React.FC<HeroSectionProps> = ({
   settings,
   onStartBooking,
+  onVideoReady,
 }) => {
   const { t, language } = useThemeLanguage();
   const phoneCallNumber = (settings?.phone || '+212663706437').replace(/\s+/g, '');
   const displayPhone = settings?.phone || '+212 663-706437';
 
   const [isMuted, setIsMuted] = useState<boolean>(true);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const readyNotifiedRef = useRef<boolean>(false);
+
+  const notifyVideoReady = () => {
+    if (!readyNotifiedRef.current) {
+      readyNotifiedRef.current = true;
+      onVideoReady?.();
+    }
+  };
+
+  // Notify immediately if video is already cached/buffered on mount
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (vid && vid.readyState >= 2) {
+      notifyVideoReady();
+    }
+  }, []);
+
+  // Pause 4K hero video automatically when scrolled out of view to keep scrolling 60fps
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const vid = videoRef.current;
+        if (!vid) return;
+        if (entry.isIntersecting) {
+          if (vid.paused) vid.play().catch(() => {});
+        } else {
+          if (!vid.paused) vid.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Sync mute state with video element
   const toggleMute = () => {
@@ -37,7 +76,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   };
 
   return (
-    <section className="relative w-full bg-[#0A0A0A] text-white select-none overflow-hidden h-[calc(100svh-80px)] sm:h-[calc(100svh-88px)] md:h-[calc(100dvh-96px)] min-h-[560px] max-h-[960px] 2xl:max-h-[1100px] flex items-center">
+    <section
+      ref={sectionRef}
+      className="relative w-full bg-[#0A0A0A] text-white select-none overflow-hidden h-[calc(100svh-80px)] sm:h-[calc(100svh-88px)] md:h-[calc(100dvh-96px)] min-h-[560px] max-h-[960px] 2xl:max-h-[1100px] flex items-center"
+    >
       
       {/* =========================================================================
           HERO BACKGROUND: AUTHENTIC 4K STUDIO VIDEO (0320)
@@ -52,7 +94,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           muted={isMuted}
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
+          onLoadedData={notifyVideoReady}
+          onCanPlay={notifyVideoReady}
+          onError={notifyVideoReady}
           className="w-full h-full object-cover object-center"
         />
 
@@ -66,8 +111,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="absolute top-0 inset-x-0 h-16 bg-gradient-to-b from-black/50 to-transparent pointer-events-none z-10" />
         <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-black via-black/30 to-transparent pointer-events-none z-10" />
 
-        {/* Ambient atmospheric studio glow (#8B0000) */}
-        <div className="absolute top-1/4 left-10 w-96 h-96 bg-[#8B0000]/15 rounded-full blur-[140px] pointer-events-none z-10" />
+        {/* Ambient atmospheric studio glow (#8B0000) — GPU-free radial gradient */}
+        <div
+          className="absolute top-1/4 left-10 w-96 h-96 pointer-events-none z-10"
+          style={{
+            background: 'radial-gradient(circle, rgba(139, 0, 0, 0.22) 0%, transparent 70%)',
+          }}
+        />
       </div>
 
       {/* =========================================================================

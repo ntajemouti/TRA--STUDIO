@@ -64,8 +64,11 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
             <img
               src={logoSrc}
               alt={studioName}
+              width={639}
+              height={325}
               className="h-14 sm:h-16 w-auto object-contain"
               loading="lazy"
+              decoding="async"
             />
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal">
               {t('footer', 'tagline')}
@@ -120,6 +123,40 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
               <MapPin className="w-7 h-7 sm:w-8 sm:h-8" />
             </a>
           </div>
+
+          {/* Direct SEO Service Page Links */}
+          <nav
+            aria-label={language === 'en' ? 'Services' : 'Nos expertises'}
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-zinc-600 dark:text-zinc-400"
+          >
+            <a
+              href="/studio-podcast-temara-rabat/"
+              className="hover:text-studio-red transition-colors"
+            >
+              {language === 'en' ? 'Podcast Studio Témara & Rabat' : 'Studio Podcast Témara & Rabat'}
+            </a>
+            <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">•</span>
+            <a
+              href="/production-audiovisuelle-temara-rabat/"
+              className="hover:text-studio-red transition-colors"
+            >
+              {language === 'en' ? '4K Audiovisual Production' : 'Production Audiovisuelle 4K'}
+            </a>
+            <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">•</span>
+            <a
+              href="/agence-marketing-digital-temara-rabat/"
+              className="hover:text-studio-red transition-colors"
+            >
+              {language === 'en' ? 'Digital Marketing Agency' : 'Agence Marketing Digital'}
+            </a>
+            <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">•</span>
+            <a
+              href="/web-graphic-design-maroc/"
+              className="hover:text-studio-red transition-colors"
+            >
+              {language === 'en' ? 'Web & Graphic Design' : 'Web & Graphic Design'}
+            </a>
+          </nav>
 
           {/* Studio Hours */}
           <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">

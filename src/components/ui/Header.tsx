@@ -45,9 +45,12 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
   // Logo source: Pure White in Dark mode, Pure Black in Light mode!
   const logoSrc = isDark ? '/tra-logo-white.png' : '/tra-logo-black.png';
 
-  // Track active section on scroll
+  // Track active section on scroll (rAF-throttled to avoid forced layout reflows)
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number | null = null;
+
+    const updateActive = () => {
+      rafId = null;
       const scrollPos = window.scrollY + 220;
       const contactEl = document.getElementById('contact') || document.getElementById('location');
       const aboutEl = document.getElementById('a-propos') || document.getElementById('experience');
@@ -56,25 +59,35 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
       const referencesEl = document.getElementById('references');
       const universEl = document.getElementById('univers') || document.getElementById('studios');
 
+      let next = 'accueil';
       if (contactEl && scrollPos >= contactEl.offsetTop) {
-        setActiveSection('contact');
+        next = 'contact';
       } else if (aboutEl && scrollPos >= aboutEl.offsetTop) {
-        setActiveSection('a-propos');
+        next = 'a-propos';
       } else if (reelsEl && scrollPos >= reelsEl.offsetTop) {
-        setActiveSection('reels');
+        next = 'reels';
       } else if (servicesEl && scrollPos >= servicesEl.offsetTop) {
-        setActiveSection('services');
+        next = 'services';
       } else if (referencesEl && scrollPos >= referencesEl.offsetTop) {
-        setActiveSection('references');
+        next = 'references';
       } else if (universEl && scrollPos >= universEl.offsetTop) {
-        setActiveSection('univers');
-      } else {
-        setActiveSection('accueil');
+        next = 'univers';
+      }
+
+      setActiveSection((prev) => (prev === next ? prev : next));
+    };
+
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateActive);
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const scrollToSection = (targetId: string, sectionKey: string) => {
@@ -122,6 +135,8 @@ export const Header: React.FC<HeaderProps> = ({ settings, onStartBooking }) => {
             <img
               src={logoSrc}
               alt={settings?.studioName || 'TRA Agency'}
+              width={639}
+              height={325}
               className="tra-logo-base h-[50px] sm:h-[58px] md:h-[64px] lg:h-[68px] w-auto object-contain block"
             />
             <img

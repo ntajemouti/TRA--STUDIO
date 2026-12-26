@@ -305,8 +305,8 @@ export const ThemeLanguageProvider: React.FC<{ children: ReactNode }> = ({ child
     root.setAttribute('dir', 'ltr');
     document.title =
       language === 'en'
-        ? 'TRA Agency — 4K Audiovisual Studio & Digital Marketing | Témara, Morocco'
-        : 'TRA Agency — Studio Audiovisuel 4K & Marketing Digital | Témara, Maroc';
+        ? 'TRA Agency — 4K Audiovisual, Podcast Studio & Digital Marketing | Témara, Rabat'
+        : 'TRA Agency — Studio Audiovisuel, Podcast & Marketing Digital | Témara, Rabat';
     try {
       localStorage.setItem('tra_lang', language);
     } catch {}

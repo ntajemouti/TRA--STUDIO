@@ -3,12 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://tra-agency.ma/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://tra-agency.ma/og-image.png</image:loc>
-      <image:title>TRA Agency — Production Audiovisuelle, Studio 4K &amp; Marketing Digital à Témara, Maroc</image:title>
+      <image:title>TRA Agency — Studio Audiovisuel, Podcast &amp; Marketing Digital à Témara, Rabat</image:title>
     </image:image>
     <image:image>
       <image:loc>https://tra-agency.ma/images/studio-spaces/tra-podcast-camera-monitor.jpg</image:loc>
@@ -22,5 +22,29 @@
       <image:loc>https://tra-agency.ma/images/studio-spaces/tra-podcast-vintage-set.jpg</image:loc>
       <image:title>Décor studio vintage et modulable — TRA Agency Témara</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://tra-agency.ma/studio-podcast-temara-rabat/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tra-agency.ma/production-audiovisuelle-temara-rabat/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tra-agency.ma/agence-marketing-digital-temara-rabat/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tra-agency.ma/web-graphic-design-maroc/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>

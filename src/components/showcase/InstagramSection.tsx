@@ -90,6 +90,7 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
 
   const sectionRef = React.useRef<HTMLElement | null>(null);
   const [isInView, setIsInView] = React.useState<boolean>(false);
+  const [playingMap, setPlayingMap] = React.useState<Record<string, boolean>>({});
 
   React.useEffect(() => {
     if (!sectionRef.current) return;
@@ -109,8 +110,13 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
       id="instagram"
       className="pt-6 sm:pt-8 pb-14 sm:pb-20 bg-transparent text-zinc-900 dark:text-white scroll-mt-20 relative overflow-hidden transition-colors duration-250"
     >
-      {/* Ambient decorative glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-studio-red/10 rounded-full blur-[140px] pointer-events-none"></div>
+      {/* Ambient decorative glow (GPU-free radial gradient) */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at center, rgba(139, 0, 0, 0.12) 0%, transparent 70%)',
+        }}
+      />
 
       <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-8 sm:space-y-10 relative z-10">
         {/* =========================================================================
@@ -154,35 +160,31 @@ export const InstagramSection: React.FC<InstagramSectionProps> = ({ settings }) 
                     : `Voir cette publication sur Instagram (@${handle})`
                 }
               >
-                {/* Visual Media: Playing muted video for Reels OR static photo for image posts */}
-                {post.type === 'video' && post.videoUrl ? (
-                  isInView ? (
-                    <video
-                      src={post.videoUrl}
-                      poster={post.image}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="none"
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out pointer-events-none"
-                    />
-                  ) : (
-                    <img
-                      src={post.image}
-                      alt={post.alt}
-                      className="w-full h-full object-cover object-center"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )
-                ) : (
-                  <img
-                    src={post.image}
-                    alt={post.alt}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                    loading="lazy"
-                    decoding="async"
+                {/* Always-visible crisp thumbnail underneath so there is zero black flash or shift */}
+                <img
+                  src={post.image}
+                  alt={post.alt}
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                {/* Smooth muted video overlay fades in only once actually playing */}
+                {post.type === 'video' && post.videoUrl && isInView && (
+                  <video
+                    src={post.videoUrl}
+                    poster={post.image}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    onPlaying={() =>
+                      setPlayingMap((prev) => (prev[post.id] ? prev : { ...prev, [post.id]: true }))
+                    }
+                    className={`absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none ${
+                      playingMap[post.id] ? 'opacity-100' : 'opacity-0'
+                    }`}
                   />
                 )}
 

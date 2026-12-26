@@ -204,6 +204,7 @@ export const ReferencesSection: React.FC = () => {
             : 'opacity-85 hover:opacity-100'
         }`}
         loading="lazy"
+        decoding="async"
       />
     );
 
@@ -224,11 +225,14 @@ export const ReferencesSection: React.FC = () => {
       id="references"
       className="py-14 sm:py-20 scroll-mt-20 relative overflow-hidden transition-colors duration-300 bg-transparent text-zinc-900 dark:text-white"
     >
-      {/* Ambient Red Glow in Background */}
+      {/* Ambient Red Glow in Background (GPU-free radial gradient) */}
       <div
-        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] rounded-full blur-[160px] pointer-events-none transition-opacity duration-300 ${
-          isDark ? 'bg-studio-red/10 opacity-100' : 'bg-studio-red/5 opacity-60'
-        }`}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] pointer-events-none transition-opacity duration-300"
+        style={{
+          background: isDark
+            ? 'radial-gradient(ellipse at center, rgba(139, 0, 0, 0.14) 0%, transparent 70%)'
+            : 'radial-gradient(ellipse at center, rgba(139, 0, 0, 0.06) 0%, transparent 70%)',
+        }}
       />
 
       <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-8 sm:space-y-10 relative z-10">

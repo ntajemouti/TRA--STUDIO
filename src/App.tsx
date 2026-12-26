@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { StudioPackage, StudioSettings } from './types';
 import { getPackages, getSettings } from './data/storage';
 import { Header } from './components/ui/Header';
 import { Footer } from './components/ui/Footer';
 import { ScrollProgressBar } from './components/ui/ScrollProgressBar';
+import { StudioPreloader } from './components/ui/StudioPreloader';
 import { HeroSection } from './components/showcase/HeroSection';
 import { StudioSpacesSection } from './components/showcase/StudioSpacesSection';
 import { Step2Package } from './components/client/Step2Package';
@@ -21,6 +22,18 @@ function MainAppContent() {
   // Static Studio Data States
   const [packages] = useState<StudioPackage[]>(() => getPackages());
   const [settings] = useState<StudioSettings>(() => getSettings());
+
+  // Cinema Preloader & Hero Video Readiness
+  const [isHeroVideoReady, setIsHeroVideoReady] = useState(false);
+  const [isPreloaderActive, setIsPreloaderActive] = useState(true);
+
+  const handleHeroVideoReady = useCallback(() => {
+    setIsHeroVideoReady(true);
+  }, []);
+
+  const handlePreloaderFinished = useCallback(() => {
+    setIsPreloaderActive(false);
+  }, []);
 
   // Direct Frontend Booking Modal State
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
@@ -44,12 +57,18 @@ function MainAppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-studio-bg text-zinc-900 dark:text-zinc-100 flex flex-col selection:bg-studio-red selection:text-white transition-colors duration-250 relative overflow-x-hidden">
+    <div className="min-h-screen bg-studio-bg text-zinc-900 dark:text-zinc-100 flex flex-col selection:bg-studio-red selection:text-white transition-colors duration-250 relative overflow-x-clip">
+      {/* Cinema Animated TRA Studio Preloader (SEO-safe overlay while hero & visuals load) */}
+      <StudioPreloader
+        isHeroVideoReady={isHeroVideoReady}
+        onFinished={handlePreloaderFinished}
+      />
+
       {/* Custom Studio Viewfinder Cursor */}
       <CustomCursor />
 
-      {/* Dynamic Ambient Studio Background Animation (Waveforms, Cinema Viewfinders, REC tally, Acoustic ripples) */}
-      <StudioBackgroundAnimation />
+      {/* Dynamic Ambient Studio Background Animation (Paused during preloader for zero startup jank) */}
+      <StudioBackgroundAnimation paused={isPreloaderActive} />
 
       {/* Real-time Interactive Scroll Progress Bar */}
       <ScrollProgressBar />
@@ -68,6 +87,7 @@ function MainAppContent() {
             settings={settings}
             onStartBooking={() => handleScrollTo('services')}
             onExploreStudios={() => handleScrollTo('univers')}
+            onVideoReady={handleHeroVideoReady}
           />
         </div>
 
