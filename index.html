@@ -262,6 +262,9 @@
         --tra-font-arabic: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
       }
       body {
+        margin: 0;
+        background-color: #0A0A0A;
+        color: #F4F4F5;
         font-family: var(--tra-font-latin);
         -webkit-tap-highlight-color: transparent;
         transition: background-color 0.3s ease, color 0.3s ease;
@@ -295,25 +298,29 @@
   </head>
   <body class="bg-studio-bg text-zinc-100 antialiased min-h-screen selection:bg-studio-red selection:text-white">
     <div id="root">
-      <!-- Wave-1 SSR SEO fallback (immediately replaced by React on mount; mirrors exact site content & links) -->
+      <!-- Instant sleek dark studio cover with centered logo before JS hydrates (zero raw text flash) -->
+      <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0A0A0A;">
+        <img src="/tra-logo-white.png" alt="TRA Agency" width="639" height="325" style="height:96px;width:auto;object-fit:contain;" />
+      </div>
+    </div>
+    <noscript>
+      <style>#root{display:none!important;}</style>
       <main style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:sans-serif;color:#f4f4f5;background:#0a0a0a;">
         <h1>TRA Agency (TRA Studio) — Studio Audiovisuel 4K, Podcast &amp; Marketing Digital à Témara &amp; Rabat, Maroc</h1>
         <p>Agence de production audiovisuelle, communication et marketing digital disposant d'un studio insonorisé tout équipé à Témara (proche Rabat, Skhirat et Salé) : tournages multicaméra 4K, studio podcast Shure SM7B, location studio &amp; cyclorama blanc, création de Reels &amp; TikTok, branding et création de sites web.</p>
         <h2>Nos Domaines d'Expertise</h2>
         <ul>
-          <li><a href="/studio-podcast-temara-rabat/"><strong>Studio Podcast Témara &amp; Rabat :</strong></a> Plateau insonorisé à Témara avec micros Shure SM7B, jusqu'à 4 caméras 4K, régie multicam et montage complet.</li>
-          <li><a href="/location-studio-tournage-temara-rabat/"><strong>Location Studio Tournage &amp; Cyclorama :</strong></a> Privatisation de studio photo et vidéo 4K avec cyclorama blanc et décors modulables à Témara proche Rabat.</li>
-          <li><a href="/production-audiovisuelle-temara-rabat/"><strong>Production Audiovisuelle 4K :</strong></a> Spots publicitaires, films corporate, interviews et shooting photo sur cyclorama au Maroc.</li>
-          <li><a href="/creation-reels-tiktok-maroc/"><strong>Création Reels Instagram, TikTok &amp; Shorts :</strong></a> Tournage vertical 9:16 en studio avec prompteur et montage dynamique.</li>
-          <li><a href="/agence-marketing-digital-temara-rabat/"><strong>Agence Marketing Digital Témara &amp; Rabat :</strong></a> Meta Ads, Google Ads, TikTok Ads, SEO/SEA et gestion de réseaux sociaux.</li>
-          <li><a href="/web-graphic-design-maroc/"><strong>Web &amp; Graphic Design Maroc :</strong></a> Création de sites web sur-mesure, identité visuelle, charte graphique et motion design.</li>
+          <li><a href="/studio-podcast-temara-rabat/" style="color:#ef4444;"><strong>Studio Podcast Témara &amp; Rabat :</strong></a> Plateau insonorisé à Témara avec micros Shure SM7B, jusqu'à 4 caméras 4K, régie multicam et montage complet.</li>
+          <li><a href="/location-studio-tournage-temara-rabat/" style="color:#ef4444;"><strong>Location Studio Tournage &amp; Cyclorama :</strong></a> Privatisation de studio photo et vidéo 4K avec cyclorama blanc et décors modulables à Témara proche Rabat.</li>
+          <li><a href="/production-audiovisuelle-temara-rabat/" style="color:#ef4444;"><strong>Production Audiovisuelle 4K :</strong></a> Spots publicitaires, films corporate, interviews et shooting photo sur cyclorama au Maroc.</li>
+          <li><a href="/creation-reels-tiktok-maroc/" style="color:#ef4444;"><strong>Création Reels Instagram, TikTok &amp; Shorts :</strong></a> Tournage vertical 9:16 en studio avec prompteur et montage dynamique.</li>
+          <li><a href="/agence-marketing-digital-temara-rabat/" style="color:#ef4444;"><strong>Agence Marketing Digital Témara &amp; Rabat :</strong></a> Meta Ads, Google Ads, TikTok Ads, SEO/SEA et gestion de réseaux sociaux.</li>
+          <li><a href="/web-graphic-design-maroc/" style="color:#ef4444;"><strong>Web &amp; Graphic Design Maroc :</strong></a> Création de sites web sur-mesure, identité visuelle, charte graphique et motion design.</li>
         </ul>
-        <h2>Ils ont choisi TRA Agency</h2>
-        <p>Colorado, CMR, NARSA, CNDP, ONSSA, Suez, Glovo, Sprite, Be Live Hotels, ANDA, Benda, Solamta, Moissons, Motard, Sayman, Zemzami.</p>
         <h2>Contact &amp; Adresse du Studio</h2>
         <p>Hay Al Alaouiyine, Boulevard Hassan II, Imm. B, 1er Étage, Témara, Maroc — Lun au Sam : 10h00 - 18h00 — Tél / WhatsApp : +212 663-706437</p>
       </main>
-    </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
